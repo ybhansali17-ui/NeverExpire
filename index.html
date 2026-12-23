@@ -1,21 +1,70 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NeverExpire · Your deadline planner</title>
-<style>
+<style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@1,500&display=swap');
+
 *{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#142f29;font:16px/1.5 Arial,sans-serif;max-width:1240px;padding:0 5%}nav,footer,.row,article{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:23px 0}nav{border-bottom:1px solid #ddd}strong{font-size:23px;letter-spacing:-1px}strong i{background:#174d40;color:#d6fa83;border-radius:11px;padding:0 8px;font: bold 30px Georgia;vertical-align:middle}button,input,select{font:inherit;color:inherit;border-radius:13px;border:1px solid #d6ddd7;background:white;padding:11px 16px}button{cursor:pointer;font-size:14px;font-weight:bold;transition:.2s}button:hover{transform:translateY(-2px);box-shadow:0 4px 12px #1232}button:disabled{opacity:.55}.primary{background:#164c3e;color:white;border:none;padding:15px 21px}.lime{background:#d5fa88;color:#163f32;border:none}a{color:inherit}.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;margin:66px 0}h1,h2{letter-spacing:-.06em;line-height:1.04;margin:20px 0}h1{font-size:clamp(38px,5.2vw,75px)}em{font-family:Georgia;color:#238260;font-weight:400}h2{font-size:clamp(30px,4vw,52px)}p,small{color:#52685e}p{max-width:490px;font-size:18px}small{display:block;margin:8px 0}label{display:block;font-size:14px;font-weight:bold;margin:13px 0}input,select{width:100%;margin-top:4px;min-width:0}.tag{font:bold 11px monospace;letter-spacing:2px;text-transform:uppercase}.stage{background:repeating-radial-gradient(circle at 85% 12%,transparent 0 38px,#ffffff11 39px 40px),#124839;border-radius:32px;padding:36px 7%;color:white;box-shadow:0 20px 40px #15393015}.stage b{color:#daff91}.card,article,dialog{background:white;color:#142f29;border:1px solid #e1e5df;padding:20px;border-radius:20px;margin:12px 0}.stage .card{transform:rotate(-2deg);margin:28px 0}.stage .card:nth-child(3){transform:rotate(2deg);margin-top:-17px;background:#effad9}.card h3{margin:7px 0;letter-spacing:-.6px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tiles button{text-align:left;font-size:17px;padding:20px}.tiles small{font-weight:normal;font-size:14px}.badge{background:#ecf4e7;border-radius:9px;padding:5px 9px;font-size:13px}.hot{color:#963b12;background:#ffe8cd}footer{margin-top:54px;border-top:1px solid #ddd;font-size:13px}dialog{width:min(450px,95%);margin:auto;max-height:93dvh}dialog::backdrop{background:#082c25aa;backdrop-filter:blur(4px)}article>div{min-width:0;overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:10px}.row>*{flex:1}.note{padding:18px;background:#e6efdf;border-radius:16px;margin:15px 0}#error{position:fixed;bottom:16px;left:5%;background:#721b0e;color:white;border-radius:12px;padding:12px;z-index:5}#error:empty{display:none}summary{cursor:pointer}details{padding:14px 0;border-bottom:1px solid #ddd}
 @media(max-width:760px){.grid,.tiles{grid-template-columns:1fr;gap:16px;margin:30px 0}.stage{padding:23px}.tiles{gap:9px}.tiles button{padding:14px}strong{font-size:19px}nav button{padding:10px}h1{font-size:clamp(34px,10.7vw,65px)}.row>*{flex-basis:130px}body{padding:0 4%}.card,article{padding:15px}}
+body{background:#f8f8f5;color:#171e38;font-family:'DM Sans',Arial,sans-serif;max-width:1420px;padding:0 6%}
+button,input,select,dialog,article{color:#171e38;border-color:#dfe1e9}
+button,.link{border-radius:30px;padding:12px 20px;font-weight:600}
+nav{border-color:#e2e3e9}strong i{display:inline-grid;place-items:center;background:#394af4;color:white;border-radius:50%;width:38px;height:38px;padding:0;line-height:1}
+.primary,.link{background:#3748ed;color:white;box-shadow:0 5px 13px #2732ad1f;padding:16px 24px}
+.primary:hover,.link:hover{background:#2331c0}
+.link{display:inline-block;text-decoration:none;font-size:14px;margin:6px 0}
+.tag{color:#3b48c5;font:700 11px 'DM Sans',sans-serif;letter-spacing:1.6px}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3%;margin:44px 0 65px}
+.grid>div{min-width:0}
+h1{font-size:clamp(42px,5.3vw,81px);letter-spacing:-.072em;line-height:1.01;font-weight:600}
+em{font:italic 500 1.06em/1 'Source Serif 4',Georgia,serif;letter-spacing:-.075em;color:#3849eb}
+p,small{color:#5a6378}p{font-size:17px;line-height:1.65}
+.grid p{max-width:430px;margin:20px 0 27px}
+.grid small{margin-top:16px}
+.scene{isolation:isolate;position:relative;aspect-ratio:1.06;border-radius:34px;background:radial-gradient(circle at 52% 40%,#fff,#dbe3ff 52%,#bbc7fb);overflow:hidden;container-type:inline-size}
+.scene:before{content:'';position:absolute;inset:0;background:radial-gradient(#4553a12e 1px,transparent 1px) 0 0/16px 16px;z-index:-1}
+.clock{position:absolute;width:74%;top:6%;left:15%;filter:drop-shadow(0 18px 14px #17259338)}
+.float{display:flex;align-items:center;gap:2.6cqw;position:absolute;text-align:left;background:#fffe;box-shadow:0 12px 32px #13216724;border:1px solid #fff;border-radius:3.5cqw;padding:3cqw;font-size:3.05cqw;line-height:1.45;transition:.25s}
+.float span:not([id]){display:block;font-size:2.4cqw;font-weight:500;color:#586079}
+.float:hover{transform:translateY(-5px) scale(1.03)}
+.f1{top:11%;right:4%;transform:rotate(4deg)}.f2{top:52%;left:4%;transform:rotate(-4deg)}.f3{bottom:9%;right:6%;transform:rotate(3deg)}
+.ico{background:var(--t);border-radius:13px;color:#242c53;display:inline-grid;width:44px;height:44px;place-items:center;flex:none}
+.ico svg{width:55%}.float span[id]{display:flex}.float .ico{width:8.5cqw;height:8.5cqw;border-radius:2.3cqw}
+.tiles button{border-radius:20px;background:#fff;padding:23px;font-size:18px}
+.tiles button:hover{border-color:#6476fa;transform:translateY(-4px)}
+.tiles .ico{display:grid;margin-bottom:22px}.tiles small{margin-bottom:0}
+.tiles{margin:24px 0 55px;gap:16px}
+h2{font-weight:600;font-size:clamp(32px,3.4vw,50px)}
+.note{background:#e9edff;color:#263877}.badge{background:#e6eaff;color:#324198}.hot{background:#ffebcf;color:#944311}
+#account{display:flex;align-items:center;gap:8px}
+#account button:first-child{background:transparent;border:none}
+#account button+button{background:#181f3a;color:white}
+#list{margin-top:20px}article h3{margin:9px 0}article small{margin:3px 0}
+#stats .note{background:#1b2346;color:white;padding:25px;overflow-wrap:anywhere}
+#stats b{display:block;font-size:clamp(18px,2vw,28px);letter-spacing:-.04em}#stats small{color:#c8d1f4}
+dialog{padding:25px;box-shadow:0 30px 90px #10184038}
+details p{max-width:740px}summary{font-weight:600}
+:focus-visible{outline:3px solid #6876ff;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.hand{transform-origin:200px 200px;animation:tick 60s steps(60) infinite}@keyframes tick{to{transform:rotate(360deg)}}}
+@media(max-width:900px){.grid{grid-template-columns:1fr;margin:36px 0;gap:18px}.scene{max-width:510px;width:100%;margin:auto}.tiles{grid-template-columns:1fr 1fr}h1{font-size:clamp(36px,11.6vw,72px)}}
+@media(max-width:600px){body{padding:0 5%}nav{padding:15px 0;gap:4px}strong i{width:29px;height:29px;font-size:23px}strong{font-size:17px}#account{gap:0}#account button{font-size:12px;padding:10px 8px}.tiles{gap:9px}.tiles button{padding:14px;font-size:15px}.tiles small{font-size:13px}.tiles .ico{margin-bottom:12px}.grid p{font-size:16px}.grid .primary{width:100%}.grid small{text-align:center;font-size:12px}.grid{margin-top:25px}.scene{border-radius:22px}dialog{padding:18px}}
 </style>
 <nav><strong><i>∞</i> NeverExpire</strong><div id=account></div></nav>
 <main id=home>
-<section class=grid><div><span class=tag>Personal deadline planner</span>
+<section class=grid><div><span class=tag>✦ &nbsp; Your personal deadline planner</span>
 <h1>From<br>procrastination<br>to <em>proactive.</em></h1>
-<p>Two minutes today could save you thousands. Add a date once and get a calendar alert while there’s still time to cancel, compare or book.</p>
-<button class=primary onclick="openForm()">Add my first reminder →</button> <button onclick="dashboard()">My dashboard</button>
-<small>Free to use · No card or document numbers needed</small></div>
-<div class=stage><div class=row><span class=tag>Example alerts</span><b style="text-align:right">● Coming up</b></div>
-<div class=card><span class="badge hot">In 7 days</span><h3>Annual card fee · ₹5,000</h3><small>Check your fee waiver before the charge posts.</small><button onclick="openForm(1)">Set a card reminder ↗</button></div>
-<div class=card><span class=badge>Tomorrow · 8 AM IST</span><h3>Mumbai → Udaipur</h3><small>Booking opens soon. Review your train and passenger list tonight.</small><button onclick="openForm(2)">Plan a train booking ↗</button></div>
-<b>₹499 a month × 12 = ₹5,988</b><br>What could you save by cancelling one unused subscription?</div></section>
-<h2>What’s on your mind?</h2><p>Pick a starting point. We’ll suggest when to act.</p><div class=tiles id=choices></div>
-<h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Choose how early you want a heads-up. Import the calendar file and check notifications in your calendar. Alerts can then reach you even with this tab closed.</p></details>
+<p>Two minutes today could save you thousands. Get a heads-up before a card fee posts, a free trial renews or train bookings open.</p>
+<button class=primary onclick="openForm()">Add my first reminder &nbsp; →</button>
+<small>Free to use &nbsp; · &nbsp; No card numbers &nbsp; · &nbsp; Calendar alerts</small></div>
+<div class=scene aria-label="Example reminders">
+<svg class=clock viewBox="0 0 400 400" aria-hidden=true><defs><linearGradient id=rim x2="1" y2="1"><stop stop-color="#8b99ff"/><stop offset=".5" stop-color="#4353ef"/><stop offset="1" stop-color="#1b27ad"/></linearGradient><linearGradient id=face x2=".6" y2="1"><stop stop-color="#dedfff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#eceeff"/></linearGradient></defs>
+<circle cx="200" cy="208" r="187" fill="#222da9"/><circle cx="200" cy="200" r="188" fill="url(#rim)"/><circle cx="200" cy="200" r="165" fill="url(#face)" stroke="#2936b5" stroke-width="4"/>
+<circle cx="200" cy="200" r="149" fill="none" stroke="#737daa" stroke-width="7" pathLength="300" stroke-dasharray="0.6 4.4"/>
+<circle cx="200" cy="200" r="143" fill="none" stroke="#262e60" stroke-width="19" pathLength="120" stroke-dasharray="1 9"/>
+<path d="M130 153L200 200 283 115" stroke="#192351" stroke-width="15" stroke-linecap="round" fill="none"/><path class=hand d="M179 170L270 301" stroke="#fd633c" stroke-width="4"/><circle cx="200" cy="200" r="11" fill="#fd633c"/></svg>
+<button class="float f1" onclick="openForm(1)"><span id=pic1></span><div>Card fee · ₹5,000<span>Check waiver in 7 days</span></div></button>
+<button class="float f2" onclick="openForm(2)"><span id=pic2></span><div>Mumbai → Udaipur<span>Booking opens tomorrow</span></div></button>
+<button class="float f3" onclick="openForm(3)"><span id=pic3></span><div>Subscription · ₹499<span>Renews in 3 days</span></div></button>
+</div></section>
+<span class=tag>Reminder templates</span><h2>What’s coming up?</h2><p>Pick a category for a suggested reminder date. Add a separate entry for each card, policy or subscription.</p><div class=tiles id=choices></div>
+<h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Pick a lead time. Save the suggested events to Google Calendar or import a calendar file and check notifications. Alerts can then reach you even with this tab closed.</p></details>
 <details><summary>What happens when a date changes?</summary><p>Edit the reminder here, remove the previous calendar event and import the new one. Calendar exports are snapshots. No payments or bookings happen automatically.</p></details>
 <details><summary>Where do my details go?</summary><p>Guest entries stay in this browser. Clearing browser data removes them. Signed-in entries use a separate Supabase account space. Calendar files include titles and dates. Use nicknames and leave out sensitive details.</p></details></main>
 <section id=board hidden><br><button onclick="landing()">← Home</button><h2>Your deadlines</h2><div id=stats></div><div class=row><input type=search id=query placeholder="Search reminders" aria-label=Search oninput="render()"><select id=filter aria-label="Filter reminders" onchange="render()"><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option></select><button class=primary onclick="openForm()">＋ Add reminder</button></div><div id=list></div></section>
@@ -27,7 +76,12 @@ const $=id=>document.getElementById(id),modal=$('modal'),box=$('body'),types=[
 ['Insurance',30,12,'Compare quotes before renewal.'],['Credit card fee',30,12,'Review spending and fee waivers.'],['Train booking',1,0,'Work back from the train’s origin date.'],['Subscription',3,1,'Decide before the next charge.'],['Passport',180,0,'Allow time for travel requirements.'],['Driving licence',60,0,'Plan your renewal appointment.'],['Warranty',30,0,'Check for repairs before cover ends.'],['Free trial',2,0,'Cancel before billing starts.'],['Other',7,0,'Rent, exams, deposits or a date of your own.']]
 const iso=d=>d.toISOString().slice(0,10),today=()=>iso(new Date(Date.now()+19800000)),shift=(d,n)=>iso(new Date(Date.parse(d)+n*86400000)),fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),money=n=>'₹'+Number(n).toLocaleString('en-IN'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let items=[],db,user,busy=false
-$('choices').innerHTML=types.map(([name,,,hint],i)=>'<button onclick="openForm('+i+')">'+name+' ↗<small>'+hint+'</small></button>').join('')
+function icon(i){
+const paths=['M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z M8 12L11 15L16 9','M2 5H22V19H2Z M2 10H22 M6 15H10','M5 3H19Q21 3 21 6V16Q21 18 18 18H6Q3 18 3 16V6Q3 3 5 3 M3 11H21 M12 3V11 M7 14V15 M17 14V15 M8 18L5 22 M16 18L19 22','M20 8A9 9 0 0 0 4 8 M20 3V8H15 M4 16A9 9 0 0 0 20 16 M4 21V16H9','M4 2H20V22H4Z M7 10A5 5 0 1 0 17 10A5 5 0 1 0 7 10M7 10H17M12 5Q8 10 12 15Q16 10 12 5M9 18H15','M2 4H22V20H2Z M5 16Q8 11 11 16 M6 10A2 2 0 1 0 10 10A2 2 0 1 0 6 10 M14 9H19 M14 13H19','M3 7L12 2L21 7V17L12 22L3 17Z M3 7L12 12L21 7 M12 12V22','M4 3H20 M4 21H20 M6 3Q6 9 12 12Q18 15 18 21 M18 3Q18 9 12 12Q6 15 6 21','M12 4V20M4 12H20']
+return '<i class=ico style="--t:'+['#dce3ff','#ffe2c8','#ccf1e4','#e7dcff'][i%4]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg></i>'
+}
+$('choices').innerHTML=types.map(([name,,,hint],i)=>'<button onclick="openForm('+i+')">'+icon(i)+name+' ↗<small>'+hint+'</small></button>').join('')
+for(let i=1;i<=3;i++)$('pic'+i).innerHTML=icon(i)
 function fail(e){$('error').textContent=e.message||e;setTimeout(()=>$('error').textContent='',7000)}
 function landing(){$('home').hidden=false;$('board').hidden=true;scrollTo(0,0)}
 function dashboard(){$('home').hidden=true;$('board').hidden=false;render();scrollTo(0,0)}
@@ -36,15 +90,25 @@ function openForm(i=0,x={}){
 popup('<h3>'+ (x.id?'Edit':'New')+' reminder</h3><form id=f><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Short name<input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><small>Leave out account and document numbers.</small><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><div class=row><label>Action date<input required type=date max=2199-12-31 min=2000-01-01 id=due></label><label>Time in India<input type=time required id=clock></label></div><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label><div class=note id=preview></div><button class=primary>Save & prepare alert →</button></form>')
 const c=$('category'),d=$('due'),l=$('lead'),r=$('repeat'),a=$('clock')
 function preview(){$('preview').textContent=d.value&&l.validity.valid?'First alert · '+fmt(shift(d.value,-l.value))+' at '+a.value+' IST. Import into your calendar after saving.':'Choose a date to preview your alert.'}
-function preset(){let [n,b,m,h]=types[c.value];$('hint').textContent=h;l.value=b;r.value=m;a.value=c.value==2?'08:00':'09:00';$('rail').hidden=c.value!=2;preview()}
+function preset(){let [n,b,m,h]=types[c.value];$('titleText').placeholder=c.value==1?'e.g. HSBC TravelOne':'e.g. '+n;$('hint').textContent=h;l.value=b;r.value=m;a.value=c.value==2?'08:00':'09:00';$('rail').hidden=c.value!=2;preview()}
 c.value=i;c.onchange=preset;preset();$('origin').oninput=e=>{if(e.target.value){d.value=shift(e.target.value,-60);preview()}}
 if(x.id){$('titleText').value=x.title;d.value=x.due;l.value=x.lead;r.value=x.repeat;a.value=x.clock;$('cost').value=x.cost??''}
 preview();$('f').oninput=preview
 $('f').onsubmit=async e=>{e.preventDefault();let title=$('titleText').value.trim();if(!title)return $('titleText').focus()
 let y={id:x.id||crypto.randomUUID(),title,due:d.value,clock:a.value,lead:+l.value,repeat:+r.value,cost:+$('cost').value,kind:+c.value,done:false,anchor:d.value===x.due?x.anchor:+d.value.slice(-2)}
-if(await persist(y)){dashboard();offer(y)}}
+if(await persist(y)){$('filter').selectedIndex=0;$('query').value='';dashboard();offer(y)}}
 }
-function offer(x){popup('<h3>Saved · one step left</h3><p>'+esc(x.title)+' · '+fmt(x.due)+' at '+x.clock+' IST</p><button class=primary id=export>Download calendar alert ↓</button><small>Open the .ics file in your calendar, save the event and check its alerts. Past alerts cannot be delivered. Some calendars ignore imported notifications.</small><small>For repeat reminders, mark done here to prepare the next alert. Remove any outdated calendar events manually.</small><button onclick="modal.close()">Back to dashboard</button>');$('export').onclick=()=>calendar(x)}
+function offer(x){
+let links=''
+for(let n of new Set([x.lead,0])){
+const date=shift(x.due,-n),start=new Date(date+'T'+x.clock+':00+05:30'),stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+if(+start<=Date.now())continue
+const params=new URLSearchParams({action:'TEMPLATE',text:(n?'Review · ':'Due · ')+x.title,dates:stamp(start)+'/'+stamp(new Date(+start+900000)),details:'Due '+fmt(x.due)+' at '+x.clock+' IST. '+types[x.kind][3],ctz:'Asia/Kolkata'})
+links+='<a class=link target=_blank rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?'+esc(params.toString())+'">'+(n?'Early reminder':'Due date')+' · '+fmt(date)+' ↗</a><br>'
+}
+popup('<h3>Set up alerts</h3><p>'+esc(x.title)+' · '+fmt(x.due)+' at '+x.clock+' IST</p>'+(links?'<b>Google Calendar</b><small>Open each event you want, check its notification time and press Save in Google Calendar. The title and dates will be shared with Google when you open it.</small>'+links+'<hr><b>Or import one calendar file</b><small>Includes early and due alerts when applicable. Check that your calendar accepts both.</small><button id=export>Download .ics ↓</button>':'<p>The date has passed. Edit this reminder to set a future alert.</p>')+'<small>Past alerts are skipped. Calendar events don’t sync with edits here. For recurring items, mark done and add the next event.</small>'+(x.kind===1?'<button onclick="openForm(1)">＋ Add another card</button> ':'')+'<button onclick="modal.close()">Dashboard</button>')
+if($('export'))$('export').onclick=()=>calendar(x)
+}
 function calendar(x){
 let start=new Date(x.due+'T'+x.clock+':00+05:30'),stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
 let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NeverExpire//Planner//EN','BEGIN:VEVENT','UID:'+x.id+'-'+x.due+'@neverexpire','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(new Date(+start+900000)),'SUMMARY:'+x.title.replace(/[\\,;]/g,v=>'\\'+v).replace(/[\r\n]/g,' '),'CLASS:PRIVATE']
@@ -59,7 +123,7 @@ $('list').replaceChildren()
 if(!shown.length)$('list').textContent=items.length?'No matching reminders.':'Start with the next payment you’d rather review first.'
 for(let x of shown){
 let el=document.createElement('article'),n=days(x)
-el.innerHTML='<div><span class="badge '+(!x.done&&n<=x.lead?'hot':'')+'">'+(x.done?'Completed':n<0?-n+' days overdue':n===0?'Today':n===1?'Tomorrow':'In '+n+' days')+'</span> '+types[x.kind][0]+'<h3>'+esc(x.title)+(x.cost?' · '+money(x.cost):'')+'</h3><small>'+fmt(x.due)+' · '+x.clock+' IST · '+(x.repeat?'Every '+x.repeat+' mo':'Once')+'</small><small>'+types[x.kind][3]+'</small></div><div class=actions></div>'
+el.innerHTML='<div>'+icon(x.kind)+' <span class="badge '+(!x.done&&n<=x.lead?'hot':'')+'">'+(x.done?'Completed':n<0?-n+' days overdue':n===0?'Today':n===1?'Tomorrow':'In '+n+' days')+'</span> '+types[x.kind][0]+'<h3>'+esc(x.title)+(x.cost?' · '+money(x.cost):'')+'</h3><small>'+fmt(x.due)+' · '+x.clock+' IST · '+(x.repeat?'Every '+x.repeat+' mo':'Once')+'</small><small>'+types[x.kind][3]+'</small></div><div class=actions></div>'
 function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;el.lastChild.append(b)}
 if(!x.done){btn('Calendar',()=>offer(x));btn('Edit',()=>openForm(x.kind,x))}
 btn(x.done?'Reopen':x.repeat?'Done & renew':'Done',async()=>{
@@ -80,7 +144,7 @@ else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
 async function login(){
-popup('<h3>Sign in</h3><p>Pilot access only. Use your email to receive a private sign-in link. Guest entries stay on this device.</p><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
+popup('<h3>Sign in</h3><p>Pilot access only. Email links are for project team members. Others can use guest mode. Guest entries stay on this device.</p><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
 $('auth').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true
 try{let {error}=await db.auth.signInWithOtp({email:$('mail').value,options:{emailRedirectTo:location.origin+location.pathname}});$('result').textContent=error?error.message:'Open the link in this same browser.'}catch{$('result').textContent='Connection failed. Please retry.'}finally{b.disabled=false}}}
 async function init(){
@@ -94,6 +158,7 @@ $('account').innerHTML=user?'<button id=out>Sign out</button>':db?'<button oncli
 if(user){$('out').onclick=async()=>{let {error}=await db.auth.signOut({scope:'local'});if(error)fail(error)}
 let {data,error}=await db.from('reminders').select('id,data').eq('owner',user.id);if(error)throw error;items=data.map(r=>({...r.data,id:r.id}));dashboard()}
 else items=JSON.parse(localStorage.getItem('ne.v1')||'[]')
+$('account').insertAdjacentHTML('afterbegin','<button onclick="dashboard()">My dashboard</button>')
 document.body.inert=false
 }
 document.body.inert=true
