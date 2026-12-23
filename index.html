@@ -22,7 +22,7 @@
 <footer>© Yash Bhansali · NeverExpire <a href="mailto:ybhansali17@gmail.com">ybhansali17@gmail.com</a></footer>
 <dialog id=modal><button style="float:right" onclick="modal.close()">Close</button><div id=body></div></dialog><div role=alert id=error></div>
 <script>
-const url='',key='';
+const url='https://gyaqmxpspdakborgdizh.supabase.co',key='sb_publishable_LxZlcsI2Ysc9nS7tZ4Ds_g_Hr02Q0ZN';
 const $=id=>document.getElementById(id),modal=$('modal'),box=$('body'),types=[
 ['Insurance',30,12,'Compare quotes before renewal.'],['Credit card fee',30,12,'Review spending and fee waivers.'],['Train booking',1,0,'Work back from the train’s origin date.'],['Subscription',3,1,'Decide before the next charge.'],['Passport',180,0,'Allow time for travel requirements.'],['Driving licence',60,0,'Plan your renewal appointment.'],['Warranty',30,0,'Check for repairs before cover ends.'],['Free trial',2,0,'Cancel before billing starts.'],['Other',7,0,'Rent, exams, deposits or a date of your own.']]
 const iso=d=>d.toISOString().slice(0,10),today=()=>iso(new Date(Date.now()+19800000)),shift=(d,n)=>iso(new Date(Date.parse(d)+n*86400000)),fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),money=n=>'₹'+Number(n).toLocaleString('en-IN'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -80,13 +80,13 @@ else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
 async function login(){
-popup('<h3>Sign in</h3><p>Use your email to receive a private sign-in link. Guest entries stay on this device.</p><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
+popup('<h3>Sign in</h3><p>Pilot access only. Use your email to receive a private sign-in link. Guest entries stay on this device.</p><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
 $('auth').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true
-try{let {error}=await db.auth.signInWithOtp({email:$('mail').value,options:{emailRedirectTo:location.origin+location.pathname}});$('result').textContent=error?error.message:'Check your inbox and open the link on this device.'}catch{$('result').textContent='Connection failed. Please retry.'}finally{b.disabled=false}}}
+try{let {error}=await db.auth.signInWithOtp({email:$('mail').value,options:{emailRedirectTo:location.origin+location.pathname}});$('result').textContent=error?error.message:'Open the link in this same browser.'}catch{$('result').textContent='Connection failed. Please retry.'}finally{b.disabled=false}}}
 async function init(){
-if(url){
+if(url && location.protocol==='https:'){
 await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=resolve;s.onerror=()=>reject(Error('Sign-in unavailable. Reload to retry.'));document.head.append(s)})
-db=supabase.createClient(url,key)
+db=supabase.createClient(url,key,{auth:{flowType:'pkce'}})
 let {data,error}=await db.auth.getSession();if(error)throw error;user=data.session?.user
 db.auth.onAuthStateChange((event,s)=>{if(s?.user?.id!==user?.id)location.reload()})
 }
