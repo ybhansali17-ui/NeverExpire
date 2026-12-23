@@ -18,7 +18,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: test -s index.html && mkdir site && cp index.html site/
+      - name: Package local browser tools
+        shell: bash
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund --omit=optional pdfjs-dist@4.10.38 tesseract.js@6.0.1 tesseract.js-core@6.1.2 @tesseract.js-data/eng@1.0.0 @supabase/supabase-js@2.121.0
+          mkdir -p site/vendor
+          cp index.html site/
+          cp node_modules/pdfjs-dist/build/pdf{,.worker}.min.mjs site/vendor/
+          cp node_modules/tesseract.js/dist/{tesseract,worker}.min.js site/vendor/
+          cp node_modules/tesseract.js-core/*lstm.wasm.js site/vendor/
+          cp node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz site/vendor/
+          for pkg in tesseract.js tesseract.js-core pdfjs-dist; do cp node_modules/$pkg/LICENSE* site/vendor/$pkg-LICENSE.txt; done
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js site/vendor/
+          test -s site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
