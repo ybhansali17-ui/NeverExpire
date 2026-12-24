@@ -290,6 +290,156 @@ body.previewing #account #google{background:transparent;color:#313982;border:1px
 #board #tabs button{font-size:11.5px}
 #board #hello{line-height:1.15}
 }
+:root{color-scheme:light;--paper:#f6f7fb;--surface:#fff;--ink:#1c2240;--muted:#59647e;--border:#e4e6f0;--accent:#4543c8;--pale:#edeeff;--mint:#dcf7ee;--green:#146151}
+body:has(#board:not([hidden])){max-width:1400px;background:var(--paper);padding:0 4%}
+body,body:has(#board:not([hidden])),#board,dialog{color:var(--ink)}
+#board{--line:var(--border)}
+#theme{font-size:22px;line-height:1;padding:6px;width:39px;height:39px}
+#board>.dtop{margin:22px 0 20px}
+#sections,#briefing,#instant,.detailLine,.win,#score,#briefing button,.module .flag{display:flex;align-items:center}
+#sections{gap:26px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow:auto;scrollbar-width:thin}
+#sections button{color:var(--muted);padding:8px 0 13px;border:none;border-radius:0;background:none;box-shadow:none;font-weight:650;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+#sections button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#briefing{gap:16px;flex-wrap:wrap;margin-bottom:14px}
+#briefing button{background:none;border:0;padding:0;gap:8px;color:var(--muted);font-weight:550;box-shadow:none}
+#briefing #brief{color:var(--ink);font-weight:700;margin-right:auto}
+#brief:before{content:'';height:8px;width:8px;background:#1ba486;border-radius:50%;box-shadow:0 0 0 4px #1ba48618;margin:0 4px}
+#risk{color:#b44527}
+#score span{width:37px;height:37px;border-radius:50%;background:conic-gradient(#21ad8c var(--pct),var(--border) 0);display:grid;place-items:center}
+#score span b{width:30px;height:30px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:12px;color:var(--ink)}
+#board #widgets{border-radius:21px;background:linear-gradient(110deg,#242948,#1c2141)}
+#board #widgets button:first-child{background:linear-gradient(112deg,#333a88,#5956bc 70%,#9e89dd)}
+#board #widgets button:first-child:before{background-image:url("data:image/svg+xml,%3Csvg width='250' height='150' viewBox='0 0 250 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff5c3'/%3E%3Cstop offset='1' stop-color='%23ffab87'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='201' cy='74' r='32' fill='url(%23a)'/%3E%3Ccircle cx='201' cy='74' r='43' fill='none' stroke='%23ffffff40'/%3E%3Cpath d='M42 150L136 76L178 97L250 68V150' fill='%23baa3ed'/%3E%3Cpath d='M0 150Q124 86 177 106L250 89V150' fill='%237779cb'/%3E%3Cpath d='M45 150Q120 140 181 115T250 108V150' fill='%234b4aa2'/%3E%3Cpath d='M87 150Q194 146 250 123V150' fill='%232c346f'/%3E%3Cpath d='M228 75l-9 29h5l-10 20h28l-10-20h5zM210 106l-10 26h21z' fill='%232e376e'/%3E%3Cpath d='M140 35q5-1 8 4q2-5 8-6m-38 19q4 0 7 3q1-3 6-5' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-size:auto 100%;mask-image:linear-gradient(90deg,transparent 22%,black 75%)}
+#board #widgets button:first-child b,#board #widgets button:first-child small{text-shadow:0 1px 4px #25245e99;max-width:73%}
+#board #widgets button{min-height:150px}
+#board .secure{margin:12px 0}
+#board .tray,#reports,#instant,dialog{background:var(--surface);border:1px solid var(--border)}
+#instant{padding:5px 6px 5px 16px;border-radius:16px;gap:8px;margin-bottom:12px}
+#instant span{font-size:22px;color:var(--accent)}
+#instant input{font-size:16px;margin:0;flex:1;padding:8px;border:0;background:none}
+#instant input::placeholder{color:var(--muted)}
+#instant button,.mini{background:var(--pale);color:var(--accent);border:none;padding:10px 15px;border-radius:12px}
+#board #fast{margin-bottom:16px}
+#board #fast .quickLabel{display:none}
+#board #reports{margin-bottom:14px}
+#board #reports button{color:var(--ink);padding:13px 18px}
+#board #reports small{color:var(--muted)}
+#workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#workspace .module{margin:0}
+#board:not([data-view="0"]) :is(#reports,#fast,#instant,#desk,#widgets,#briefing),#board[data-view="0"] #workspace,#board:not([data-view="1"]) #summary,#board.isNew #briefing{display:none!important}
+#board[data-view="1"] #summary{margin-top:20px}
+#board[data-view="1"] #workspace .module:nth-child(2){grid-row:1;grid-column:1}
+#monthInfo{white-space:pre-line;overflow-wrap:anywhere}
+.bars button.peak i{background:#16ab85}
+#board .module h3{font-size:22px}
+.module{overflow-wrap:anywhere}
+.module small,.detailLine small,.win small{color:var(--muted);font-weight:450;font-size:14px}
+.module .mini,.module .primary{margin:8px 6px 8px 0}
+.detailLine,.win{width:100%;padding:14px 0;text-align:left;border:0;border-top:1px solid var(--border);border-radius:0;gap:12px;color:var(--ink);background:none;overflow-wrap:anywhere}
+.detailLine>span,.win span{flex:1;min-width:0;font-size:16px}
+.detailLine small,.win small{margin:2px 0 0}
+.detailLine:hover{color:var(--accent);transform:none;box-shadow:none}
+.module .flag{font-size:12px;border-radius:8px;padding:5px 10px;margin:-5px 0 13px 56px}
+.flag[aria-pressed=true]{color:var(--green);background:var(--mint)}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:16px 0}
+.deck button,.wrapped{padding:20px;display:flex;flex-direction:column;gap:9px;color:white;text-align:left;border:0;border-radius:18px;background:repeating-radial-gradient(circle at 115% -10%,transparent 0 10px,#ffffff14 11px 12px),linear-gradient(130deg,#192042,#474594)}
+.deck button:nth-child(even){background:repeating-radial-gradient(circle at 115% -10%,transparent 0 10px,#ffffff14 11px 12px),linear-gradient(120deg,#0e393c,#11726a)}
+.deck button strong{letter-spacing:-.04em;font-size:20px;overflow-wrap:anywhere;max-width:100%}
+.deck button small,.wrapped small{color:#fff!important;margin:0;font-size:12px}
+.deck progress{width:100%;height:8px;accent-color:#a0f7d6}
+.wrapped{margin:16px 0}
+.wrapped b{font-size:38px;letter-spacing:-.04em}
+#board .entry .core{cursor:pointer}
+#board .entry .core:focus-visible{outline:2px solid var(--accent)}
+#board #fast button{padding:7px 10px}
+#demoBar{scroll-margin-top:80px}
+#board :is(#sections,#instant,#workspace,#summary){scroll-margin-top:90px}
+html.dark{color-scheme:dark;--paper:#101323;--surface:#1a1e33;--ink:#f0f1ff;--muted:#bac1da;--border:#343a53;--accent:#bbbaff;--pale:#30365d;--mint:#183e3c;--green:#a5f1dc}
+.dark body,.dark body:has(#board:not([hidden])){background:var(--paper)}
+.dark body :is(p,small,#motto,#reports small,#board .statsTop){color:var(--muted)}
+.dark body :is(input,select,button,article,dialog){color:var(--ink);background-color:var(--surface);border-color:var(--border)}
+.dark body :is(h2,h3,h4,label,summary,footer,details,nav,strong,#board .entry,.reviewRow button){color:var(--ink);border-color:var(--border)}
+.dark body :is(.primary,.link),.dark #demoBar .primary{background:#5c56db;color:white}
+.dark body :is(.storage,.shieldbox,.tick,.smallAct button:first-child){background:var(--mint);color:var(--green)}
+.dark body :is(.note,.badge,#nameBtn,.mini,#instant button,#alertState,.policyInfo>div,#demoBar,.reviewRow button:hover,.result){background:var(--pale);color:var(--ink)}
+.dark #board :is(.tray input,.tray select,.dayhead button,#sorter,.entry .smallAct button),.dark #f :is(input,select){background:#242a44;color:var(--ink);border-color:var(--border)}
+.dark #board :is(.tag,#fast .moreQuick,#tabs button,.week button,#again),.dark :is(#again,#demoBar #tour,.tag,.previewing #account #google),.dark .previewing #account #google{color:var(--accent)}
+.dark #board :is(.week button.picked,#tabs button[aria-pressed=true],.week button.dot){background:#373d7b;color:white}
+.dark #board :is(.week button,.entry){background:var(--surface)}
+.dark #board .week button.dot:after{background:#ffc088}
+.dark #board #tabs button[aria-pressed=true]{border-color:var(--accent)}
+.dark #board :is(#widgets button,#widgets small,.statsTop,.deck button){color:white}
+.dark #board #reports button:hover{background:#2c3453}
+.dark #board :is(#risk,.urgent){color:#ffb894}
+.dark #board .entry .core:hover .lineTitle{color:var(--accent)}
+.dark #board #widgets button{background-color:transparent}
+.dark .previewing dialog #body:before{color:#bdc6ff}
+.dark :is(.paper,.paper b,.paper .topline,.paper small,.paper p){color:#1c2240}
+.dark #f #preview{background:var(--pale);color:var(--ink)}
+.dark #body .policyInfo>div{background:var(--surface)}
+.dark #body .wrapped{color:white}
+.dark #board #fast button{border-color:var(--border)}
+.dark #home .benefits>div,.dark #home details{background:var(--surface);color:var(--ink)}
+.dark #home .launch em{color:#c3c2ff}
+.dark #home .tiles button{color:var(--ink)}
+.dark body .detailLine{background:none}
+.dark #body .reviewRow{border-color:var(--border)}
+@media(max-width:980px){#board #widgets button:first-child:before{background-size:auto 75%}}
+@media(max-width:760px){
+#workspace{grid-template-columns:minmax(0,1fr)}
+#sections{gap:17px}
+#sections button{font-size:13px}
+#board #widgets button{min-height:0}
+#board #widgets button:first-child{min-height:105px}
+#board #widgets button:first-child:before{background-size:auto 94%}
+#board #reports button{padding:12px 3px}
+#briefing{gap:8px;justify-content:space-between}
+#briefing button{font-size:12px}
+#briefing #brief{width:100%}
+#score span{width:31px;height:31px}#score span b{width:25px;height:25px;font-size:11px}
+#instant{padding-left:10px;gap:0}
+#instant input{font-size:16px}
+#instant button{font-size:12px;padding:11px}
+#board #fast button{padding:0 4px}
+#board .dtop .actions button{padding:10px}
+#board .dtop .actions #theme{padding:3px}
+#board>.dtop{margin:16px 0 12px}
+#board .tray.module{padding:16px}
+#board #hello{font-size:clamp(25px,7vw,32px)}
+#board #sections{justify-content:space-between;gap:9px}
+#board #sections button{font-size:clamp(11px,3.35vw,14px)}
+}
+.dark #board #cal .dayhead button,.dark #board #cal .week button.today{background:#303958;color:#edf0ff}
+.dark #demoBar small,.dark #demoBar div{color:#e6ecff}
+.dark #board #reports button+button{border-color:var(--border)}
+.dark #board .entry .smallAct button:first-child{background:#183e3c;color:#a5f1dc}
+.dark #body .shieldbox,.dark #body .note,.dark #body .note b,.dark #body .note small{color:var(--ink)}
+.dark #board .tray .bars button,.dark #board .tray summary{color:var(--ink)}
+.dark #board #summary .bars i{background:#9997ff}
+.dark #board #summary .bars .peak i{background:#55e5c0}
+#board[data-view="2"] #workspace{grid-template-columns:minmax(240px,1fr) minmax(0,2fr)}
+#roster button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:12px;margin:6px 0;overflow-wrap:anywhere}
+#roster button[aria-pressed=true]{background:var(--pale);color:var(--accent);border-color:var(--accent)}
+#roster i{display:grid;place-items:center;border-radius:50%;height:32px;width:32px;flex:none;font-style:normal;background:var(--mint);color:var(--green)}
+#roster b{margin-left:auto}
+#todo label{display:flex;gap:10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--border)}
+#todo input{width:20px;height:20px;accent-color:#5c56db;flex:none}
+#body #saveTasks,#body #finishTask,#body #editTask{margin-top:8px}
+#board[data-view="1"] #workspace{display:block;columns:2;column-gap:18px}
+#board[data-view="1"] #workspace .tray{break-inside:avoid;margin-bottom:18px;display:inline-block;width:100%}
+#board #summary .bars{overflow:auto}
+#board #summary .bars button{min-width:30px}
+#board #cal .week button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+#board.isNew[data-view="1"] #summary{display:block!important}
+@media(max-width:760px){
+#board[data-view="2"] #workspace{grid-template-columns:minmax(0,1fr)}
+#board[data-view="1"] #workspace{columns:1}
+#roster{display:flex;overflow:auto;gap:8px}
+#roster button{width:auto;white-space:nowrap;padding:7px 10px}
+#roster i{height:24px;width:24px}
+#board #widgets button:first-child:before{background-size:auto 85%}
+#board #instant input::placeholder{font-size:14px}
+}
 </style>
 <nav><strong><i>∞</i> NeverExpire</strong><button id=again onclick="enterDemo()">Explore demo</button><div id=account></div></nav>
 <main id=home>
@@ -311,12 +461,15 @@ body.previewing #account #google{background:transparent;color:#313982;border:1px
 <section id=board hidden>
 <div id=demoBar hidden><div><b>Demo<span> · Mira’s dashboard</span></b><small>Sample data only. Changes are temporary.</small></div><button id=tour onclick="window.tour()">Take tour</button><button class=primary id=exitDemo onclick="window.exitDemo()">Start my own dashboard</button></div>
 <div class=dtop><div><span class=tag id=todayTag></span><div class=welcome><h2 id=hello></h2><button id=nameBtn title="Change your greeting" aria-label="Change your greeting"></button></div><p id=motto></p></div>
-<div class=actions><button id=hideCosts aria-label="Hide amounts"></button><button onclick="scanner()" id=scanAction>⛶ &nbsp;Scan</button><button class=primary onclick="picker()">＋ Add reminder</button></div></div>
-<div id=widgets></div><div class=secure><button class=storage onclick="privacy()" id=privacyButton></button><button class=storage onclick="alerts()" id=alertState></button></div>
+<div class=actions><button id=theme aria-label="Switch theme"></button><button id=hideCosts aria-label="Hide amounts"></button><button onclick="scanner()" id=scanAction>⛶ &nbsp;Scan</button><button class=primary onclick="picker()">＋ Add reminder</button></div></div>
+<div id=sections aria-label="Dashboard sections"><button onclick="changeSpace(0)">Today</button><button onclick="changeSpace(1)">Money</button><button onclick="changeSpace(2)">Family</button><button onclick="changeSpace(3)">Travel</button><button onclick="changeSpace(4)">Purchases</button></div>
+<div id=briefing><button id=brief></button><button onclick="riskPopup()">Money at risk <b id=risk></b></button><button id=score onclick="scoreInfo()"></button></div>
+<div id=widgets></div><div id=workspace></div><div class=secure><button class=storage onclick="privacy()" id=privacyButton></button><button class=storage onclick="alerts()" id=alertState></button></div>
 <div id=reports aria-label="Planning tools">
 <button onclick="report(0)"><span>This week<small id=weekSum></small></span></button>
 <button onclick="report(1)"><span>Subscriptions<small id=subSum></small></span></button>
 <button onclick="report(2)"><span>Card fees<small id=cardSum></small></span></button></div>
+<form id=instant onsubmit="event.preventDefault();quickSentence()"><span>✦</span><input id=sentence aria-label="Describe a reminder" maxlength=150 required placeholder="Netflix ₹649 every month on the 15th"><button>Quick add →</button></form>
 <div id=fast aria-label="Quick add"></div>
 <div id=desk><section class=tray><div class=dtop><h3>Reminders <span class=badge id=num></span></h3><select id=sorter aria-label="Sort reminders" onchange="render()"><option>Earliest first</option><option>Highest cost</option><option>A to Z</option></select></div>
 <div id=tabs></div><select id=filter hidden><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option><option>7 days</option></select>
@@ -329,27 +482,282 @@ body.previewing #account #google{background:transparent;color:#313982;border:1px
 <script>
 const url='https://gyaqmxpspdakborgdizh.supabase.co',key='sb_publishable_LxZlcsI2Ysc9nS7tZ4Ds_g_Hr02Q0ZN';
 const $=id=>document.getElementById(id),modal=$('modal'),box=$('body'),types=[
-['Insurance',30,12,'Compare quotes before renewal.'],['Credit card fee',30,12,'Review spending and fee waivers.'],['Train booking',1,0,'Work back from the train’s origin date.'],['Subscription',3,1,'Decide before the next charge.'],['Passport',180,0,'Allow time for travel requirements.'],['Driving licence',60,0,'Plan your renewal appointment.'],['Warranty',30,0,'Check for repairs before cover ends.'],['Free trial',2,0,'Cancel before billing starts.'],['Other',7,0,'Rent, exams, deposits or a date of your own.'],['Card payment',5,0,'Check your statement and pay by the due date.'],['Utility bill',3,0,'Check your balance before payment.'],['Fixed deposit',15,0,'Review maturity instructions.'],['Lease',60,0,'Review your notice period.'],['Flight',2,0,'Check travel documents. Use India time.'],['SIP',3,1,'Check funds before the debit.']]
+['Insurance',30,12,'Compare quotes before renewal.'],['Credit card fee',30,12,'Review spending and fee waivers.'],['Train booking',1,0,'Work back from the train’s origin date.'],['Subscription',3,1,'Decide before the next charge.'],['Passport',180,0,'Allow time for travel requirements.'],['Driving licence',60,0,'Plan your renewal appointment.'],['Warranty',30,0,'Check for repairs before cover ends.'],['Free trial',2,0,'Cancel before billing starts.'],['Other',7,0,'Rent, exams, deposits or a date of your own.'],['Card payment',5,0,'Check your statement and pay by the due date.'],['Utility bill',3,0,'Check your balance before payment.'],['Fixed deposit',15,0,'Review maturity instructions.'],['Lease',60,0,'Review your notice period.'],['Flight',2,0,'Check travel documents. Use India time.'],['SIP',3,1,'Check funds before the debit.'],['Visa',60,0,'Verify entry and stay limits with the destination.'],['Return window',2,0,'Check the seller’s last return date.']]
 const iso=d=>d.toISOString().slice(0,10),today=()=>iso(new Date(Date.now()+19800000)),shift=(d,n)=>iso(new Date(Date.parse(d)+n*86400000)),fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),money=n=>masked?'••••':'₹'+Number(n).toLocaleString('en-IN'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let items=[],db,user,busy=false
 function icon(i){
 const paths=['M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z M8 12L11 15L16 9','M2 5H22V19H2Z M2 10H22 M6 15H10','M5 3H19Q21 3 21 6V16Q21 18 18 18H6Q3 18 3 16V6Q3 3 5 3 M3 11H21 M12 3V11 M7 14V15 M17 14V15 M8 18L5 22 M16 18L19 22','M20 8A9 9 0 0 0 4 8 M20 3V8H15 M4 16A9 9 0 0 0 20 16 M4 21V16H9','M4 2H20V22H4Z M7 10A5 5 0 1 0 17 10A5 5 0 1 0 7 10M7 10H17M12 5Q8 10 12 15Q16 10 12 5M9 18H15','M2 4H22V20H2Z M5 16Q8 11 11 16 M6 10A2 2 0 1 0 10 10A2 2 0 1 0 6 10 M14 9H19 M14 13H19','M3 7L12 2L21 7V17L12 22L3 17Z M3 7L12 12L21 7 M12 12V22','M4 3H20 M4 21H20 M6 3Q6 9 12 12Q18 15 18 21 M18 3Q18 9 12 12Q6 15 6 21','M12 4V20M4 12H20']
+paths[15]=paths[4];paths[16]='M3 8L8 3M3 8L8 13M3 8H14A6 6 0 0 1 14 20H10';paths[9]=paths[1];paths[10]='M13 2L4 14H11L10 22L20 9H13Z';paths[11]=paths[14]='M3 9L12 3L21 9ZM5 12V19M12 12V19M19 12V19M3 21H21';paths[12]='M3 11L12 3L21 11V21H3ZM9 21V14H15V21';paths[13]='M12 2L14 10L22 15L14 14L13 21H11L10 14L2 15L10 10Z'
 return '<i class=ico style="--t:'+['#dce3ff','#ffe2c8','#ccf1e4','#e7dcff'][i%4]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+(paths[i]||paths[8])+'"/></svg></i>'
 }
 $('choices').innerHTML=types.map(([name,,,hint],i)=>'<button onclick="openForm('+i+')">'+icon(i)+name+' ↗<small>'+hint+'</small></button>').join('')
 
 function fail(e){$('error').textContent=e.message||e;setTimeout(()=>$('error').textContent='',7000)}
 let demo=false,priorItems=[],demoName='Mira',previousMask=false
+let space=0,tripEnd='',buffer=0
+const live=()=>items.filter(x=>!x.done).sort(byDate)
+const owner=x=>x.person?.trim()||([4,5].includes(x.kind)&&/ · (Passport|Driving licence)$/i.test(x.title)?x.title.split(' · ')[0]:'Me')
+const totalOf=(xs,f)=>xs.reduce((a,x)=>a+(+f(x)||0),0)
+const yearNow=()=>+today().slice(0,4)
+const reviewBy=x=>shift(x.due,-Math.max(...targets(x)))
+const attention=()=>live().filter(x=>reviewBy(x)<=today())
+function changeSpace(n){
+ space=n;render();$('sections').scrollIntoView({block:'nearest'})
+}
+function addButton(el,html,action,cls=''){
+ let b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=action;el.append(b);return b
+}
+function line(el,x,detail,action){
+ return addButton(el,mark(x.title,x.kind)+'<span>'+esc(x.title)+'<small>'+esc(detail)+'</small></span>'+glyph('up'),action||(()=>detailsFor(x)),'detailLine')
+}
+function block(el,title,hint=''){
+ const section=document.createElement('section')
+ section.className='tray module'
+ section.innerHTML='<h3>'+esc(title)+'</h3>'+(hint?'<small>'+esc(hint)+'</small>':'')
+ el.append(section);return section
+}
+function duplicateSet(){
+ const groups=new Map()
+ for(const x of live().filter(x=>x.kind===3||x.kind===7)){
+ const key=x.title.toLowerCase().replace(/\b(monthly|annual|yearly|subscription|plan|trial|free)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'')
+ if(!key)continue
+ if(!groups.has(key))groups.set(key,[])
+ groups.get(key).push(x)
+ }
+ return [...groups.values()].filter(g=>g.length>1).flat()
+}
+function potential(){
+ const dup=new Set(duplicateSet())
+ return live().filter(x=>x.cost>0&&distance(x)>=0&&distance(x)<=30&&([1,7].includes(x.kind)||dup.has(x)||x.kind===3&&x.reviewPlan))
+}
+function riskPopup(){
+ const list=potential()
+ popup('<h3>Money at risk</h3><div class=shieldbox>'+money(totalOf(list,x=>x.cost))+' to check</div><small>Next charge per card fee, trial, flagged plan or possible duplicate within 30 days. These are charges to review, not guaranteed savings.</small><div id=riskList></div><button onclick="report(1)">Review subscriptions</button>')
+ for(let x of list)line($('riskList'),x,fmt(x.due)+' · '+money(x.cost),()=>detailsFor(x))
+}
+function readiness(){
+ const act=live(),over=act.filter(x=>distance(x)<0),noLead=act.filter(x=>Math.max(...targets(x))===0),d=duplicateSet()
+ const ratio=n=>act.length?n/act.length:0
+ return {over,noLead,d,score:act.length?Math.round(100-60*ratio(over.length)-25*ratio(noLead.length)-15*ratio(d.length)):null}
+}
+function scoreInfo(){
+ const {over,noLead,d,score}=readiness()
+ popup('<h3>Life health score</h3><div class=shieldbox>'+(score==null?'Add a date to start':score+' / 100')+'</div><small>Measures the organisation of your active reminders only. Each component is the share of reminders passing that check. It cannot detect missing items or verify alert delivery.</small><div id=checksList></div>')
+ for(const [weight,title,bad] of [[60,'On time',over],[25,'Advance notice',noLead],[15,'No duplicate flag',d]]){
+ const el=block($('checksList'),title+' · '+weight+'%',bad.length?bad.length+' to check':'Nothing to fix')
+ for(let x of bad)line(el,x,fmt(x.due),()=>openForm(x.kind,x))
+ }
+}
+function briefing(){
+ const now=attention(),late=now.filter(x=>distance(x)<0)
+ const {score}=readiness()
+ $('score').innerHTML='<span style="--pct:'+(score||0)+'%"><b>'+(score??'–')+'</b></span>Life health'
+ $('brief').textContent=late.length?late.length+' overdue · '+now.length+' in your review window':now.length?now.length+' ready to review today':'Nothing urgent today'
+ $('brief').onclick=()=>{if(!now.length)return report(0);popup('<h3>Today’s briefing</h3><small>Review these before the deadline. Times are in India.</small><div id=todayList></div>');for(const x of now)line($('todayList'),x,when(x)+' · '+insight(x))}
+ $('risk').textContent=money(totalOf(potential(),x=>x.cost))
+}
+function historyOf(x){return Object.entries(x.wins||{}).filter(([year])=>/^20\d\d$/.test(year)).map(([year,amount])=>({day:year,amount:+amount}))}
+function wrapped(year=yearNow()){
+ const logs=items.flatMap(x=>historyOf(x).map(r=>({...r,title:x.title})))
+ const years=[...new Set([yearNow(),...logs.map(x=>+x.day.slice(0,4))])].sort((a,b)=>b-a)
+ const legacy=totalOf(items,x=>Math.max(0,(x.saved||0)-totalOf(historyOf(x),l=>l.amount)))
+ const list=logs.filter(x=>+x.day.slice(0,4)===year).sort((a,b)=>b.amount-a.amount)
+ popup('<h3>Savings Wrapped</h3><select id=reportYear aria-label="Report year">'+years.map(y=>'<option>'+Number(y)+'</option>').join('')+'</select><div class=wrapped><small>YOU SAVED IN '+Number(year)+'</small><b>'+money(totalOf(list,x=>x.amount))+'</b>'+list.length+' reminders with savings</div><div id=wins></div><small>Based on savings you entered. Deleted reminders are excluded.</small>')
+ $('reportYear').value=year;$('reportYear').onchange=e=>wrapped(+e.target.value)
+ if(!list.length)$('wins').textContent='Use Resolve to record a waived fee or cancelled charge.'
+ for(const x of list)$('wins').insertAdjacentHTML('beforeend','<div class=win><span>'+esc(x.title)+'<small>'+esc(x.day)+' total'+'</small></span><b>'+money(x.amount)+'</b></div>')
+ if(legacy)$('wins').insertAdjacentHTML('beforeend','<small>Earlier undated savings · '+money(legacy)+' excluded from yearly totals.</small>')
+}
+function delta(x){
+ if(!x.previousCost||!x.cost)return 'Compare a renewal quote'
+ const n=+(x.cost-x.previousCost).toFixed(2)
+ return n===0?'Price unchanged':(n>0?'Up ':'Down ')+money(Math.abs(n))+' · '+Math.abs(100*n/x.previousCost).toFixed(1)+'%'
+}
+function comparePrice(x){
+ popup('<h3>Compare renewal</h3><b>'+esc(x.title)+'</b><form id=compare><label>Previous price ₹<input id=oldPrice type=number required min=".01" max=999999999 step=.01></label><label>New quote ₹<input id=newPrice type=number required min=".01" max=999999999 step=.01></label><div class=shieldbox id=diff></div><small>Compare the same duration and coverage. Saving updates the amount in your forecast.</small><button class=primary>Save new price</button></form>')
+ $('oldPrice').value=x.previousCost||x.cost||'';$('newPrice').value=x.previousCost?x.cost:''
+ const revised=()=>({...x,previousCost:+$('oldPrice').value,cost:+$('newPrice').value})
+ $('compare').oninput=()=>$('diff').textContent=delta(revised())
+ $('compare').oninput()
+ $('compare').onsubmit=async e=>{e.preventDefault();if(await persist(revised())){modal.close();render()}}
+}
+function moneyView(el){
+ const act=live(),dupes=duplicateSet(),subs=act.filter(x=>[3,7].includes(x.kind))
+ const box=block(el,'Subscription detective','Similar names can be separate accounts. Flag any plan for review before its next charge.')
+ addButton(box,'Estimate annual savings ↗',()=>report(1),'mini')
+ for(let x of subs){
+ const div=document.createElement('div');box.append(div)
+ line(div,x,(dupes.includes(x)?'Possible duplicate · ':'')+fmt(x.due)+(x.cost?' · '+money(x.cost):''),()=>openForm(x.kind,x))
+ let flag=addButton(div,x.reviewPlan?'Flagged ✓':'Flag for review',async()=>{if(await persist({...x,reviewPlan:!x.reviewPlan}))render()},'flag')
+ flag.setAttribute('aria-pressed',!!x.reviewPlan)
+ }
+ const cards=block(el,'Card collection','Review each fee and update eligible spending.')
+ const deck=document.createElement('div');deck.className='deck';cards.append(deck)
+ for(let x of act.filter(x=>x.kind===1)){
+ let b=addButton(deck,'<small>ANNUAL FEE · '+fmt(x.due)+'</small><strong>'+esc(x.title)+'</strong><b>'+money(x.cost)+'</b><small>'+esc(x.goal?(x.spent>=x.goal?'Check waiver eligibility':money(x.goal-x.spent)+' to goal'):'Set a spending goal')+'</small>',()=>{openForm(1,x);$('optional').open=true;$('spent').focus()})
+ if(x.goal)b.insertAdjacentHTML('beforeend','<progress aria-label="Goal progress" max="100" value="'+Math.min(100,100*x.spent/x.goal)+'"></progress>')
+ }
+ addButton(cards,'＋ Card fee',()=>openForm(1),'mini')
+ const renew=block(el,'Renewal prices','Compare last time with this year’s quote.')
+ for(const x of act.filter(x=>[0,1,3,12].includes(x.kind)))line(renew,x,delta(x),()=>comparePrice(x))
+ addButton(renew,'＋ Policy',()=>openForm(0),'mini')
+ const yr=block(el,'Your year','Review the money you’ve saved and upcoming commitments.')
+ addButton(yr,'Savings Wrapped ↗',()=>wrapped(),'primary')
+ addButton(yr,'12-month forecast ↓',()=>{$('summary').querySelector('details').open=true;$('summary').scrollIntoView({block:'center'})},'mini')
+}
+let selectedPerson=''
+function familyView(el){
+ const names=[...new Set(live().map(owner))].sort((a,b)=>a==='Me'?1:b==='Me'?-1:a.localeCompare(b))
+ const top=block(el,'Family circle','Organise dates by nickname. Only you can access this view in your account.')
+ const roster=document.createElement('div');roster.id='roster';top.append(roster)
+ if(!names.includes(selectedPerson))selectedPerson=names[0]||''
+ for(const name of names){
+ const count=live().filter(x=>owner(x)===name).length
+ const b=addButton(roster,'<i>'+esc(name.slice(0,1).toUpperCase())+'</i>'+esc(name)+'<b>'+count+'</b>',()=>{selectedPerson=name;familyViewRefresh()})
+ b.setAttribute('aria-pressed',name===selectedPerson)
+ }
+ function familyViewRefresh(){el.replaceChildren();familyView(el);$('roster').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+ addButton(top,'＋ Family reminder',()=>familyForm(''),'primary')
+ if(!names.length)return
+ const name=selectedPerson,xs=live().filter(x=>owner(x)===name)
+ const group=block(el,name,xs.length+' active · '+xs.filter(x=>reviewBy(x)<=today()).length+' to review')
+ for(let x of xs)line(group,x,fmt(x.due)+' · '+when(x),()=>openForm(x.kind,x))
+ addButton(group,'＋ Add for '+esc(name),()=>familyForm(name),'mini')
+}
+function familyForm(name){
+ popup('<h3>Family reminder</h3><label>Whose reminder?<input id=familyName maxlength=24 placeholder="Mum, partner, household"></label><div class=pickGrid id=familyTypes></div>')
+ $('familyName').value=name
+ for(let k of [0,4,5,15,9,8])addButton($('familyTypes'),icon(k)+types[k][0],()=>{
+ let n=$('familyName').value.trim()
+ if(!n)return $('familyName').focus()
+ openForm(k);$('person').value=n
+ if([4,5].includes(k))$('titleText').value=n
+ else $('formHead').append(' · '+n)
+ })
+}
+function travelView(el){
+ const trips=live().filter(x=>[2,13].includes(x.kind))
+ const docs=live().filter(x=>[4,15].includes(x.kind))
+ const pane=block(el,'Travel readiness','Check expiry against your return date and any extra validity you require. Verify entry rules for your destination.')
+ pane.innerHTML+='<label>Return date<input type=date id=tripEnd min="2000-01-01" max="2198-12-31"></label><label>Extra validity for passports (days)<input id=buffer type=number min=0 max=730 step=1></label><div id=docCheck></div>'
+ $('tripEnd').value=tripEnd;$('buffer').value=buffer
+ function assess(){
+ tripEnd=$('tripEnd').value;buffer=+$('buffer').value
+ $('docCheck').replaceChildren()
+ if(!$('buffer').validity.valid)return
+ for(let x of docs){
+ let end=tripEnd?shift(tripEnd,x.kind===4?buffer:0):today()
+ let days=Math.round((Date.parse(x.due)-Date.parse(end))/86400000)
+ line($('docCheck'),x,fmt(x.due)+' · '+(days<0?(-days)+' days short':tripEnd?'Meets selected date':'Expires in '+days+' days'),()=>openForm(x.kind,x))
+ }
+ }
+ $('tripEnd').oninput=$('buffer').oninput=assess;assess()
+ addButton(pane,'＋ Passport',()=>openForm(4),'mini');addButton(pane,'＋ Visa',()=>openForm(15),'mini')
+ const plans=block(el,'Bookings & departures','Track a booking window or flight. Times are in India.')
+ for(let x of trips)line(plans,x,fmt(x.due)+' · '+x.clock+' IST')
+ addButton(plans,'＋ Train booking',()=>openForm(2),'mini');addButton(plans,'＋ Flight',()=>openForm(13),'mini')
+}
+function shoppingView(el){
+ for(const k of [16,6]){
+ let pane=block(el,k===16?'Return windows':'Warranty assistant',k===16?'Check the seller’s final return date before saving.':'Test the product, locate the invoice and request service before cover ends.')
+ addButton(pane,k===16?'＋ Return deadline':'＋ Warranty',()=>openForm(k),'primary')
+ for(let x of live().filter(x=>x.kind===k))line(pane,x,(x.tasks?.length||0)+'/3 done · '+fmt(x.due)+' · '+(distance(x)<0?'Date passed':reviewBy(x)<=today()?(k===16?'Decide whether to keep':'Check for defects'):when(x)),()=>purchaseCheck(x))
+ }
+}
+function spaces(){
+ const el=$('workspace');el.replaceChildren()
+ $('board').dataset.view=space
+ ;[...$('sections').children].forEach((b,i)=>b.setAttribute('aria-pressed',space===i))
+ if(space)[null,moneyView,familyView,travelView,shoppingView][space](el)
+ briefing()
+}
+function interpret(raw,now=today()){
+ let s=raw.trim(),due='',price=0,repeat=0,lead=null,clock='',anchor=0
+ const kind=([[/passport/i,4],[/\bvisa (?:expiry|expires|renewal|validity)|(?:tourist|travel|schengen) visa/i,15],[/warranty/i,6],[/return\b/i,16],[/insurance|policy/i,0],[/free trial|trial ends/i,7],[/card payment|card bill/i,9],[/annual fee|card fee/i,1],[/electricity|utility bill/i,10],[/flight/i,13],[/licen[cs]e/i,5],[/subscription|netflix|spotify|prime|hotstar|youtube|apple music/i,3],[/\bsip\b/i,14]].find(([re])=>re.test(s))||[0,8])[1]
+ s=s.replace(/(?:₹|\bINR\s*|\brs\.?\s*)\s*(\d[\d,]*(?:\.\d{1,2})?)/i,(_,n)=>{price=Number(n.replaceAll(',',''));return ' '})
+ s=s.replace(/(?:remind me\s+)?(\d{1,3})\s+days?\s+(?:before|early|in advance)/i,(_,n)=>{lead=Math.min(730,+n);return ' '})
+ s=s.replace(/\bat\s+(\d{1,2})(?::(\d\d))?\s*(am|pm)?\b/i,(m,h,t,ap)=>{
+ if(+h>23||ap&&(+h>12||+h===0)||+t>=60)return m
+ clock=String(ap?+h%12+(/pm/i.test(ap)?12:0):+h).padStart(2,'0')+':'+(t||'00');return ' '})
+ s=s.replace(/\b(every month|monthly|each month|every year|yearly|annually|quarterly|every quarter)\b/i,m=>{repeat=/quarter/i.test(m)?3:/month/i.test(m)?1:12;return ' '})
+ s=s.replace(/\b(?:20\d\d-\d{1,2}-\d{1,2}|\d{1,2}(?:st|nd|rd|th)?[ ./-]+(?:\d{1,2}|[a-z]{3,9})[ ,./-]+20\d\d)\b/i,m=>{
+ const d=parseDay(m.replace(/^(\d+)(st|nd|rd|th)/i,'$1').replace(/,/g,''))
+ if(!d)return m
+ due=d;return ' '})
+ if(!due)s=s.replace(/\b(today|tomorrow|in (\d{1,3}) days?)\b/i,(m,n)=>{due=shift(now,n?+n:/tomorrow/i.test(m)?1:0);return ' '})
+ if(!due)s=s.replace(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/i,(m,d,mon)=>{
+ for(let i=0;i<=4;i++){let x=parseDay(d+' '+mon+' '+(+now.slice(0,4)+i));if(x&&x>=now){due=x;return ' '}}return m})
+ if(!due&&repeat)s=s.replace(/\b(?:on\s+)?(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)\b/i,(m,n)=>{
+ if(!+n||+n>31)return m
+ anchor=+n;let start=now.slice(0,7)+'-01'
+ due=advance({due:start,repeat:0,anchor})
+ if(due<now)due=advance({due:start,repeat:1,anchor})
+ return ' '})
+ s=s.replace(/^remind me (?:to |about )?/i,'').replace(/(?:\s+(?:on|by|the|due|expires|ends|at|for|is|every))+\s*$/i,'').trim()
+ return {title:s,kind:kind===8&&repeat?3:kind,price,repeat,due,clock,lead,anchor}
+}
+function quickSentence(){
+ let x=interpret($('sentence').value);$('sentence').value=''
+ openForm(x.kind)
+ $('titleText').value=x.title.slice(0,65)
+ $('due').value=x.due
+ if(x.price)$('cost').value=x.price
+ if(x.repeat)$('repeat').value=x.repeat
+ if(x.clock)$('clock').value=x.clock
+ if(x.lead!==null)$('lead').value=x.lead
+ if(x.anchor)$('f').dataset.anchor=x.anchor
+ $('due').addEventListener('input',()=>delete $('f').dataset.anchor)
+ $('f').insertAdjacentHTML('afterbegin','<small class=shieldbox>Check '+(x.price?'the '+money(x.price)+' amount, ':'')+'date and repeat schedule. '+(x.due?'':'Choose the date below. ')+(x.anchor?'Short months use the last available day.':'')+'</small>')
+ $('f').oninput()
+}
+function purchaseDates(k){
+ $('purchaseHelper').hidden=![6,16].includes(k)
+ $('durationLabel').textContent=k===16?'Return window in days':'Warranty in months'
+ $('durationCount').value=''
+ $('purchaseDate').value=''
+ $('calculateDate').onclick=()=>{
+ let start=$('purchaseDate').value,n=+$('durationCount').value
+ if(!start||!Number.isInteger(n)||n<1||n>730){$('calcHint').textContent='Enter a date and a duration between 1 and 730.';return}
+ $('due').value=k===16?shift(start,n):advance({due:start,anchor:+start.slice(-2),repeat:n})
+ $('calcHint').textContent='Estimate only. Check the seller’s terms and adjust the date below.'
+ updatePreview()
+ }
+}
+function updateJourney(day){
+ if(!day)return
+ const list=live().filter(x=>x.due===day)
+ popup('<h3>'+fmt(day)+'</h3><div id=onDay></div><button id=addDay class=primary>＋ Add on this day</button>')
+ for(const x of list)line($('onDay'),x,x.clock+' IST · '+types[x.kind][0])
+ $('addDay').onclick=()=>{openForm(8);$('due').value=day;updatePreview()}
+}
+function updateTheme(value){
+ const dark=value==='dark'||value==='system'&&matchMedia('(prefers-color-scheme: dark)').matches
+ document.documentElement.classList.toggle('dark',dark)
+ $('theme').textContent=dark?'☀':'☾'
+ $('theme').title=dark?'Light mode':'Dark mode'
+ $('theme').setAttribute('aria-label',$('theme').title)
+}
+function purchaseCheck(x){
+ const tasks=x.kind===6?['Test the product and accessories','Locate proof of purchase','Check service options with the seller']:['Confirm the return deadline','Check condition and packaging','Save the return receipt']
+ popup('<h3>'+esc(x.title)+'</h3><small>'+types[x.kind][0]+' · '+fmt(x.due)+'</small><div id=todo></div><button class=primary id=saveTasks>Save checklist</button> <button id=finishTask>Resolve</button> <button id=editTask>Edit</button>')
+ tasks.forEach((t,i)=>$('todo').insertAdjacentHTML('beforeend','<label><input type=checkbox '+(x.tasks?.includes(i)?'checked':'')+'>'+t+'</label>'))
+ const record=()=>({...x,tasks:[...$('todo').querySelectorAll('input')].flatMap((z,i)=>z.checked?[i]:[])})
+ $('saveTasks').onclick=async()=>{if(await persist(record())){modal.close();render()}}
+ $('finishTask').onclick=()=>resolveItem(record())
+ $('editTask').onclick=()=>openForm(x.kind,x)
+}
+
 function examples(){
  const rows=[
  [7,'Design app trial',1,999,0],[3,'Netflix',3,649,1],[2,'Mumbai → Jaipur',5,0,0],
  [9,'Everyday card payment',6,8500,1],[1,'Travel card fee',18,5000,12,{goal:400000,spent:382000}],
- [0,'Car insurance',27,16200,12],[3,'Prime Video',34,1499,12],[4,'Mum · Passport',155,0,0],
+ [0,'Car insurance',27,16200,12,{previousCost:14900}],[3,'Prime Video',34,1499,12],[4,'Mum · Passport',155,0,0],
  [3,'Spotify',12,119,1],[1,'Rewards card fee',60,2500,12,{goal:250000,spent:250000}],
- [6,'Laptop warranty',43,0,0],[11,'Family fixed deposit',73,0,0],[0,'Family health cover',102,22500,12],
+ [6,'Laptop warranty',43,0,0],[11,'Family fixed deposit',73,0,0],[0,'Health cover',102,22500,12,{person:'Mum'}],
  [5,'Driving licence',205,0,0],[10,'Electricity bill',14,2100,1],[3,'Cloud storage',8,130,1],
- [1,'Cashback card fee',-17,2000,0,{done:true,result:'Fee waived',saved:2000}],
- [3,'Fitness membership',-8,3600,0,{done:true,result:'Cancelled',saved:3600}]
+ [15,'Visitor visa',103,0,0,{person:'Mum'}],[16,'Running shoes',4,0,0],[3,'Cloud storage annual',23,1200,12],[13,'Goa flight',45,0,0],
+ [1,'Cashback card fee',-17,2000,0,{done:true,result:'Fee waived',saved:2000,wins:{[shift(today(),-17).slice(0,4)]:2000}}],
+ [3,'Fitness membership',-8,3600,0,{done:true,result:'Cancelled',saved:3600,wins:{[shift(today(),-8).slice(0,4)]:3600}}]
  ]
  return rows.map(([kind,title,n,cost,repeat,extra],i)=>{
  const due=shift(today(),n)
@@ -357,7 +765,8 @@ function examples(){
  })
 }
 function switchView(){
- chosenDay='';monthStart='';$('query').value='';$('filter').selectedIndex=0;$('sorter').selectedIndex=0;$('group').value=''
+ space=0;tripEnd='';buffer=0;selectedPerson=''
+ $('sentence').value='';updateTheme(localStorage.getItem('ne.theme')||'system');chosenDay='';monthStart='';$('query').value='';$('filter').selectedIndex=0;$('sorter').selectedIndex=0;$('group').value=''
  $('demoBar').hidden=!demo;document.body.classList.toggle('previewing',demo);if($('google'))$('google').textContent=demo?'Google sign-in':'Continue with Google'
  $('exitDemo').textContent=priorItems.length||user?'Back to my dashboard':'Start my own dashboard'
  dashboard()
@@ -422,7 +831,7 @@ function report(n,fromTour=false){
 }
 
 function landing(){if(demo)return exitDemo();$('navDash').textContent='My dashboard';$('navDash').onclick=dashboard;$('home').hidden=false;$('board').hidden=true;scrollTo(0,0)}
-function dashboard(){$('navDash').textContent='Home';$('navDash').onclick=landing;$('home').hidden=true;$('board').hidden=false;render();scrollTo(0,0)}
+function dashboard(){space=0;$('navDash').textContent='Home';$('navDash').onclick=landing;$('home').hidden=true;$('board').hidden=false;render();scrollTo(0,0)}
 function popup(html){box.innerHTML=html;modal.showModal();modal.scrollTop=0}
 function advance(x){
 let d=new Date(x.due);d.setUTCMonth(d.getUTCMonth()+x.repeat,1);d.setUTCDate(Math.min(x.anchor,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))
@@ -438,7 +847,7 @@ buckets.push({month:start.slice(0,7),label:new Date(start).toLocaleString('en',{
 start=advance({due:start,anchor:1,repeat:1})}
 let soon=0
 for(let x of active){
-if(!x.cost)continue
+if(!x.cost||x.kind===16||x.kind===6)continue
 let d=x.due
 while(d<start){
 if(d>=now){
@@ -451,8 +860,8 @@ let next=advance({...x,due:d});if(next<=d)break;d=next
 }}
 let total=buckets.reduce((s,b)=>s+b.total,0),peak=Math.max(1,...buckets.map(b=>b.total)),saved=items.reduce((s,x)=>s+(x.saved||0),0)
 widgets(active,soon,saved)
-$('summary').innerHTML='<details open><summary>Monthly forecast · '+money(Math.round(total/12))+' average</summary><small>Remaining charges this month plus the next 11 months. Assumes repeats continue at the same price. Excludes overdue amounts.</small><div class=bars></div><small id=monthInfo aria-live=polite>Choose a month for the breakdown.</small></details>'
-for(let b of buckets){let btn=document.createElement('button');btn.innerHTML='<i style="height:'+(4+72*b.total/peak)+'px"></i>'+b.label;btn.title=money(b.total);btn.onclick=()=>{$('monthInfo').textContent=b.month+' · '+money(b.total)+' — '+(b.rows.join(' / ')||'No planned costs')};$('summary').querySelector('.bars').append(btn)}
+$('summary').innerHTML='<details open><summary>12-month timeline · '+money(total)+' planned</summary><small>Remaining charges this month plus the next 11 months. Assumes repeats continue at the same price. Excludes overdue amounts.</small><div class=bars></div><small id=monthInfo aria-live=polite>Choose a month to see planned charges.</small></details>'
+for(let b of buckets){let btn=document.createElement('button');btn.innerHTML='<i style="height:'+(4+72*b.total/peak)+'px"></i>'+b.label;btn.title=money(b.total);btn.setAttribute('aria-label',b.month+' '+money(b.total));if(b.total===peak)btn.className='peak';btn.onclick=()=>{$('monthInfo').textContent=b.month+' · '+money(b.total)+'\n'+(b.rows.join('\n')||'No planned costs')};$('summary').querySelector('.bars').append(btn)}
 }
 function resolveItem(x){
 popup('<h3>Close the loop</h3><p>'+esc(x.title)+'</p><form id=resolve><label>What happened?<select id=outcome><option>Completed</option><option>Renewed</option><option>Fee waived</option><option>Paid</option><option>Cancelled</option><option>No longer needed</option></select></label><label>Additional savings ₹<input type=number id=saveMoney min=0 max=99999999 step=.01 placeholder=0></label><small>Count only confirmed savings. Deleting the reminder also removes its savings.</small><div class=note id=next></div><button class=primary>Confirm</button></form>')
@@ -461,7 +870,8 @@ $('outcome').onchange=()=>$('next').textContent=renew()?'Next due '+fmt(advance(
 $('outcome').onchange()
 $('resolve').onsubmit=async e=>{e.preventDefault()
 let y={...x,saved:(x.saved||0)+Number($('saveMoney').value),result:$('outcome').value,done:!renew()}
-if(!y.done){y.due=advance(x);y.spent=0}
+if(+$('saveMoney').value){let yr=yearNow();y.wins={...x.wins,[yr]:(+x.wins?.[yr]||0)+ +$('saveMoney').value}}
+if(!y.done){y.due=advance(x);y.spent=0;y.tasks=[]}
 if(await persist(y)){render();if(y.done)modal.close();else offer(y)}
 }}
 
@@ -493,7 +903,7 @@ function serviceBtn(j){
  return '<button onclick="serviceForm('+j+')">'+mark(services[j])+services[j]+'</button>'
 }
 function picker(){
- popup('<h3>What’s coming up?</h3><small>Choose a template or scan a document.</small><button class=primary onclick="scanner()">Scan a document</button><h4>Subscriptions</h4><div class=pickGrid>'+services.map((_,j)=>serviceBtn(j)).join('')+'</div><h4>All reminders</h4><div class=pickGrid>'+[4,0,1,9,2,3,7,5,6,10,11,12,13,14,8].map(quickBtn).join('')+'</div>')
+ popup('<h3>What’s coming up?</h3><small>Choose a template or scan a document.</small><button class=primary onclick="scanner()">Scan a document</button><h4>Subscriptions</h4><div class=pickGrid>'+services.map((_,j)=>serviceBtn(j)).join('')+'</div><h4>All reminders</h4><div class=pickGrid>'+[4,0,1,9,2,3,7,5,6,10,11,12,13,14,15,16,8].map(quickBtn).join('')+'</div>')
 }
 function greet(){
  const meta=user?.user_metadata||{}
@@ -515,6 +925,8 @@ function setupForm(c,x){
  const labels=['Which policy?','Which card?','Route or train','Which subscription?','Whose passport?','Whose licence?','What’s covered?','Which free trial?','What should we remind you about?','Which card?','Which bill?','Which deposit?','Which property?','Route or flight','Which SIP?']
  const placeholders=['Car insurance','TravelOne','Mumbai to Udaipur','Netflix','Me, Mum or a nickname','Me or a nickname','Living room TV','Music trial','Name this reminder','TravelOne','Electricity','Bank nickname','Home','Mumbai to Delhi','Fund nickname']
  const dates=['Cover ends','Annual fee date','Booking opens','Next billing date','Expiry date','Expiry date','Warranty ends','Trial ends','Due date','Payment due','Payment due','Maturity date','Lease ends','Departure date','Next debit']
+ labels.push('Which visa?','What did you buy?');placeholders.push('Visitor visa','Headphones');dates.push('Visa expiry','Last return date')
+ purchaseDates(k)
  $('titleLabel').textContent=labels[k]
  $('titleText').placeholder=placeholders[k]
  $('dateLabel').textContent=dates[k]
@@ -534,7 +946,7 @@ function updatePreview(){
 }
 
 function openForm(i=0,x={}){
-popup('<h3 id=formHead></h3><small>'+esc(storageLabel())+'</small><form id=f><div id=subPicks></div><label><span id=titleLabel></span><span id=formBrand></span><input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><label><span id=dateLabel></span><input required type=date max=2199-12-31 min=2000-01-01 id=due></label><details id=optional><summary>More options</summary><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Time in India<input type=time required id=clock></label><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label id=moneyField>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label id=whose>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 day before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label></details><div class=note id=preview></div><button class=primary>Save reminder →</button></form>')
+popup('<h3 id=formHead></h3><small>'+esc(storageLabel())+'</small><form id=f><div id=subPicks></div><label><span id=titleLabel></span><span id=formBrand></span><input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><details id=purchaseHelper hidden><summary>Calculate from purchase date</summary><label>Purchase or delivery date<input id=purchaseDate type=date min=2000-01-01 max=2199-12-31></label><label><span id=durationLabel></span><input id=durationCount type=number min=1 max=730></label><button type=button id=calculateDate>Calculate</button><small id=calcHint></small></details><label><span id=dateLabel></span><input required type=date max=2199-12-31 min=2000-01-01 id=due></label><details id=optional><summary>More options</summary><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Time in India<input type=time required id=clock></label><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label id=moneyField>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label id=whose>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 day before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label></details><div class=note id=preview></div><button class=primary>Save reminder →</button></form>')
 const c=$('category'),d=$('due'),l=$('lead'),r=$('repeat'),a=$('clock')
 function preview(){updatePreview()}
 function preset(){$('waiver').hidden=c.value!=1;let [n,b,m,h]=types[c.value];$('titleText').placeholder=c.value==1?'e.g. HSBC TravelOne':'e.g. '+n;$('hint').textContent=h;l.value=b;r.value=m;a.value=c.value==2?'08:00':'09:00';$('rail').hidden=c.value!=2;setupForm(c,x);preview()}
@@ -545,10 +957,12 @@ $('f').addEventListener('invalid',e=>{if($('optional').contains(e.target))$('opt
 $('f').onsubmit=async e=>{e.preventDefault();let title=$('titleText').value.trim();if(!title)return $('titleText').focus();if(/(?:\d[ -]?){12,}/.test(title))return alert('Use a nickname instead of long account or card numbers.')
 if([4,5].includes(+c.value)&&/^[a-z]{1,2}[0-9]{6,9}$/i.test(title.replace(/[- ]/g,'')))return alert('Use a nickname instead of a document number.')
 if([4,5].includes(+c.value)&&!title.toLowerCase().includes(types[c.value][0].toLowerCase()))title+=' · '+types[c.value][0]
-let y={...x,goal:c.value==1?+$('goal').value:0,spent:c.value==1?+$('spent').value:0,person:$('person').value.trim(),extra:[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value),id:x.id||crypto.randomUUID(),title,due:d.value,clock:a.value,lead:+l.value,repeat:+r.value,cost:+$('cost').value,kind:+c.value,done:false,anchor:d.value===x.due?x.anchor:+d.value.slice(-2)}
+let y={...x,goal:c.value==1?+$('goal').value:0,spent:c.value==1?+$('spent').value:0,person:[4,5].includes(+c.value)?'':$('person').value.trim(),extra:[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value),id:x.id||crypto.randomUUID(),title,due:d.value,clock:a.value,lead:+l.value,repeat:+r.value,cost:+$('cost').value,kind:+c.value,done:false,anchor:+$('f').dataset.anchor||(d.value===x.due?x.anchor:+d.value.slice(-2))}
+if(x.id&&x.cost&&y.cost&&x.cost!==y.cost)y.previousCost=x.cost
 if(await persist(y)){if($('f').dataset.scan)batch.shift();else batch=[];chosenDay='';$('group').value='';$('filter').selectedIndex=0;$('query').value='';dashboard();savedAlert(y)}}
 }
 function savedAlert(x){
+if(demo&&batch.length)return review()
 if(demo)return demoNotice()
 
  const ch=getChannel()
@@ -655,7 +1069,8 @@ raw=await ocr(canvas)
 }else throw Error('format')
 }catch(e){note=e.message==='size'?'File exceeds 12 MB.':e.message==='format'?'Unsupported format.':'Could not read all pages. Try an unlocked PDF, a clearer photo or manual entry.'}
 if(!current())return
-batch.push(extract(pages.length?pages.join('\f'):raw,file.name,note))
+const result=extract(pages.length?pages.join('\f'):raw,file.name,note)
+batch.push(result)
 }
 if(current())review()
 }finally{if(worker)await worker.terminate()}
@@ -708,12 +1123,12 @@ function policyFields(text,date){
 }
 function extract(raw,file,note=''){
 const text=raw.replace(/[\t ]+/g,' ')
-const kind=([[/insurance|policy (?:period|number|expiry)|insured/i,0],[/passport/i,4],[/driving licen[cs]e|licen[cs]e validity/i,5],[/credit card|card statement|annual fee/i,/payment due|total amount due/i.test(text)?9:1],[/free trial/i,7],[/warranty|invoice/i,6],[/subscription|next billing/i,3],[/electricity|utility bill/i,10],[/fixed deposit|term deposit/i,11],[/rent agreement|lease agreement|tenancy/i,12],[/flight|boarding pass/i,13],[/systematic investment|\bSIP\b/i,14]].find(([r])=>r.test(text))||[null,8])[1]
+const kind=([[/visa expiry|tourist visa/i,15],[/return (?:by|window|deadline)/i,16],[/insurance|policy (?:period|number|expiry)|insured/i,0],[/passport/i,4],[/driving licen[cs]e|licen[cs]e validity/i,5],[/credit card|card statement|annual fee/i,/payment due|total amount due/i.test(text)?9:1],[/free trial/i,7],[/warranty|invoice/i,6],[/subscription|next billing/i,3],[/electricity|utility bill/i,10],[/fixed deposit|term deposit/i,11],[/rent agreement|lease agreement|tenancy/i,12],[/flight|boarding pass/i,13],[/systematic investment|\bSIP\b/i,14]].find(([r])=>r.test(text))||[null,8])[1]
 let dates=[],costs=[]
 const date=/\b(?:20\d\d[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[ ./-]+(?:\d{1,2}|[a-z]{3,9})[ ./-]+20\d\d)\b/gi
 for(let m of text.matchAll(date)){
 let d=parseDay(m[0]);if(!d)continue
-let label=text.slice(Math.max(0,m.index-55),m.index).match(/(date of expiry|(?:policy |warranty )?expir(?:es|y|ation)|valid (?:up ?to|through|till|until)|payment due|due|next billing|renewal|maturity|departure|next debit|end|trial ends|to)(?: date| on)?[\s:.-]*$/i)
+let label=text.slice(Math.max(0,m.index-55),m.index).match(/(return by|return deadline|visa expiry|date of expiry|(?:policy |warranty )?expir(?:es|y|ation)|valid (?:up ?to|through|till|until)|payment due|due|next billing|renewal|maturity|departure|next debit|end|trial ends|to)(?: date| on)?[\s:.-]*$/i)
 if(label&&!dates.some(v=>v.d===d))dates.push({d,label:label[1]})
 }
 for(let m of text.matchAll(/\b(total premium|annual premium|premium payable|total amount due|amount payable|amount due|renewal fee|annual fee|subscription fee|monthly rent|sip amount|premium)\s*[:.\-]?\s*(?:₹|INR|Rs\.?)?\s*([0-9][0-9,]*(?:\.\d{1,2})?)(?![0-9/-])/gi)){
@@ -765,6 +1180,13 @@ if(policy){
  }
  $('options').before(info)
 }
+if(dates.length>1){
+ const multi=document.createElement('button');multi.type='button';multi.textContent='Review all '+dates.length+' dates separately'
+ multi.onclick=()=>{const original=batch.shift();batch.unshift(...dates.map((v,i)=>({...original,dates:[v],file:file+' · '+(i+1)+' of '+dates.length,part:v.label,costs:[],policy:undefined})));review()}
+ $('options').append(multi)
+}
+if(batch[0].part&&![4,5].includes(kind))$('titleText').value=($('titleText').value+' · '+batch[0].part).slice(0,65)
+if(batch[0].part)$('repeat').value='0'
 for(let v of dates){let b=document.createElement('button');b.type='button';b.textContent=(policy&&dates.length>1?v.label+' · ':'')+fmt(v.d);b.onclick=()=>{$('due').value=v.d;$('f').oninput()};$('options').append(b)}
 if(dates.length===1)$('due').value=dates[0].d
 if(costs.length===1&&!policy)$('cost').value=costs[0]
@@ -815,13 +1237,14 @@ return '<button><span class=statsTop><span>'+glyph(key)+label+'</span>'+glyph('u
 $('widgets').innerHTML=tile('clock',!items.length?'Five-minute setup':top&&distance(top)<0?'Needs attention':'Up next',top?top.title:items.length?'All caught up':'Start with one date',top?when(top)+' · '+fmt(top.due)+' · '+top.clock:'Choose a template →')+tile('cal','Next 30 days',money(soon),'View forecast')+tile('save','Money saved',money(saved),'View savings log')
 let [next,cost,log]=$('widgets').children
 next.onclick=()=>top?detailsFor(top):picker()
-cost.onclick=()=>{$('summary').querySelector('details').open=true;$('summary').scrollIntoView({block:'center'})}
-log.onclick=()=>popup('<h3>Savings log</h3><div class=shieldbox>'+money(saved)+' saved</div>'+(items.filter(x=>x.saved).sort((a,b)=>b.saved-a.saved).map(x=>'<p>'+esc(x.title)+' · '+money(x.saved)+'</p>').join('')||'<p>When you resolve a reminder, enter the amount you saved from a waived fee or cancelled charge.</p>'))
+cost.onclick=()=>{space=1;render();$('summary').querySelector('details').open=true;$('summary').scrollIntoView({block:'center'})}
+log.onclick=()=>wrapped()
 }
 function detailsFor(x){
 popup('<h3>'+esc(x.title)+'</h3><small>'+types[x.kind][0]+' · '+fmt(x.due)+' · '+esc(x.clock)+' IST · '+(x.repeat?'Every '+Number(x.repeat)+' mo':'Once')+'</small><p>'+esc(insight(x))+'</p><small>'+esc([x.person,x.result,x.saved?money(x.saved)+' saved':''].filter(Boolean).join(' · '))+'</small><div class=actions><button class=primary id=act>'+(x.done?'Reopen':'Resolve')+'</button><button id=duplicate>Duplicate</button><button id=removeItem>Delete</button></div>')
 $('act').onclick=()=>completeItem(x)
-$('duplicate').onclick=()=>openForm(x.kind,{...x,id:null,saved:0,result:'',spent:0,copy:true})
+if(!x.done){addButton(box,'Edit',()=>openForm(x.kind,x),'mini');if([0,1,3,12].includes(x.kind))addButton(box,'Compare prices',()=>comparePrice(x),'mini')}
+$('duplicate').onclick=()=>openForm(x.kind,{...x,id:null,saved:0,wins:{},result:'',spent:0,copy:true})
 $('removeItem').onclick=async()=>{if(confirm('Delete this reminder and its logged savings? Remove imported calendar events separately.')&&await persist(x,true)){modal.close();render()}}
 }
 async function completeItem(x){
@@ -834,21 +1257,22 @@ let html='<div class=dayhead><button aria-label="Previous month">‹</button><b>
 for(let d=start;d<end;d=shift(d,1)){
 let n=active.filter(x=>x.due===d).length
 html+='<button data-date="'+d+'" aria-label="'+fmt(d)+', '+n+' active" class="'+(d===today()?'today ':'')+(n?'dot ':'')+(d===chosenDay?'picked':'')+'">'+Number(d.slice(-2))+'</button>'}
-$('cal').innerHTML=html+'</div><small>● Active deadlines · Select a day</small>'
+$('cal').innerHTML=html+'</div><small>● Active deadlines · Tap any date to view or add</small>'
 let [prev,next]=$('cal').querySelectorAll('.dayhead button')
 prev.onclick=()=>{monthStart=shift(start,-1).slice(0,7)+'-01';drawMonth(active)}
 next.onclick=()=>{monthStart=end;drawMonth(active)}
-for(let b of $('cal').querySelectorAll('[data-date]'))b.onclick=()=>{resetView(0,b.dataset.date===chosenDay?'':b.dataset.date);$('tabs').scrollIntoView({block:'nearest'})}
+for(let b of $('cal').querySelectorAll('[data-date]'))b.onclick=()=>updateJourney(b.dataset.date)
 }
 function render(){
 $('board').classList.toggle('isNew',!items.length)
-greet();paintAlerts();insights()
+greet();paintAlerts();insights();spaces()
 $('scanAction').textContent=demo?'Try scan':'⛶ Scan'
 $('todayTag').textContent=fmt(today())+' · IST'
 $('hideCosts').innerHTML=glyph('eye')
 $('hideCosts').title=masked?'Show amounts':'Hide amounts'
 $('hideCosts').setAttribute('aria-label',$('hideCosts').title)
 $('hideCosts').onclick=()=>{masked=!masked;render()}
+$('sentence').placeholder=innerWidth<650?'Netflix ₹649 monthly':'Netflix ₹649 every month on the 15th'
 if(!$('group').children.length){
 ;[8,3,1].forEach((kind,i)=>{let el=$('reports').children[i];el.insertAdjacentHTML('afterbegin',kind===8?'<i class=ico style="--t:#d7f5ec">'+glyph('cal')+'</i>':icon(kind));el.insertAdjacentHTML('beforeend',glyph('up'))})
 $('group').innerHTML='<option value="">Category</option>'+types.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
@@ -865,7 +1289,10 @@ if(!shown.length)$('list').innerHTML='<div class=zero>'+(items.length?'<p>No mat
 for(let x of shown){
 let el=document.createElement('article');el.className='entry'
 el.innerHTML=mark(x.title,x.kind)+'<div class=core><div class=lineTitle>'+esc(x.title)+(x.cost?' <span>'+money(x.cost)+'</span>':'')+'</div><small><b class="'+(!x.done&&distance(x)<=x.lead?'urgent':'')+'">'+when(x)+'</b> · '+fmt(x.due)+' · '+esc(x.clock)+(x.person?' · '+esc(x.person):'')+(x.repeat?' ↻':'')+'</small></div><div class=smallAct></div>'
-el.querySelector('.core').onclick=()=>detailsFor(x)
+let core=el.querySelector('.core')
+core.setAttribute('role','button');core.tabIndex=0
+core.onclick=()=>[6,16].includes(x.kind)&&!x.done?purchaseCheck(x):detailsFor(x)
+core.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();core.click()}}
 function btn(key,label,fn){let b=document.createElement('button');b.innerHTML=glyph(key);b.title=label;b.setAttribute('aria-label',label+' '+x.title);b.onclick=fn;el.lastChild.append(b)}
 btn(x.done?'undo':'check',x.done?'Reopen':'Resolve',()=>completeItem(x))
 if(!x.done){btn('cal','Calendar',()=>offer(x));btn('edit','Edit',()=>openForm(x.kind,x))}
@@ -1005,6 +1432,8 @@ async function checkProvider(){
  }catch{}
 }
 async function init(){
+updateTheme(localStorage.getItem('ne.theme')||'system')
+$('theme').onclick=()=>{let value=document.documentElement.classList.contains('dark')?'light':'dark';if(!demo)localStorage.setItem('ne.theme',value);updateTheme(value)}
 if(url && location.protocol==='https:'){
 await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='./vendor/supabase.js';s.onload=resolve;s.onerror=()=>reject(Error('Sign-in unavailable. Reload to retry.'));document.head.append(s)})
 db=supabase.createClient(url,key,{auth:{flowType:'pkce'}})
