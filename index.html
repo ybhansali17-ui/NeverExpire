@@ -88,9 +88,9 @@ dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#4
 <div class=benefits><div><b>01 &nbsp; Scan in batches</b><small>Review up to 15 files in one sitting.</small></div><div><b>02 &nbsp; See upcoming costs</b><small>Budget for renewals over the next year.</small></div><div><b>03 &nbsp; Track what you save</b><small>Log waived fees and cancelled charges.</small></div></div>
 <span class=tag>Reminder templates</span><h2>What’s coming up?</h2><p>Pick a category for a suggested reminder date. Add a separate entry for each card, policy or subscription.</p><div class=tiles id=choices></div>
 <h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Pick a lead time. Save the suggested events to Google Calendar or import a calendar file and check notifications. Alerts can then reach you even with this tab closed.</p></details>
-<details><summary>What happens when a date changes?</summary><p>Edit the reminder here, remove the previous calendar event and import the new one. Calendar exports are snapshots. No payments or bookings happen automatically.</p></details>
-<details><summary>Where do my details go?</summary><p>The website loads its own scan tools. Document files stay in memory during processing. Clear the review by closing the dialog. Guest entries stay in this browser. Clearing browser data removes them. Signed-in entries use a separate Supabase account space. Calendar files include titles and dates. Use nicknames and leave out sensitive details.</p></details></main>
-<section id=board hidden><br><button onclick="landing()">← Home</button><div class=row><h2>Your deadlines</h2><div><button onclick="scanner()">⛶ Smart Scan</button></div></div><div id=summary></div><div id=stats></div><div class=row><input type=search id=query placeholder="Search reminders" aria-label=Search oninput="render()"><select id=filter aria-label="Filter reminders" onchange="render()"><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option></select><button class=primary onclick="openForm()">＋ Add reminder</button></div><div id=list></div></section>
+<details><summary>What happens when a date changes?</summary><p>Edit the reminder here, remove the previous calendar event and import the new one. One-time exports are snapshots. Subscriptions update on your calendar’s refresh schedule. No payments or bookings happen automatically.</p></details>
+<details><summary>Where do my details go?</summary><p>The website loads its own scan tools. Document files stay in memory during processing. Clear the review by closing the dialog. Guest entries stay in this browser unless you opt into alerts. Private feeds share titles and dates with the calendar service. Clearing browser data removes them. Signed-in entries use a separate Supabase account space. Calendar files include titles and dates. Use nicknames and leave out sensitive details.</p></details></main>
+<section id=board hidden><br><button onclick="landing()">← Home</button><div class=row><h2>Your deadlines</h2><div><button onclick="scanner()">⛶ Smart Scan</button></div></div><div class="row note"><span id=alertState></span><button onclick="alerts()">Alert centre ↗</button></div><div id=summary></div><div id=stats></div><div class=row><input type=search id=query placeholder="Search reminders" aria-label=Search oninput="render()"><select id=filter aria-label="Filter reminders" onchange="render()"><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option></select><button class=primary onclick="openForm()">＋ Add reminder</button></div><div id=list></div></section>
 <footer>© Yash Bhansali · NeverExpire <a href="mailto:ybhansali17@gmail.com">ybhansali17@gmail.com</a></footer>
 <dialog id=modal><button style="float:right" onclick="modal.close()">Close</button><div id=body></div></dialog><div role=alert id=error></div>
 <script>
@@ -152,7 +152,7 @@ if(await persist(y)){render();if(y.done)modal.close();else offer(y)}
 function openForm(i=0,x={}){
 popup('<h3>'+ (x.id?'Edit':'New')+' reminder</h3><form id=f><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Short name<input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><small>Leave out account and document numbers.</small><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><div class=row><label>Action date<input required type=date max=2199-12-31 min=2000-01-01 id=due></label><label>Time in India<input type=time required id=clock></label></div><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 days before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label><div class=note id=preview></div><button class=primary>Save & prepare alert →</button></form>')
 const c=$('category'),d=$('due'),l=$('lead'),r=$('repeat'),a=$('clock')
-function preview(){$('preview').textContent=d.value&&l.validity.valid?'First planned alert · '+fmt(shift(d.value,-Math.max(+l.value,...[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value))))+' at '+a.value+' IST. Import into your calendar after saving.':'Choose a date to preview your alert.'}
+function preview(){$('preview').textContent=d.value&&l.validity.valid?'First planned alert · '+fmt(shift(d.value,-Math.max(+l.value,...[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value))))+' at '+a.value+' IST. Choose your alert method after saving.':'Choose a date to preview your alert.'}
 function preset(){$('waiver').hidden=c.value!=1;let [n,b,m,h]=types[c.value];$('titleText').placeholder=c.value==1?'e.g. HSBC TravelOne':'e.g. '+n;$('hint').textContent=h;l.value=b;r.value=m;a.value=c.value==2?'08:00':'09:00';$('rail').hidden=c.value!=2;preview()}
 c.value=i;c.onchange=preset;preset();$('origin').oninput=e=>{if(e.target.value){d.value=shift(e.target.value,-60);preview()}}
 if(x.id){$('person').value=x.person||'';$('goal').value=x.goal||'';$('spent').value=x.spent||'';for(let z of document.querySelectorAll('.checks input'))z.checked=x.extra?.includes(+z.value);$('titleText').value=x.title;d.value=x.due;l.value=x.lead;r.value=x.repeat;a.value=x.clock;$('cost').value=x.cost??''}
@@ -169,7 +169,7 @@ if(+start<=Date.now())continue
 const params=new URLSearchParams({action:'TEMPLATE',text:(n?'Review · ':'Due · ')+x.title,dates:stamp(start)+'/'+stamp(new Date(+start+900000)),details:'Due '+fmt(x.due)+' at '+x.clock+' IST. '+types[x.kind][3],ctz:'Asia/Kolkata'})
 links+='<a class=link target=_blank rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?'+esc(params.toString())+'">'+(n?'Early reminder':'Due date')+' · '+fmt(date)+' ↗</a><br>'
 }
-popup((batch.length?'<button class=primary onclick="review()">Next document ('+batch.length+')</button>':'')+'<h3>Set up alerts</h3><p>'+esc(x.title)+' · '+fmt(x.due)+' at '+x.clock+' IST</p>'+(links?'<b>Google Calendar</b><small>Open each event you want, check its notification time and press Save in Google Calendar. The title and dates will be shared with Google when you open it.</small>'+links+'<hr><b>Or import one calendar file</b><small>Includes early and due alerts when applicable. Check that your calendar accepts both.</small><button id=export>Download .ics ↓</button>':'<p>The date has passed. Edit this reminder to set a future alert.</p>')+'<small>Past alerts are skipped. Calendar events don’t sync with edits here. For recurring items, mark done and add the next event.</small>'+(x.kind===1?'<button onclick="openForm(1)">＋ Add another card</button> ':'')+'<button onclick="modal.close()">Dashboard</button>')
+popup((batch.length?'<button class=primary onclick="review()">Next document ('+batch.length+')</button>':'')+'<h3>Set up alerts</h3><button class=primary onclick="alerts()">Push & live calendar →</button><small>Or choose a one-time calendar event below.</small><p>'+esc(x.title)+' · '+fmt(x.due)+' at '+x.clock+' IST</p>'+(links?'<b>Google Calendar</b><small>Open each event you want, check its notification time and press Save in Google Calendar. The title and dates will be shared with Google when you open it.</small>'+links+'<hr><b>Or import one calendar file</b><small>Includes early and due alerts when applicable. Check that your calendar accepts both.</small><button id=export>Download .ics ↓</button>':'<p>The date has passed. Edit this reminder to set a future alert.</p>')+'<small>Past alerts are skipped. One-time exports don’t sync with edits. For recurring items, mark done and add the next event.</small>'+(x.kind===1?'<button onclick="openForm(1)">＋ Add another card</button> ':'')+'<button onclick="modal.close()">Dashboard</button>')
 if($('export'))$('export').onclick=()=>calendar(x)
 }
 function calendar(x){
@@ -294,9 +294,9 @@ $('f').dataset.scan='1';$('f').oninput();modal.scrollTop=0
 }
 modal.addEventListener?.('close',()=>{if(modal.open)return;scanToken++;batch=[];box.replaceChildren()})
 
-function render(){
+function render(){paintAlerts();
 let now=today(),days=x=>(Date.parse(x.due)-Date.parse(now))/86400000,active=items.filter(x=>!x.done),month=x=>days(x)>=0&&days(x)<=30,late=x=>days(x)<0,mode=$('filter').selectedIndex
-summary(active,now);$('stats').innerHTML='<div class=note><b>'+active.length+' active · '+active.filter(late).length+' overdue</b><br>'+(user?'Synced account · '+esc(user.email):'Guest mode · saved only in this browser')+'<small>Import each calendar alert to get notified outside the app. All times IST.</small></div>'
+summary(active,now);$('stats').innerHTML='<div class=note><b>'+active.length+' active · '+active.filter(late).length+' overdue</b><br>'+(user?'Synced account · '+esc(user.email):'Guest mode · saved only in this browser')+'<small>Choose Alert centre for push or calendar subscriptions. All times IST.</small></div>'
 let shown=items.filter(x=>(mode===3?x.done:!x.done&&(!mode||(mode===1?month(x):late(x))))&&(x.title+' '+(x.person||'')+' '+types[x.kind][0]).toLowerCase().includes($('query').value.trim().toLowerCase())).sort((a,b)=>(a.due+a.clock).localeCompare(b.due+b.clock))
 $('list').replaceChildren()
 if(!shown.length)$('list').textContent=items.length?'No matching reminders.':'Start with the next payment you’d rather review first.'
@@ -309,13 +309,95 @@ btn(x.done?'Reopen':'Resolve',async()=>{if(!x.done)return resolveItem(x);if(awai
 btn('Delete',async()=>{if(confirm('Delete this reminder? Imported calendar events must be removed separately.')&&await persist(x,true))render()})
 $('list').append(el)}
 }
+const alertsBase=url+'/functions/v1/ne-alerts/'
+const channelKey=()=> 'ne.alerts.'+(user?.id||'guest')
+const getChannel=()=>JSON.parse(localStorage.getItem(channelKey())||'null')
+const secret64=()=>crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','')
+let alertLock=false
+async function api(route,data){
+ const res=await fetch(alertsBase+route,{...(data?{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json'}}:{}),signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error('Service unavailable or limit reached. Retry or use a calendar file.')
+ return res.json()
+}
+function makeEvents(feed){
+ return items.filter(x=>!x.done).map(x=>({id:x.id,title:feed?x.title:'Reminder',at:Date.parse(x.due+'T'+x.clock+':00+05:30')/1000,leads:targets(x)}))
+}
+function paintAlerts(){
+ let c=getChannel()
+ $('alertState').textContent=c?.dirty?'Update pending · retry in Alert centre':c?.push||c?.feed?[c.push?'Browser alerts scheduled':'',c.feed?'Calendar feed active':''].filter(Boolean).join(' · '):'Get reminders even when this tab is closed.'
+}
+async function updateAlerts(action='sync'){
+ if(alertLock)throw Error('Another update is in progress. Try again.')
+ let c=getChannel()
+ if(!c&&action==='sync')return
+ c=c||{device:secret64(),password:secret64()}
+ const storeKey=channelKey()
+ alertLock=true
+ try{
+ if(action==='enable'){
+ if(!('Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window))throw Error('Push unavailable. On iPhone add this site to your Home Screen first, or use the calendar feed.')
+ if(await Notification.requestPermission()!=='granted')throw Error('Allow notifications in your browser settings or use the feed.')
+ await navigator.serviceWorker.register('./worker.js')
+ await navigator.serviceWorker.ready
+ c.push=true
+ }
+ if(action==='feed')c.feed=secret64()
+ if(action==='revoke')delete c.feed
+ if(action==='disable')c.push=false
+ let subscription=null
+ if(c.push){
+ let reg=await navigator.serviceWorker.getRegistration('./')
+ if(!reg||Notification.permission!=='granted')throw Error('Re-enable push or turn it off to keep syncing.')
+ subscription=await reg.pushManager.getSubscription()
+ if(!subscription){
+ let k=(await api('key')).key
+ let raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),v=>v.charCodeAt(0))
+ subscription=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw})
+ }}
+ let events=makeEvents(c.feed)
+ let active=c.push||c.feed
+ if(!getChannel())localStorage.setItem(storeKey,JSON.stringify({device:c.device,password:c.password,dirty:true}))
+ const reply=await api(active?'sync':'remove',{device:c.device,password:c.password,feed:c.feed,events:active?events:[],subscription})
+ if(active)localStorage.setItem(storeKey,JSON.stringify({...c,dirty:false,count:reply.count}))
+ else localStorage.removeItem(storeKey)
+ if(action==='disable'&&navigator.serviceWorker){
+ let reg=await navigator.serviceWorker.getRegistration('./')
+ let sub=await reg?.pushManager.getSubscription()
+ if(sub)await sub.unsubscribe()
+ }
+ }finally{alertLock=false;paintAlerts()}
+}
+async function syncChanges(){
+ const c=getChannel()
+ if(!c)return
+ localStorage.setItem(channelKey(),JSON.stringify({...c,dirty:true}))
+ try{await updateAlerts()}catch{paintAlerts();fail('Saved here. Alert sync failed. Retry in Alert centre.')}
+}
+function alerts(){
+ let c=getChannel()||{}
+ popup('<h3>Alert centre</h3><small>Applies to active reminders in this browser. Each repeat is scheduled after you mark the previous one resolved.</small><div class=note><b>Browser notifications</b><p>Get a discreet alert at each selected time. Only timing, reminder IDs and your push subscription go to the alert service.</p><button id=pushBtn class=primary>'+(c.push?'Turn off notifications':'Enable notifications')+'</button><small id=delivery>'+(c.push?c.count+' upcoming alert times · delivery depends on your device.':'Permission required. On iPhone, add the app to your Home Screen first.')+'</small></div><h3>Subscribe to your calendar</h3><small>Includes titles, dates and alert times on Supabase. Anyone with the private link can read them. Updates follow changes made here. Calendar refresh can take hours and some apps ignore alerts.</small>'+(c.feed?'<input aria-label="Private subscription link" readonly type=password id=feedUrl><button id=copyUrl>Copy private link</button> <button id=revoke>Revoke</button><small>Google Calendar on desktop → Other calendars → + → From URL. In Apple Calendar, choose New Calendar Subscription. Check your calendar’s notification settings.</small>':'<button id=startFeed>Create private link</button>')+'<hr><small>Turn these off before clearing browser storage. Existing calendar copies may remain. Up to 200 active entries.</small><button id=retrySync>Sync now</button><p id=feedback role=status></p>')
+ const bind=(id,action)=>{if($(id))$(id).onclick=async()=>{
+ if(alertLock||busy)return
+ let feedback=$('feedback')
+ feedback.textContent='Updating…'
+ try{await updateAlerts(action);if(feedback.isConnected){alerts();$('feedback').textContent='Updated successfully.'}}catch(e){feedback.textContent=e.message}
+ }}
+ bind('pushBtn',c.push?'disable':'enable');bind('startFeed','feed');bind('revoke','revoke');bind('retrySync','sync')
+ if(!c.push&&!c.feed)$('retrySync').hidden=true
+ if(c.feed){
+ $('feedUrl').value=alertsBase+c.feed+'.ics'
+ $('copyUrl').onclick=async()=>{try{await navigator.clipboard.writeText($('feedUrl').value);$('copyUrl').textContent='Copied ✓'}catch{$('feedUrl').type='text';$('feedUrl').select()}}
+ }
+ if(c.push)api('status',{device:c.device,password:c.password}).then(s=>{if($('delivery')&&(s.failed||!s.push))$('delivery').textContent='Delivery needs attention. Turn off notifications and enable them again.'}).catch(()=>{})
+}
+
 async function persist(x,remove=false){
 if(busy)return false;busy=true
 try{
 let next=items.filter(z=>z.id!==x.id);if(!remove)next.push(x)
 if(user){let q=db.from('reminders');let {error}=await(remove?q.delete().eq('id',x.id):q.upsert({id:x.id,owner:user.id,data:x}));if(error)throw error}
 else localStorage.setItem('ne.v1',JSON.stringify(next))
-items=next;return true
+items=next;await syncChanges();return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
 async function login(){
 popup('<h3>Sign in</h3><p>Pilot access only. Email links are for project team members. Others can use guest mode. Guest entries stay on this device.</p><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
@@ -333,7 +415,7 @@ if(user){$('out').onclick=async()=>{let {error}=await db.auth.signOut({scope:'lo
 let {data,error}=await db.from('reminders').select('id,data').eq('owner',user.id);if(error)throw error;items=data.map(r=>({...r.data,id:r.id}));dashboard()}
 else items=JSON.parse(localStorage.getItem('ne.v1')||'[]')
 $('account').insertAdjacentHTML('afterbegin','<button onclick="dashboard()">My dashboard</button>')
-document.body.inert=false
+document.body.inert=false;if(location.hash==='#dashboard')dashboard()
 }
 document.body.inert=true
 init().catch(e=>{$('error').textContent=e.message+' Reload to retry.'})
