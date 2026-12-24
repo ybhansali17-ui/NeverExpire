@@ -115,12 +115,12 @@ dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#4
 #body .facts button{margin-top:6px}#body .warn{color:#a93829}
 @media(max-width:970px){#desk{grid-template-columns:1fr}#desk aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}#widgets{grid-template-columns:1fr 1fr}#widgets button:first-child{grid-column:span 2}#desk{gap:0}}
 @media(max-width:620px){#desk aside{display:block}.tray{padding:14px}.dtop h2{font-size:34px}.dtop .actions{width:100%;gap:6px;align-items:center}.dtop .actions button{padding:12px 13px;font-size:13px}.dtop .actions .primary{flex:1}#widgets{gap:9px}#widgets button{padding:16px;border-radius:17px;gap:10px}.statsTop,.storage{font-size:12px}.statsTop span{gap:5px}#widgets .statsTop>.glyph{display:none}.entry{flex-wrap:wrap;gap:8px}.entry .core{flex:1 1 70%}.smallAct{width:100%;justify-content:flex-end}.smallAct button{width:40px}.smallAct button:first-child{width:auto;padding:0 12px;display:flex;gap:5px;margin-right:auto}.smallAct button:first-child:after{content:attr(title)}#tabs button{padding:7px 8px;font-size:12px}#sorter{font-size:12px}.tools input,.tools select{font-size:16px}.secure{gap:6px}.tray h3{font-size:18px}#widgets b{font-size:22px}.entry .ico{width:36px;height:36px}.storage{white-space:normal;text-align:left}}
-body:has(#board:not([hidden])) #account button[onclick="alerts()"]{display:none} #body{overflow-wrap:anywhere} .entry .ico{cursor:default} </style>
+body:has(#board:not([hidden])) #account button[onclick="alerts()"]{display:none} #body{overflow-wrap:anywhere} .entry .ico{cursor:default} .policyInfo>div{background:white;padding:10px 12px;margin:7px 0;border-radius:12px;font-size:14px;color:#233257}#options button{margin:4px 4px 4px 0;font-size:14px}#body .actions{margin-top:15px}</style>
 <nav><strong><i>∞</i> NeverExpire</strong><div id=account></div></nav>
 <main id=home>
 <section class="grid launch">
 <div><span class=kicker>✦ &nbsp; FROM PROCRASTINATION TO PROACTIVE</span>
-<h1>Upload once.<br><em>Stay ahead.</em></h1>
+<h1>Scan once.<br><em>Stay ahead.</em></h1>
 <p>Catch the ₹5,000 card fee before it hits. Scan a bill or policy, check the dates and set calendar alerts in time to act.</p>
 <div class=actions><button class=primary onclick="scanner()">⛶ &nbsp; Scan documents</button><button onclick="openForm()">＋ Add manually</button></div>
 <small>PDF, JPG or PNG &nbsp; · &nbsp; <button class=storage onclick="privacy()">Documents stay on this device ↗</button></small></div>
@@ -242,7 +242,7 @@ const sampleDate=()=>shift(today(),47)
 $('demoDate').textContent=fmt(sampleDate())
 function sample(){batch=[extract('Motor insurance\nPolicy expiry: '+sampleDate()+'\nAnnual premium: INR 18,450','Example only')];review()}
 function scanner(){
-popup('<h3>Smart Scan</h3><label class=drop id=drop>Drop files or choose documents<input type=file multiple id=pick accept=".pdf,.jpg,.jpeg,.png"></label><small>Up to 15 files · 12 MB each · First 5 pages per PDF · English text. Use clear photos. Password-protected documents may need an unlocked copy.</small><p>Files are read in this browser. We download scanning tools when needed. Only fields you approve are saved. '+esc(storageLabel())+'.</p><button onclick="sample()">Try a sample policy →</button> <button onclick="openForm()">Enter manually</button>')
+popup('<h3>Smart Scan</h3><label class=drop id=drop>Drop files or choose documents<input type=file multiple id=pick accept=".pdf,.jpg,.jpeg,.png"></label><small>Up to 15 files · 12 MB each · All PDF pages · English text. Use clear photos. Password-protected documents may need an unlocked copy.</small><p>Files are read in this browser. We download scanning tools when needed. Only fields you approve are saved. '+esc(storageLabel())+'.</p><button onclick="sample()">Try a sample policy →</button> <button onclick="openForm()">Enter manually</button>')
 $('pick').onchange=e=>readBatch([...e.target.files])
 $('drop').ondragover=e=>e.preventDefault()
 $('drop').ondrop=e=>{e.preventDefault();readBatch([...e.dataTransfer.files])}
@@ -266,7 +266,7 @@ try{
 for(let [j,file] of files.entries()){
 if(!current())return
 $('meter').value=j/files.length;$('status').textContent='Document '+(j+1)+' of '+files.length+' · '+file.name
-let raw='',note=''
+let raw='',note='',pages=[]
 try{
 if(file.size>12582912)throw Error('size')
 if(/\.pdf$/i.test(file.name)){
@@ -275,18 +275,30 @@ pdf.GlobalWorkerOptions.workerSrc=cdn+'pdf.worker.min.mjs'
 let task=pdf.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,maxImageSize:20000000})
 try{
 let doc=await task.promise
-if(doc.numPages>5)note='Only the first five pages were checked.'
-for(let p=1;p<=Math.min(doc.numPages,5);p++){
+let skipped=[]
+for(let p=1;p<=doc.numPages;p++){
 if(!current())return
-let page=await doc.getPage(p),str=(await page.getTextContent()).items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')
+$('meter').value=(j+(p-1)/doc.numPages)/files.length
+$('status').textContent='Document '+(j+1)+' of '+files.length+' · Page '+p+' of '+doc.numPages
+let page,canvas,str=''
+try{
+page=await doc.getPage(p)
+let content=await page.getTextContent().catch(()=>({items:[]}))
+str=content.items.map(x=>(x.str||'')+(x.hasEOL?'\n':' ')).join('').replace(/[\x00-\x08\x0b-\x1f]/g,' ')
 if(str.trim().length<24){
-let v=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(3,2000/Math.max(v.width,v.height))}),canvas=document.createElement('canvas')
+$('status').textContent+=' · Reading image'
+let v=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(3,2000/Math.max(v.width,v.height))});canvas=document.createElement('canvas')
 canvas.width=view.width;canvas.height=view.height
 await page.render({canvasContext:canvas.getContext('2d'),viewport:view}).promise
 str=await ocr(canvas)
 }
-raw+='\n'+str;page.cleanup()
+if(!str.trim())skipped.push(p)
+}catch(err){skipped.push(p)}
+finally{if(canvas)canvas.width=canvas.height=0;page?.cleanup()}
+pages.push(str)
+if(p%4===0)await new Promise(resolve=>setTimeout(resolve,0))
 }
+note=(doc.numPages-skipped.length)+' of '+doc.numPages+' pages read'+(skipped.length?' · Check unreadable or blank pages '+skipped.join(', '):'')
 }finally{await task.destroy()}
 }else if(/\.(png|jpe?g)$/i.test(file.name)){
 let bmp=await createImageBitmap(file),scale=Math.min(1,2400/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas')
@@ -295,7 +307,7 @@ raw=await ocr(canvas)
 }else throw Error('format')
 }catch(e){note=e.message==='size'?'File exceeds 12 MB.':e.message==='format'?'Unsupported format.':'Could not read all pages. Try an unlocked PDF, a clearer photo or manual entry.'}
 if(!current())return
-batch.push(extract(raw.slice(0,150000),file.name,note))
+batch.push(extract(pages.length?pages.join('\f'):raw,file.name,note))
 }
 if(current())review()
 }finally{if(worker)await worker.terminate()}
@@ -307,6 +319,44 @@ if(!Number(b))b='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').ind
 if(+c<2000||+c>2199||!+b||!+a)return ''
 let d=iso(new Date(Date.UTC(+c,+b-1,+a)))
 return +d.slice(-2)===+a&&+d.slice(5,7)===+b?d:''
+}
+function policyFields(text,date){
+ const periods=[],premiums=new Map(),idvs=[]
+ for(const [idx,part] of text.split('\f').entries()){
+  const page=idx+1,flat=part.replace(/\s+/g,' ')
+  const range=/\b(own[- ]damage(?: cover(?:age)?)?|third[- ]party(?: cover(?:age)?)?|period of insurance|insurance period|policy period|period of cover|coverage period|policy validity)\b/gi
+  for(const hit of flat.matchAll(range)){
+   const tail=flat.slice(hit.index+hit[0].length,hit.index+hit[0].length+125)
+   const [from,to]=tail.matchAll(date)
+   if(!from||!to||from.index>36||!/^[:\s()\-]*(?:(?:valid |effective )?from|start date)?[:\s()\-]*$/i.test(tail.slice(0,from.index)))continue
+   let sep=tail.slice(from.index+from[0].length,to.index)
+   if(!/^[\s():.,–—\-]*(?:(?:at\s*)?\d{1,2}[:.]\d{2}(?::\d{2})?\s*(?:hrs?|hours|am|pm|ist)?)?[\s():.,–—\-]*(?:to|until|valid till|till|through|end date)?[\s():.,–—\-]*$/i.test(sep))continue
+   const start=parseDay(from[0]),d=parseDay(to[0])
+   if(!start||!d||start>=d)continue
+   const label=/^own/i.test(hit[0])?'Own damage':/^third/i.test(hit[0])?'Third party':'Policy'
+   if(!periods.some(x=>x.label===label&&x.start===start&&x.d===d))periods.push({label,start,d,page})
+  }
+  for(const m of flat.matchAll(/\b(total policy premium|premium amount\s*\(including gst\)|gross premium including gst|total premium(?:\s*\(including gst\))?|premium payable)\s*[:.\-]?\s*(?:₹|INR|Rs\.?)?\s*([0-9][0-9,]*(?:\.\d{1,2})?)(?![\d/-])/gi)){
+   const n=Number(m[2].replaceAll(',',''))
+   if(n>0&&n<1e9){
+    let priority=/including gst|total policy/i.test(m[1])?2:1
+    if((premiums.get(n)?.priority||0)<priority)premiums.set(n,{priority,pages:[]})
+    let x=premiums.get(n)
+    if(x.priority===priority&&!x.pages.includes(page))x.pages.push(page)
+   }
+  }
+  if(/policy year/i.test(part)&&/total IDV/i.test(part)){
+   for(let row of part.split(/total IDV/i).pop().split('\n').slice(0,10)){
+    const cols=row.trim().split(/\s+/)
+    if(cols.length>=3&&cols.every(v=>/^[\d,]+(?:\.\d+)?$/.test(v))&&+cols[0]===idvs.length+1){
+     let amount=Number(cols.at(-1).replaceAll(',',''))
+     if(amount>0)idvs.push({year:+cols[0],amount,page})
+    }
+   }
+  }
+ }
+ const best=Math.max(...Array.from(premiums.values(),x=>x.priority))
+ return {periods,idvs,premiums:Array.from(premiums,([amount,x])=>({amount,...x})).filter(x=>x.priority===best)}
 }
 function extract(raw,file,note=''){
 const text=raw.replace(/[\t ]+/g,' ')
@@ -322,11 +372,19 @@ for(let m of text.matchAll(/\b(total premium|annual premium|premium payable|tota
 let n=Number(m[2].replaceAll(',',''));if(n>0&&n<1e9&&!costs.includes(n))costs.push(n)
 }
 
-let facts=[]
+let facts=[],policy
+if(kind===0){
+ policy=policyFields(text,date)
+ if(policy.periods.length){
+ const ends=[...new Set(policy.periods.map(p=>p.d))].sort()
+ dates=ends.map(d=>({d,label:policy.periods.filter(p=>p.d===d).map(p=>p.label).join(' + ')+' expiry'}))
+ }else dates=dates.filter(x=>x.label.toLowerCase()!=='to'||dates.length===1)
+ costs=policy.premiums.map(p=>p.amount)
+}
 let provider=text.match(/\b(?:HDFC ERGO|ICICI Lombard|Bajaj Allianz|Tata AIG|SBI General|Star Health|Care Health|HSBC|HDFC Bank|Axis Bank|IndusInd Bank|American Express|Netflix|Spotify|Amazon Prime)\b/i)?.[0]
 if(provider)facts.push('Possible provider · '+provider)
 let cover=text.match(/\b(IDV|sum insured|insured declared value)\s*[:.-]?\s*(?:₹|INR|Rs\.?)?\s*([\d,]+)/i)
-if(cover)facts.push(cover[1]+' · '+cover[2])
+if(cover&&!policy?.periods.length)facts.push(cover[1]+' · '+cover[2])
 let duration=text.match(/(?:warranty(?: period)?\s*[:.-]?\s*)(\d{1,2})\s*(months?|years?)/i)||text.match(/(\d{1,2})[ -]*(months?|years?)\s+warranty/i)
 if(duration&&kind===6){
 facts.push('Warranty · '+duration[1]+' '+duration[2])
@@ -334,21 +392,39 @@ let issue=text.match(/(?:purchase date|invoice date|date of purchase)\s*[:.-]?\s
 let start=issue&&parseDay(issue)
 if(start&&!dates.length){dates.push({d:advance({due:start,repeat:+duration[1]*(/^y/i.test(duration[2])?12:1),anchor:+start.slice(-2)}),label:'estimated from purchase date and duration'})}
 }
-if(/\b(?:USD|EUR|GBP)\b|[$€£]/i.test(text)){costs=[];facts.push('Check currency. Enter amounts in INR only.')}
-return {file,kind,dates,costs,note:[note,...facts].filter(Boolean).join(' · '),provider}
+if(/\b(?:USD|EUR|GBP)\b|[$€£]/i.test(text)){costs=[];if(policy)policy.premiums=[];facts.push('Check currency. Enter amounts in INR only.')}
+return {file,kind,dates,costs,policy,note:[note,...facts].filter(Boolean).join(' · '),provider}
 
 }
 function review(){
 if(!batch.length){modal.close();dashboard();return}
-let {file,kind,dates,costs,note}=batch[0]
+let {file,kind,dates,costs,note,policy}=batch[0]
 openForm(kind)
 $('titleText').value=kind===8?'':(batch[0].provider?batch[0].provider+' · ':'')+types[kind][0]
 let dup=dates.some(({d})=>items.some(x=>x.kind===kind&&x.due===d&&!x.done))
 box.querySelector('h3').textContent='Review scan · '+batch.length+' left'
 $('f').insertAdjacentHTML('afterbegin','<div class=note style="overflow-wrap:anywhere"><b>'+esc(file)+'</b><small>'+esc(note)+' '+(dup?'Possible duplicate. Check your dashboard. ':'')+'Verify each field before saving. Dates use day/month/year.</small>'+(dates.length===1?'Label match · '+esc(dates[0].label):dates.length?'Multiple dates · choose one':'Date missing · enter manually')+'<div id=options></div><small>'+(costs.length===1?'Amount suggested · check currency is INR':costs.length?'Several amounts found. Enter the correct one.':'No payment amount selected.')+'</small><button type=button onclick="batch.shift();review()">Skip file</button></div>')
-for(let v of dates.slice(0,10)){let b=document.createElement('button');b.type='button';b.textContent=fmt(v.d);b.onclick=()=>{$('due').value=v.d;$('f').oninput()};$('options').append(b)}
+if(policy){
+ let info=document.createElement('div')
+ info.className='policyInfo'
+ const line=(label,value)=>{let row=document.createElement('div');let b=document.createElement('b');b.textContent=label;row.append(b,document.createElement('br'),value);info.append(row)}
+ for(const x of policy.periods)line(x.label+' · p. '+x.page,fmt(x.start)+' → '+fmt(x.d))
+ for(const x of policy.premiums)line('Policy premium · p. '+x.pages.join(', '),money(x.amount)+' · Original cost, future quote may differ')
+ if(policy.idvs.length)line('Declared value by year · p. '+policy.idvs[0].page,policy.idvs.map(x=>'Y'+x.year+' '+money(x.amount)).join(' · '))
+ if(policy.periods.length){
+ $('repeat').value='0'
+ line('Reminder',dates.length>1?'Choose a cover end date. Save each separately.':'One-time alert before expiry. Check your next policy term when renewing.')
+ }
+ $('options').before(info)
+}
+for(let v of dates){let b=document.createElement('button');b.type='button';b.textContent=(policy&&dates.length>1?v.label+' · ':'')+fmt(v.d);b.onclick=()=>{$('due').value=v.d;$('f').oninput()};$('options').append(b)}
 if(dates.length===1)$('due').value=dates[0].d
-if(costs.length===1)$('cost').value=costs[0]
+if(costs.length===1&&!policy)$('cost').value=costs[0]
+if(policy&&!masked)for(let amount of costs){
+ let b=document.createElement('button');b.type='button';b.textContent='Use '+money(amount)+' as estimate'
+ b.onclick=()=>{$('cost').value=amount;b.textContent='Estimate added ✓';$('cost').focus()}
+ $('options').append(b)
+}
 $('f').dataset.scan='1';$('f').oninput();modal.scrollTop=0
 }
 modal.addEventListener?.('close',()=>{if(modal.open)return;scanToken++;batch=[];box.replaceChildren()})
@@ -544,14 +620,19 @@ if(user){let q=db.from('reminders');let {error}=await(remove?q.delete().eq('id',
 else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;await syncChanges();return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
-async function googleLogin(){
+function googleLogin(){
  if(deviceOnly())return privacy()
- const g=$('google')
+ popup('<h3>Sign in to NeverExpire</h3><div class=shieldbox>'+glyph('shield')+' Google sign-in via Supabase</div><p>Google may show our sign-in address</p><b>'+esc(new URL(url).hostname)+'</b><p>Check that you’re on accounts.google.com before entering your Google password. You’ll return to NeverExpire after signing in.</p><small>Signed-in reminders sync to Supabase. Original scans stay on this device. Your guest reminders stay separate.</small><div class=actions><button class=primary id=goGoogle>Continue to Google</button><button onclick="modal.close()">Stay as guest</button></div>')
+ $('goGoogle').onclick=beginGoogle
+}
+async function beginGoogle(){
+ if(deviceOnly())return privacy()
+ const g=$('goGoogle')
  g.disabled=true
  try{
  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})
  if(error)throw error
- }catch{g.disabled=false;fail('Google sign-in could not start. You can still use guest mode.')}
+ }catch{g.disabled=false;modal.close();fail('Google sign-in could not start. You can still use guest mode.')}
 }
 async function checkProvider(){
  try{
