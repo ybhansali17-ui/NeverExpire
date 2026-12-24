@@ -692,7 +692,7 @@ function interpret(raw,now=today()){
  const d=parseDay(m.replace(/^(\d+)(st|nd|rd|th)/i,'$1').replace(/,/g,''))
  if(!d)return m
  due=d;return ' '})
- if(!due)s=s.replace(/\b(today|tomorrow|in (\d{1,3}) days?)\b/i,(m,n)=>{due=shift(now,n?+n:/tomorrow/i.test(m)?1:0);return ' '})
+ if(!due)s=s.replace(/\b(?:today|tomorrow|in (\d{1,3}) days?)\b/i,(m,n)=>{due=shift(now,n?+n:/tomorrow/i.test(m)?1:0);return ' '})
  if(!due)s=s.replace(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/i,(m,d,mon)=>{
  for(let i=0;i<=4;i++){let x=parseDay(d+' '+mon+' '+(+now.slice(0,4)+i));if(x&&x>=now){due=x;return ' '}}return m})
  if(!due&&repeat)s=s.replace(/\b(?:on\s+)?(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)\b/i,(m,n)=>{
