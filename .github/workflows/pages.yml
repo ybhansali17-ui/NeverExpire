@@ -24,6 +24,22 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund --omit=optional pdfjs-dist@4.10.38 tesseract.js@6.0.1 tesseract.js-core@6.1.2 @tesseract.js-data/eng@1.0.0 @supabase/supabase-js@2.121.0
           mkdir -p site/vendor
           cp index.html site/
+          cat > site/manifest.webmanifest <<'MANIFEST'
+          {"name":"NeverExpire","short_name":"NeverExpire","description":"Plan renewals, bookings and the dates that matter.","id":"./","scope":"./","start_url":"./#dashboard","display":"standalone","background_color":"#f6f7fb","theme_color":"#252962","icons":[{"src":"app-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"app-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+          MANIFEST
+          # Render the infinity mark at launch-icon resolutions.
+          python3 -m venv "$RUNNER_TEMP/icon-env"
+          "$RUNNER_TEMP/icon-env/bin/pip" install --only-binary=:all: Pillow==11.3.0
+          "$RUNNER_TEMP/icon-env/bin/python" - <<'ICONS'
+          from math import sin, cos, pi
+          from PIL import Image, ImageDraw
+          for size in (180, 192, 512):
+              n = size * 4
+              image = Image.new("RGB", (n,n), "#383bdb")
+              points = [(n*(.5+.327*sin(t)), n*(.5+.16*sin(2*t))) for t in (i*pi/360 for i in range(721))]
+              ImageDraw.Draw(image).line(points, fill="#ffffff", width=round(n*.067), joint="curve")
+              image.resize((size,size), Image.Resampling.LANCZOS).save(f"site/app-{size}.png")
+          ICONS
           cat > site/worker.js <<'WORKER'
           self.addEventListener('push',e=>{
            e.waitUntil(self.registration.showNotification('NeverExpire',{body:'A reminder needs your attention. Open your dashboard for details.',tag:'neverexpire-'+Date.now(),data:self.registration.scope}))
