@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NeverExpire · Your deadline planner</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#252962"><link rel=manifest href="./manifest.webmanifest"><link rel=apple-touch-icon href="./app-180.png"><link rel=icon href="./app-192.png"><meta name=apple-mobile-web-app-capable content=yes><title>NeverExpire · Your deadline planner</title>
 <style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@1,500&display=swap');
 
 *{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#142f29;font:16px/1.5 Arial,sans-serif;max-width:1240px;padding:0 5%}nav,footer,.row,article{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:23px 0}nav{border-bottom:1px solid #ddd}strong{font-size:23px;letter-spacing:-1px}strong i{background:#174d40;color:#d6fa83;border-radius:11px;padding:0 8px;font: bold 30px Georgia;vertical-align:middle}button,input,select{font:inherit;color:inherit;border-radius:13px;border:1px solid #d6ddd7;background:white;padding:11px 16px}button{cursor:pointer;font-size:14px;font-weight:bold;transition:.2s}button:hover{transform:translateY(-2px);box-shadow:0 4px 12px #1232}button:disabled{opacity:.55}.primary{background:#164c3e;color:white;border:none;padding:15px 21px}.lime{background:#d5fa88;color:#163f32;border:none}a{color:inherit}.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;margin:66px 0}h1,h2{letter-spacing:-.06em;line-height:1.04;margin:20px 0}h1{font-size:clamp(38px,5.2vw,75px)}em{font-family:Georgia;color:#238260;font-weight:400}h2{font-size:clamp(30px,4vw,52px)}p,small{color:#52685e}p{max-width:490px;font-size:18px}small{display:block;margin:8px 0}label{display:block;font-size:14px;font-weight:bold;margin:13px 0}input,select{width:100%;margin-top:4px;min-width:0}.tag{font:bold 11px monospace;letter-spacing:2px;text-transform:uppercase}.stage{background:repeating-radial-gradient(circle at 85% 12%,transparent 0 38px,#ffffff11 39px 40px),#124839;border-radius:32px;padding:36px 7%;color:white;box-shadow:0 20px 40px #15393015}.stage b{color:#daff91}.card,article,dialog{background:white;color:#142f29;border:1px solid #e1e5df;padding:20px;border-radius:20px;margin:12px 0}.stage .card{transform:rotate(-2deg);margin:28px 0}.stage .card:nth-child(3){transform:rotate(2deg);margin-top:-17px;background:#effad9}.card h3{margin:7px 0;letter-spacing:-.6px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tiles button{text-align:left;font-size:17px;padding:20px}.tiles small{font-weight:normal;font-size:14px}.badge{background:#ecf4e7;border-radius:9px;padding:5px 9px;font-size:13px}.hot{color:#963b12;background:#ffe8cd}footer{margin-top:54px;border-top:1px solid #ddd;font-size:13px}dialog{width:min(450px,95%);margin:auto;max-height:93dvh}dialog::backdrop{background:#082c25aa;backdrop-filter:blur(4px)}article>div{min-width:0;overflow-wrap:anywhere}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:10px}.row>*{flex:1}.note{padding:18px;background:#e6efdf;border-radius:16px;margin:15px 0}#error{position:fixed;bottom:16px;left:5%;background:#721b0e;color:white;border-radius:12px;padding:12px;z-index:5}#error:empty{display:none}summary{cursor:pointer}details{padding:14px 0;border-bottom:1px solid #ddd}
@@ -448,20 +448,149 @@ html.dark{color-scheme:dark;--paper:#101323;--surface:#1a1e33;--ink:#f0f1ff;--mu
 #board #widgets button:first-child:before{mask-image:linear-gradient(90deg,transparent 40%,black 92%)}
 #board #widgets button:first-child{background-color:#353b85}
 @media(max-width:710px){#board #widgets button:first-child small{font-size:12px}#board #widgets button:first-child{min-height:126px}.cue{font-size:13px}}
+.intro{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5%;padding:50px 0 42px}
+.intro .eyebrow,.showTop{font-weight:750;font-size:11px;letter-spacing:.14em;display:flex;align-items:center;gap:10px;color:var(--accent)}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:#29b894;box-shadow:0 0 0 4px #29b89420}
+.intro h1{font:800 clamp(48px,5.55vw,86px)/1.01 Manrope,'DM Sans',sans-serif;letter-spacing:-.07em;margin:23px 0}
+.intro em{font:italic 500 1em/1 'Source Serif 4',Georgia,serif;color:var(--accent);letter-spacing:-.055em}
+.intro p{font-size:clamp(16px,1.32vw,20px);line-height:1.6;color:var(--muted);max-width:475px}
+.heroButtons{display:flex;align-items:stretch;gap:12px;margin:26px 0 15px;flex-wrap:wrap}
+.heroButtons button{padding:16px 22px;font-weight:700}
+.plain{padding:0;border:0;background:none!important;color:var(--accent)!important}
+.theatre{position:relative;isolation:isolate;overflow:hidden;border-radius:34px;background:radial-gradient(ellipse at 80% 51%,#7774df 0%,transparent 52%),linear-gradient(142deg,#19214a,#3e3b89 95%);aspect-ratio:1/1.03;display:flex;flex-direction:column;padding:6%;color:white;container-type:inline-size}
+.theatre:before,.theatre:after{content:'';position:absolute;z-index:-1;inset:8% -21% 10% 9%;transform:rotate(-29deg);border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 24px #ffffff06,0 0 0 50px #ffffff06,0 0 0 77px #ffffff06}
+.theatre:after{inset:34% -31% 32% -18%;transform:rotate(-33deg);box-shadow:none}
+.theatre .showTop{color:#e2e3ff;justify-content:space-between;font-size:clamp(10px,2.5cqw,13px)}
+#pauseStory{font:700 11px Arial;letter-spacing:1px;border:1px solid #ffffff58;background:#ffffff0f;color:white;border-radius:50%;width:38px;height:38px;padding:0}
+.stageScene{position:relative;flex:1}
+.plastic{position:absolute;top:10%;left:6%;width:82%;aspect-ratio:1.64;transform:rotate(-9deg);border:1px solid #ffffffa6;box-shadow:0 25px 40px #06072f4d,inset 0 0 40px #fff2;border-radius:5cqw;display:flex;flex-direction:column;justify-content:space-between;padding:5cqw;background:repeating-radial-gradient(ellipse at 98% 120%,transparent 0 6px,#ffffff40 7px 8px),linear-gradient(130deg,#f5edcf,#f5ceaa 52%,#f0a985);color:#492619;font:bold 3cqw Manrope,Arial,sans-serif;letter-spacing:.1em}
+.plastic span{float:right;font-size:2.5cqw}.plastic b{font-size:4cqw}.plastic svg{width:10cqw}
+#stageNote{position:absolute;width:85%;right:1%;bottom:9%}
+.popNote{display:flex;align-items:flex-start;gap:4cqw;background:#fff;color:#191f43;border-radius:4cqw;padding:4.5cqw;box-shadow:0 19px 25px #0a123447;font-size:clamp(11px,3cqw,16px)}
+.popNote i{display:grid;place-items:center;background:#c4f6dc;color:#135338;border-radius:50%;width:9cqw;height:9cqw;flex:none;font:700 5cqw Arial}
+.popNote b,.popNote span{display:block}.popNote b{font-size:6.3cqw;letter-spacing:-.04em}.popNote small{font-size:inherit;color:#525e79!important;margin:0}
+#sceneSteps{display:flex;justify-content:space-between;gap:3%}
+#sceneSteps button{flex:1;text-align:left;background:none;border:0;border-top:3px solid #ffffff50;font-weight:650;border-radius:0;color:#d6daf5;padding:10px 0 0;font-size:clamp(11px,2.9cqw,15px)}
+#sceneSteps button[aria-pressed=true]{color:#c2ffdb;border-color:currentColor}
+.pathway{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:60px}
+.pathway button{display:flex;align-items:center;text-align:left;gap:14px;padding:20px 16px;border-radius:20px;background:var(--surface);color:var(--ink);font-size:16px}
+.pathway button b{font:italic 26px Georgia;color:var(--accent)}
+.pathway span{flex:1}.pathway small{margin:3px 0 0;font-weight:450;font-size:14px}
+body:has(#home:not([hidden])) :is(#again,#account button[onclick="alerts()"]){display:none}
+#topics{margin-top:18px}
+#topics button{height:80px;padding:10px}
+#topics button[aria-pressed=true]{border-color:var(--accent);background:var(--pale);color:var(--accent)}
+#topics button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#board .secure{flex-wrap:wrap}
+#tune{margin-left:auto}
+#board[data-view="5"] #workspace{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr)}
+.range{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+.range button{padding:8px 12px;font-size:13px}
+.range button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#workspace h4{font-size:15px;color:var(--muted);margin:24px 0 8px}
+.moment{display:flex;width:100%;align-items:flex-start;text-align:left;gap:13px;padding:16px 0;position:relative;border:none;border-top:1px solid var(--border);border-radius:0;background:transparent}
+.moment:hover{color:var(--accent);box-shadow:none}
+.moment .eventCopy{flex:1;min-width:0;overflow-wrap:anywhere}
+.eventCopy b{display:block;font-size:17px}
+.moment .datePin{width:42px;text-align:center;color:var(--accent);line-height:1.3;font-weight:750;font-variant-numeric:tabular-nums}
+.moment .datePin:after{content:'';position:absolute;left:21px;top:58px;bottom:6px;width:2px;background:var(--border)}
+.moment .effect{display:block;font-size:14px;font-weight:500}
+.moment .eventCopy small{margin:0 0 6px}
+#list .entry{border:1px solid var(--border);border-radius:16px;padding:15px;margin:10px 0;background:var(--surface);transition:translate .15s,border-color .2s}
+#list .entry:hover{border-color:#9297e4}
+#list .entry.armed{border-color:#0a9772}
+#list .entry.armed:after{content:'✓';position:absolute;left:calc(100% + 25px);top:30%;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#166454;background:#c5f5dc;font-size:23px}
+#list{overflow:hidden}
+#list .entry .smallAct button:first-child{display:flex;gap:5px;width:auto;min-width:40px;padding:0 9px;height:40px}
+#list .entry .smallAct button:first-child:after{content:attr(title);font-size:12px}
+#dock,#gesturesHelp{display:none}
+.cheer{text-align:center;padding:30px 0 14px}
+.cheer h3{font-size:29px;letter-spacing:-.045em;line-height:1.15;margin:12px 0}
+.cheer .actions{justify-content:center}
+.cheer .burst{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;color:#116449;background:#b0f2ce;margin:12px auto 24px;font-size:41px;box-shadow:0 0 0 12px #2caa8717}
+.cheer .burst:before{content:'✦';position:absolute;font-size:19px;color:#ebac36;text-shadow:46px 64px #807fff,-113px 51px #18b584,-93px -31px #ffbf76;transform:translate(62px,-33px)}
+@media(prefers-reduced-motion:no-preference){
+.popNote,.cheer,.module,.moment{animation:arrive .28s ease-out}
+.burst{animation:celebrate .65s cubic-bezier(.18,1.65,.5,1)}
+@keyframes arrive{from{opacity:.3;transform:translateY(7px)}}
+@keyframes celebrate{from{opacity:0;transform:scale(.35) rotate(-24deg)}}
+}
+@media(max-width:980px){
+.intro{gap:3%}.heroButtons button{padding:13px 14px}.pathway{gap:8px}.pathway button{padding:14px 10px;font-size:14px}
+#board #sections{gap:17px}
+}
+@media(max-width:800px){
+.intro{grid-template-columns:1fr;padding:26px 0;gap:25px}
+.intro h1{font-size:clamp(39px,10.7vw,65px);margin:16px 0}
+.theatre{max-width:505px;width:100%;margin:auto;aspect-ratio:1.07}
+.stageScene .plastic{top:7%}#stageNote{bottom:6%}
+.pathway{grid-template-columns:1fr;margin-bottom:38px}
+#board[data-view="5"] #workspace{grid-template-columns:minmax(0,1fr)}
+#board #sections{display:none}
+body:has(#board:not([hidden])){padding-bottom:calc(91px + env(safe-area-inset-bottom))}
+#dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:12;bottom:0;left:0;right:0;padding:8px 2% calc(7px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -6px 25px #101b450e}
+#dock button{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:650;color:var(--muted);padding:4px 0;min-height:48px}
+#dock button[aria-pressed=true]{color:var(--accent)}
+#dock .glyph{height:23px;width:23px}
+#dock button:nth-child(3){position:relative;top:-21px;margin-bottom:-22px}
+#dock button:nth-child(3) svg{background:#4145dc;color:white;border:4px solid var(--surface);padding:10px;border-radius:50%;width:53px;height:53px;box-shadow:0 5px 13px #2838b92b}
+#gesturesHelp{display:block;font-size:12px}
+#board .dtop .actions .primary{display:none}
+#board>.dtop .actions{justify-content:flex-start}
+#board .secure #tune{margin-left:0}
+#list .entry{position:relative;padding:12px;gap:8px;flex-wrap:wrap}
+#list .entry .core{flex:1 1 66%}
+#list .entry .smallAct{width:100%;justify-content:flex-end}
+#list .entry .smallAct button:first-child{margin-right:auto}
+}
+@media(max-width:550px){
+.heroButtons{gap:6px;margin-top:18px}.heroButtons button{font-size:13px;padding:14px 8px;flex:1}
+.intro .eyebrow{font-size:10px;letter-spacing:.1em}
+.intro p{margin:10px 0}
+.intro .lead>small{font-size:12px}
+#board .range button{font-size:12px;padding:8px 7px}
+#workspace .moment{gap:9px}
+.moment .ico{display:none}
+.moment .datePin{width:34px}.moment .datePin:after{left:17px}
+#board #widgets button:first-child small{font-size:12px}
+#account{gap:0;justify-content:flex-end}nav{gap:5px}
+#account button{font-size:12px;padding:9px 6px}
+}
+#myShortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0 12px;font-size:13px}
+#myShortcuts button{font-size:13px;color:var(--accent);background:var(--pale);padding:8px 12px;border:0}
+#board:not([data-view="0"]) #myShortcuts{display:none}
+#board .entry .smallAct button:first-child{white-space:nowrap}
+#board #sections button:last-child{order:-1}
+#board #sections button:first-child{order:-2}
+@media(max-width:800px){#board:not([data-view="0"]) #dock{display:grid}#board .secure{margin-bottom:18px}}
 </style>
 <nav><strong><i>∞</i> NeverExpire</strong><button id=again onclick="enterDemo()">Explore demo</button><div id=account></div></nav>
 <main id=home>
-<section class="grid launch">
-<div><span class=kicker>✦ &nbsp; FROM PROCRASTINATION TO PROACTIVE</span>
-<h1>Scan once.<br><em>Stay ahead.</em></h1>
-<p>Catch the ₹5,000 card fee before it hits. Scan a bill or policy, check the dates and set calendar alerts in time to act.</p>
-<div class=actions><button class=primary onclick="scanner()">⛶ &nbsp; Scan documents</button><button onclick="picker()">＋ Add manually</button></div>
-<small>PDF, JPG or PNG &nbsp; · &nbsp; <button class=storage onclick="privacy()">Documents stay on this device ↗</button></small></div>
-<div class=visual>
-<div class=paper><div class=topline>◈ &nbsp; MOTOR INSURANCE</div><hr><div class=stub></div><div class=stub style="width:52%"></div><br>Annual premium<b>₹18,450</b><br>Policy expiry<b id=demoDate></b><div class=beam></div><br><div class=stub></div></div>
-<button class=result onclick="sample()"><span class=tick>✓</span><span>Renewal date found<small>Review sample policy →</small></span></button>
+<section class=intro>
+<div class=lead>
+<div class=eyebrow><i></i> FROM PROCRASTINATION TO PROACTIVE</div>
+<h1>Life has enough<br>deadlines.<br><em>Let’s remember<br>them for you.</em></h1>
+<p>Track renewals, booking windows and bills. Pick a date and set an alert while there’s still time to act.</p>
+<div class=heroButtons><button class=primary onclick="enterDemo()">▷ &nbsp;Try interactive demo</button><button onclick="startPersonal()">Get started free &nbsp;→</button></div>
+<small>No sign-in needed &nbsp; · &nbsp; <button class=plain onclick="privacy()">How privacy works ↗</button></small>
+</div>
+<div class=theatre>
+<div class=showTop>ONE REMINDER IN ACTION <button id=pauseStory aria-label="Pause example">II</button></div>
+<div class=stageScene>
+<div class=plastic>
+<div>∞ &nbsp; TRAVEL<span>DEMO</span></div>
+<svg viewBox="0 0 54 40" width="45" aria-hidden="true"><rect x="1" y="1" width="52" height="38" rx="8" fill="#ffdf91"/><path d="M1 14h16l6-6V1m-6 13v12H1m16 0 7 6v7m7-38v7l6 6h16M37 14v12l-6 6v7m6-13h16" stroke="#926c36" fill="none"/></svg>
+<b>•••• &nbsp; •••• &nbsp; •••• &nbsp; 4820</b>
+</div>
+<div id=stageNote></div>
+</div>
+<div id=sceneSteps></div>
 </div></section>
-<div class=benefits><div><b>01 &nbsp; Scan in batches</b><small>Review up to 15 files in one sitting.</small></div><div><b>02 &nbsp; See upcoming costs</b><small>Budget for renewals over the next year.</small></div><div><b>03 &nbsp; Track what you save</b><small>Log waived fees and cancelled charges.</small></div></div>
+<section class=pathway>
+<button onclick="scanner()"><b>01</b><span>Scan a document<small>The original stays on your device.</small></span>↗</button>
+<button onclick="previewFuture()"><b>02</b><span>Meet Future Me<small>See what happens if you wait.</small></span>↗</button>
+<button onclick="startPersonal()"><b>03</b><span>Make it yours<small>Choose what you want to track.</small></span>↗</button>
+</section>
 <span class=tag>Reminder templates</span><h2>What’s coming up?</h2><p>Pick a category for a suggested reminder date. Add a separate entry for each card, policy or subscription.</p><div class=tiles id=choices></div>
 <h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Pick a lead time. In Alert centre, enable browser notifications or subscribe to your private calendar feed. One-time calendar downloads also work. Alerts can then reach you even with this tab closed.</p></details>
 <details><summary>What happens when a date changes?</summary><p>Edit the reminder here, remove the previous calendar event and import the new one. One-time exports are snapshots. Subscriptions update on your calendar’s refresh schedule. No payments or bookings happen automatically.</p></details>
@@ -470,21 +599,21 @@ html.dark{color-scheme:dark;--paper:#101323;--surface:#1a1e33;--ink:#f0f1ff;--mu
 <div id=demoBar hidden><div><b>Demo<span> · Mira’s dashboard</span></b><small>Sample data only. Changes are temporary.</small></div><button id=tour onclick="window.tour()">Take tour</button><button class=primary id=exitDemo onclick="window.exitDemo()">Start my own dashboard</button></div>
 <div class=dtop><div><span class=tag id=todayTag></span><div class=welcome><h2 id=hello></h2><button id=nameBtn title="Change your greeting" aria-label="Change your greeting"></button></div><p id=motto></p></div>
 <div class=actions><button id=theme aria-label="Switch theme"></button><button id=hideCosts aria-label="Hide amounts"></button><button onclick="scanner()" id=scanAction>⛶ &nbsp;Scan</button><button class=primary onclick="picker()">＋ Add reminder</button></div></div>
-<div id=sections aria-label="Dashboard sections"><button onclick="changeSpace(0)">Today</button><button onclick="changeSpace(1)">Money</button><button onclick="changeSpace(2)">Family</button><button onclick="changeSpace(3)">Travel</button><button onclick="changeSpace(4)">Purchases</button></div>
+<div id=sections aria-label="Dashboard sections"><button onclick="changeSpace(0)">Today</button><button onclick="changeSpace(1)">Money</button><button onclick="changeSpace(2)">Family</button><button onclick="changeSpace(3)">Travel</button><button onclick="changeSpace(4)">Purchases</button><button onclick="changeSpace(5)">Future Me ↗</button></div>
 <div id=briefing><button id=brief></button><button onclick="riskPopup()">Money at risk <b id=risk></b></button><button id=score onclick="scoreInfo()"></button></div>
-<div id=widgets></div><div id=workspace></div><div class=secure><button class=storage onclick="privacy()" id=privacyButton></button><button class=storage onclick="alerts()" id=alertState></button></div>
+<div id=widgets></div><div id=workspace></div><div class=secure><button class=storage onclick="privacy()" id=privacyButton></button><button class=storage onclick="alerts()" id=alertState></button><button id=tune onclick="personalise()" class=storage>Personalise</button><button class=storage onclick="installGuide()">Install app</button></div>
 <div id=reports aria-label="Planning tools">
 <button onclick="report(0)"><span>This week<small id=weekSum></small></span></button>
 <button onclick="report(1)"><span>Subscriptions<small id=subSum></small></span></button>
 <button onclick="report(2)"><span>Card fees<small id=cardSum></small></span></button></div>
 <form id=instant onsubmit="event.preventDefault();quickSentence()"><span>✦</span><input id=sentence aria-label="Describe a reminder" maxlength=150 required placeholder="Netflix ₹649 every month on the 15th"><button>Quick add →</button></form>
-<div id=fast aria-label="Quick add"></div>
+<div id=myShortcuts hidden></div><div id=fast aria-label="Quick add"></div>
 <div id=desk><section class=tray><div class=dtop><h3>Reminders <span class=badge id=num></span></h3><select id=sorter aria-label="Sort reminders" onchange="render()"><option>Earliest first</option><option>Highest cost</option><option>A to Z</option></select></div>
 <div id=tabs></div><select id=filter hidden><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option><option>7 days</option></select>
 <div class=tools><input type=search id=query placeholder="Search" aria-label="Search reminders" oninput="render()"><select id=group aria-label="Filter by category" onchange="render()"></select></div>
-<div id=dayFilter></div><div id=list></div></section>
+<small id=gesturesHelp>Swipe left to review an action.</small><div id=dayFilter></div><div id=list></div></section>
 <aside><div class=tray id=cal></div></aside></div>
-<div id=summary class=tray></div></section>
+<div id=summary class=tray></div><div id=dock aria-label="Mobile navigation"></div></section>
 <footer>© Yash Bhansali · NeverExpire <a href="mailto:ybhansali17@gmail.com">ybhansali17@gmail.com</a></footer>
 <dialog id=modal><button style="float:right" onclick="modal.close()">Close</button><div id=body></div></dialog><div role=alert id=error></div>
 <script>
@@ -509,8 +638,144 @@ const totalOf=(xs,f)=>xs.reduce((a,x)=>a+(+f(x)||0),0)
 const yearNow=()=>+today().slice(0,4)
 const reviewBy=x=>shift(x.due,-Math.max(...targets(x)))
 const attention=()=>live().filter(x=>reviewBy(x)<=today())
+const choicesV2=[
+ ['Credit cards',1,[1,9]],['Insurance',0,[0]],['Subscriptions',3,[3,7]],['Travel',2,[2,13,15]],['Family documents',4,[4,5]],['Purchases',6,[16,6]]
+]
+const prefKey=()=> 'ne.setup.'+(user?.id||'guest')
+function interests(){
+ if(demo)return []
+ try{let v=JSON.parse(localStorage.getItem(prefKey()));return Array.isArray(v)?v.filter(i=>Number.isInteger(i)&&choicesV2[i]):[]}catch{return []}
+}
+function startPersonal(){
+ dashboard()
+ if(!items.length&&!localStorage.getItem(prefKey()))personalise()
+}
+function personalise(){
+ if(demo)return
+ let selected=interests()
+ popup('<h3>What would you like to stop forgetting?</h3><small>Pick any that matter to you. Your shortcuts will appear first on this device.</small><div id=topics class=pickGrid></div><div class=actions><button id=applySetup class=primary>Open my dashboard →</button><button id=skipSetup>Skip for now</button></div>')
+ choicesV2.forEach(([name,k],i)=>{
+ const b=addButton($('topics'),icon(k)+name,()=>{selected=selected.includes(i)?selected.filter(j=>j!==i):[...selected,i];b.setAttribute('aria-pressed',selected.includes(i))})
+ b.setAttribute('aria-pressed',selected.includes(i))
+ })
+ $('applySetup').onclick=()=>{localStorage.setItem(prefKey(),JSON.stringify(selected));modal.close();render()}
+ $('skipSetup').onclick=()=>{if(!localStorage.getItem(prefKey()))localStorage.setItem(prefKey(),'[]');modal.close()}
+}
+function shortcuts(){
+ const pref=interests(),keys=pref.flatMap(i=>choicesV2[i][2])
+ 
+ let fast=$('fast')
+ const identity=JSON.stringify([demo,pref,live().map(x=>x.kind)])
+ if(fast.dataset.identity===identity)return
+ fast.dataset.identity=identity
+ fast.innerHTML='<span class=quickLabel>Quick add</span>'+[...new Set([...keys,4,0,1,3,2])].map(k=>k===3?[0,1,2].map(serviceBtn).join(''):quickBtn(k)).join('')+'<button class=moreQuick onclick="picker()">All →</button>'
+ $('fast').scrollLeft=0
+ $('myShortcuts').hidden=!keys.length
+ $('myShortcuts').innerHTML='<b>Your picks</b>'
+ for(const i of pref){
+ const [label,k,kinds]=choicesV2[i]
+ const count=live().filter(x=>kinds.includes(x.kind)).length
+ addButton($('myShortcuts'),label+' · '+count,()=>{if(!count)return openForm(k);popup('<h3>'+label+'</h3><div id=pickItems></div><button class=primary id=newPick>＋ Add reminder</button>');$('newPick').onclick=()=>openForm(k);for(let x of live().filter(x=>kinds.includes(x.kind)))line($('pickItems'),x,actionStamp(x))})
+ }
+}
+function prioritized(){
+ const keys=interests().flatMap(i=>choicesV2[i][2])
+ return [...new Set([...keys,4,0,1,9,2,3,7,5,6,10,11,12,13,14,15,16,8])]
+}
+let horizon=90
+function consequence(x){
+ const price=x.cost?' ('+money(x.cost)+')':''
+ return ['Cover may lapse. Compare renewal quotes.','The annual fee'+price+' may apply. Check waiver eligibility.','Seats may go quickly. Verify the opening time and book on IRCTC.','The plan may renew'+price+'. Keep it or cancel before billing.','Your passport expires. Check travel validity requirements early.','Your licence expires. Plan a renewal appointment.','Warranty coverage ends. Check for repairs.','The trial ends. You may be billed'+price+'.','This date passes. Decide what to do next.','Payment'+price+' is due. Check the statement to avoid a late fee.','Payment'+price+' is due. Check whether autopay is active.','The deposit matures. Review payout instructions.','The lease ends. Review notice requirements.','Your flight departs. Check in and plan the journey.','A debit'+price+' is expected. Check available funds.','The visa expires. Check travel dates.','The return window closes. Check your item and the seller’s terms.'][x.kind]
+}
+function futureView(el){
+ const panel=block(el,'Future Me','What could happen if you wait? Based on your saved dates. Each reminder appears once, at its next deadline.')
+ const menu=document.createElement('div');menu.className='range';panel.append(menu)
+ for(let [days,label] of [[7,'7 days'],[30,'30 days'],[90,'90 days'],[0,'All dates']]){
+ let b=addButton(menu,label,()=>{horizon=days;render()})
+ b.setAttribute('aria-pressed',horizon===days)
+ }
+ const all=live(),list=all.filter(x=>!horizon||distance(x)<=horizon)
+ if(!list.length){
+ panel.insertAdjacentHTML('beforeend','<p>'+(all.length?'No deadlines in this window.':'Add a date to start your timeline.')+'</p>')
+ addButton(panel,all.length?'Show all dates':'Add a reminder',()=>all.length?(horizon=0,render()):picker(),'primary')
+ }
+ let prev=''
+ for(const x of list){
+ const n=distance(x),section=n<0?'Overdue':n===0?'Today':n===1?'Tomorrow':n<=7?'Next 7 days':n<=30?'Next 30 days':n<=90?'Next 90 days':'Later'
+ if(prev!==section){panel.insertAdjacentHTML('beforeend','<h4>'+section+'</h4>');prev=section}
+ const row=addButton(panel,'<span class=datePin>'+fmt(x.due).split(' ').slice(0,2).map(esc).join('<br>')+'</span>'+mark(x.title,x.kind)+'<span class=eventCopy><b>'+esc(x.title)+'</b>'+cue(x)+'<small>'+esc(actionStamp(x))+'</small><span class=effect>'+esc(n<0?'Check the outcome and update this reminder.':consequence(x))+'</span></span>'+glyph('up'),()=>[6,16].includes(x.kind)?purchaseCheck(x):detailsFor(x),'moment')
+ }
+ const side=block(el,'Act early','Reminders in this window that are already ready to review.')
+ const actions=list.filter(x=>reviewBy(x)<=today())
+ for(const x of actions)line(side,x,actionStamp(x),()=>completeItem(x))
+ if(!actions.length)side.insertAdjacentHTML('beforeend','<small>Nothing to review yet.</small>')
+ addButton(side,'Set up alerts',()=>alerts(),'mini')
+}
+function previewFuture(){
+ if(user||items.length)dashboard()
+ else enterDemo()
+ changeSpace(5)
+}
+function celebrate(amount,x){
+ popup('<div class=cheer><div class=burst aria-hidden=true>✓</div><small>'+ (demo?'SAMPLE SAVINGS':'SAVINGS LOGGED')+'</small><h3>'+(masked?'Savings recorded':money(amount)+' back in your pocket')+'</h3><b>'+esc(x.title)+'</b><p>'+esc(x.result)+(x.done?'':' · Next due '+fmt(x.due))+'</p><div class=actions><button class=primary id=afterWin>'+(x.done?'Done':'Review next alert')+'</button><button onclick="wrapped()">Savings Wrapped</button></div></div>')
+ $('afterWin').onclick=()=>x.done?modal.close():offer(x)
+}
+function gestures(el,x){
+ if(x.done)return
+ let start=null,dx=0
+ el.addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null;dx=0},{passive:true})
+ el.addEventListener('touchmove',e=>{
+ if(!start)return
+ const t=e.touches[0]
+ if(e.touches.length>1||Math.abs(t.clientY-start.clientY)>32){clear();return}
+ dx=Math.max(0,start.clientX-t.clientX)
+ if(dx>10){el.style.translate=-Math.min(dx,92)+'px 0';el.classList.toggle('armed',dx>=72)}
+ },{passive:true})
+ function clear(){start=null;el.style.translate='';el.classList.remove('armed');dx=0}
+ el.addEventListener('touchend',e=>{const ok=start&&dx>=72;clear();if(ok){if(e.cancelable)e.preventDefault();completeItem(x)}},{passive:false})
+ el.addEventListener('touchcancel',clear)
+}
+const story=[
+ ['01','Notice','Annual fee in 18 days','₹5,000','Check the waiver before your card renews.'],
+ ['02','Review','Spending goal reached','₹4L / ₹4L','Check eligible spending with your bank.'],
+ ['03','Save','Bank confirms a waiver','₹5,000 saved','Log the saving and plan the next renewal.']
+]
+let playing=true,beat=0,clockStory
+function showStory(n){
+ beat=n;const s=story[n]
+ $('stageNote').innerHTML='<div class=popNote><i>'+(n===2?'✓':glyph(n===1?'check':'clock'))+'</i><div><small>'+s[2]+'</small><b>'+s[3]+'</b><span>'+s[4]+'</span></div></div>'
+ ;[...$('sceneSteps').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===beat))
+}
+function animateStory(enable){
+ clearInterval(clockStory);playing=enable
+ $('pauseStory').textContent=enable?'II':'▷'
+ $('pauseStory').setAttribute('aria-label',enable?'Pause example':'Play example')
+ if(enable)clockStory=setInterval(()=>{if(!$('home').hidden&&!document.hidden&&!modal.open)showStory((beat+1)%3)},4200)
+}
+function installGuide(){
+ if(installEvent){const prompt=installEvent;installEvent=null;prompt.prompt();return}
+ popup('<h3>Add NeverExpire to your home screen</h3><p>On iPhone, open this site in Safari, tap Share, then Add to Home Screen.</p><p>On Android, open the Chrome menu and choose Install app or Add to Home screen.</p><small>Availability depends on your browser. This does not enable notifications or move guest reminders. An installed app may use separate storage.</small>')
+}
+let installEvent=null
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+function mobileMenu(){
+ popup('<h3>More</h3><div class=pickGrid id=moreNav></div>')
+ for(const [s,k] of [['Family',2],['Travel',3],['Purchases',4]])addButton($('moreNav'),s,()=>{modal.close();changeSpace(k)})
+ if(!demo)addButton($('moreNav'),'Personalise',personalise)
+ addButton($('moreNav'),'Alerts',alerts)
+ addButton($('moreNav'),'Install app',()=>{modal.close();installGuide()})
+ addButton($('moreNav'),'Privacy',privacy)
+}
+function configureUI(){
+ story.forEach(([n,label],i)=>addButton($('sceneSteps'),n+' &nbsp;'+label,()=>{animateStory(false);showStory(i)}))
+ showStory(0);animateStory(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ $('pauseStory').onclick=()=>animateStory(!playing)
+ const paths=['M3 10L12 3L21 10V21H3ZM10 21V14H14V21','M6 3V21M6 6H20M6 12H16M6 18H20','M12 4V20M4 12H20','M3 20H21M5 16V9M12 16V4M19 16V11','M4 5H20M4 12H20M4 19H20']
+ ;['Today','Future Me','Add','Money','More'].forEach((label,i)=>addButton($('dock'),'<svg aria-hidden="true" class=glyph viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'+label,()=>i===2?picker():i===4?mobileMenu():changeSpace([0,5,0,1][i])))
+}
+
 function changeSpace(n){
- space=n;render();$('sections').scrollIntoView({block:'nearest'})
+ space=n;render();scrollTo(0,0)
 }
 function addButton(el,html,action,cls=''){
  let b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=action;el.append(b);return b
@@ -676,7 +941,10 @@ function spaces(){
  const el=$('workspace');el.replaceChildren()
  $('board').dataset.view=space
  ;[...$('sections').children].forEach((b,i)=>b.setAttribute('aria-pressed',space===i))
- if(space)[null,moneyView,familyView,travelView,shoppingView][space](el)
+ if(space)[null,moneyView,familyView,travelView,shoppingView,futureView][space](el)
+ ;[...$('dock').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===([0,3,4,4,4,1][space])))
+ $('gesturesHelp').hidden=!live().length
+ shortcuts()
  briefing()
 }
 function interpret(raw,now=today()){
@@ -783,12 +1051,13 @@ function enterDemo(){
  if(demo||alertLock||busy||modal.open)return
  priorItems=items;previousMask=masked;masked=false;demo=true;items=examples();demoName='Mira';switchView()
 }
-function exitDemo(){
+function exitDemo(setup=true){
  if(!demo)return
  modal.close();batch=[];scanToken++;demo=false;items=priorItems;masked=previousMask
  if(!user)items=JSON.parse(localStorage.getItem('ne.v1')||'[]')
  if(location.hash==='#demo')history.replaceState(null,'',location.pathname+location.search+'#dashboard')
  switchView()
+ if(setup&&!items.length&&!localStorage.getItem(prefKey()))personalise()
 }
 function demoNotice(){
  popup('<h3>Just a practice run</h3><div class=shieldbox>Only this demo changes. No alerts are sent or saved.</div><p>Start your own dashboard to set real calendar or browser alerts.</p><button class=primary onclick="exitDemo()">Open my dashboard</button> <button onclick="modal.close()">Keep exploring</button>')
@@ -873,15 +1142,20 @@ $('summary').innerHTML='<details open><summary>12-month timeline · '+money(tota
 for(let b of buckets){let btn=document.createElement('button');btn.innerHTML='<i style="height:'+(4+72*b.total/peak)+'px"></i>'+b.label;btn.title=money(b.total);btn.setAttribute('aria-label',b.month+' '+money(b.total));if(b.total===peak)btn.className='peak';btn.onclick=()=>{$('monthInfo').textContent=b.month+' · '+money(b.total)+'\n'+(b.rows.join('\n')||'No planned costs')};$('summary').querySelector('.bars').append(btn)}
 }
 function resolveItem(x){
-popup('<h3>Close the loop</h3><p>'+esc(x.title)+'</p><form id=resolve><label>What happened?<select id=outcome><option>Completed</option><option>Renewed</option><option>Fee waived</option><option>Paid</option><option>Cancelled</option><option>No longer needed</option></select></label><label>Additional savings ₹<input type=number id=saveMoney min=0 max=99999999 step=.01 placeholder=0></label><small>Count only confirmed savings. Deleting the reminder also removes its savings.</small><div class=note id=next></div><button class=primary>Confirm</button></form>')
-const renew=()=>x.repeat&&$('outcome').selectedIndex<4
+popup('<h3>Update reminder</h3><p>'+esc(x.title)+cue(x)+'</p><form id=resolve><label>What happened?<select id=outcome><option>Completed</option><option>Renewed</option><option>Fee waived</option><option>Paid</option><option>Cancelled</option><option>No longer needed</option></select></label><label>Additional savings ₹<input type=number id=saveMoney min=0 max=99999999 step=.01 placeholder=0></label><small>Count only confirmed savings. Deleting the reminder also removes its savings.</small><div class=note id=next></div><button class=primary>Confirm</button></form>')
+if(x.kind===2)$('outcome').innerHTML='<option>Booked</option><option>No longer needed</option>'
+if(x.kind===16)$('outcome').innerHTML='<option>Returned</option><option>Kept</option>'
+if([9,10].includes(x.kind))$('outcome').value='Paid'
+if(x.kind===0)$('outcome').value='Renewed'
+const renew=()=>x.repeat&&!['Cancelled','No longer needed','Returned','Kept'].includes($('outcome').value)
 $('outcome').onchange=()=>$('next').textContent=renew()?'Next due '+fmt(advance(x)):'Move to completed'
 $('outcome').onchange()
 $('resolve').onsubmit=async e=>{e.preventDefault()
 let y={...x,saved:(x.saved||0)+Number($('saveMoney').value),result:$('outcome').value,done:!renew()}
 if(+$('saveMoney').value){let yr=yearNow();y.wins={...x.wins,[yr]:(+x.wins?.[yr]||0)+ +$('saveMoney').value}}
 if(!y.done){y.due=advance(x);y.spent=0;y.tasks=[]}
-if(await persist(y)){render();if(y.done)modal.close();else offer(y)}
+const gain=+$('saveMoney').value
+if(await persist(y)){render();if(gain>0)celebrate(gain,y);else if(y.done)modal.close();else offer(y)}
 }}
 
 const services=['Netflix','Prime Video','Spotify','YouTube Premium','Apple Music','JioHotstar']
@@ -912,7 +1186,7 @@ function serviceBtn(j){
  return '<button onclick="serviceForm('+j+')">'+mark(services[j])+services[j]+'</button>'
 }
 function picker(){
- popup('<h3>What’s coming up?</h3><small>Choose a template or scan a document.</small><button class=primary onclick="scanner()">Scan a document</button><h4>Subscriptions</h4><div class=pickGrid>'+services.map((_,j)=>serviceBtn(j)).join('')+'</div><h4>All reminders</h4><div class=pickGrid>'+[4,0,1,9,2,3,7,5,6,10,11,12,13,14,15,16,8].map(quickBtn).join('')+'</div>')
+ popup('<h3>What’s coming up?</h3><small>Choose a template or scan a document.</small><button class=primary onclick="scanner()">Scan a document</button><h4>Subscriptions</h4><div class=pickGrid>'+services.map((_,j)=>serviceBtn(j)).join('')+'</div><h4>All reminders</h4><div class=pickGrid>'+prioritized().map(quickBtn).join('')+'</div>')
 }
 function greet(){
  const meta=user?.user_metadata||{}
@@ -1020,7 +1294,7 @@ lines.push('END:VEVENT','END:VCALENDAR','')
 let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));link.download='NeverExpire-'+x.due+'.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 let batch=[],scanToken=0
 const sampleDate=()=>shift(today(),47)
-$('demoDate').textContent=fmt(sampleDate())
+
 function sample(){batch=[extract('Motor insurance\nPolicy expiry: '+sampleDate()+'\nAnnual premium: INR 18,450','Example only')];review()}
 function scanner(){
 if(demo)return sample()
@@ -1343,7 +1617,7 @@ $('sentence').placeholder=innerWidth<650?'Netflix ₹649 monthly':'Netflix ₹64
 if(!$('group').children.length){
 ;[8,3,1].forEach((kind,i)=>{let el=$('reports').children[i];el.insertAdjacentHTML('afterbegin',kind===8?'<i class=ico style="--t:#d7f5ec">'+glyph('cal')+'</i>':icon(kind));el.insertAdjacentHTML('beforeend',glyph('up'))})
 $('group').innerHTML='<option value="">Category</option>'+types.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
-$('fast').innerHTML='<span class=quickLabel>Quick add</span>'+[4,0,1].map(quickBtn).join('')+[0,1,2].map(serviceBtn).join('')+quickBtn(2)+'<button class=moreQuick onclick="picker()">All  →</button>'}
+}
 let active=items.filter(x=>!x.done),mode=$('filter').selectedIndex
 summary(active,today());drawMonth(active)
 const matches=(x,m)=>m===3?x.done:!x.done&&(m===0|| (m===2?distance(x)<0:distance(x)>=0&&distance(x)<=(m===4?7:30)))
@@ -1361,7 +1635,9 @@ core.setAttribute('role','button');core.tabIndex=0
 core.onclick=()=>[6,16].includes(x.kind)&&!x.done?purchaseCheck(x):detailsFor(x)
 core.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();core.click()}}
 function btn(key,label,fn){let b=document.createElement('button');b.innerHTML=glyph(key);b.title=label;b.setAttribute('aria-label',label+' '+x.title);b.onclick=fn;el.lastChild.append(b)}
-btn(x.done?'undo':'check',x.done?'Reopen':'Resolve',()=>completeItem(x))
+gestures(el,x)
+const label=x.done?'Reopen':({0:'Renewal',1:'Review fee',2:'Booked?',3:'Review plan',6:'Checklist',7:'Review trial',9:'Paid?',10:'Paid?',16:'Return steps'}[x.kind]||'Resolve')
+btn(x.done?'undo':'check',label,()=>!x.done&&[6,16].includes(x.kind)?purchaseCheck(x):completeItem(x))
 if(!x.done){btn('cal','Calendar',()=>offer(x));btn('edit','Edit',()=>openForm(x.kind,x))}
 btn('more','Details and more',()=>detailsFor(x))
 $('list').append(el)}
@@ -1475,7 +1751,7 @@ else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;await syncChanges();return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
 function googleLogin(){
- if(demo)exitDemo()
+ if(demo)exitDemo(false)
 
  if(deviceOnly())return privacy()
  popup('<h3>Sign in to NeverExpire</h3><div class=shieldbox>'+glyph('shield')+' Google sign-in via Supabase</div><p>Google may show our sign-in address</p><b>'+esc(new URL(url).hostname)+'</b><p>Check that you’re on accounts.google.com before entering your Google password. You’ll return to NeverExpire after signing in.</p><small>Signed-in reminders sync to Supabase. Access saved dates on your phone and computer. Original scans stay on this device. Guest reminders stay separate.</small><div class=actions><button class=primary id=goGoogle>Continue to Google</button><button onclick="modal.close()">Stay as guest</button></div>')
@@ -1499,6 +1775,7 @@ async function checkProvider(){
  }catch{}
 }
 async function init(){
+configureUI()
 updateTheme(localStorage.getItem('ne.theme')||'system')
 $('theme').onclick=()=>{let value=document.documentElement.classList.contains('dark')?'light':'dark';if(!demo)localStorage.setItem('ne.theme',value);updateTheme(value)}
 if(url && location.protocol==='https:'){
@@ -1514,10 +1791,9 @@ if(user){$('out').onclick=async()=>{let {error}=await db.auth.signOut({scope:'lo
 let {data,error}=await db.from('reminders').select('id,data').eq('owner',user.id);if(error)throw error;items=data.map(r=>({...r.data,id:r.id}));dashboard()}
 else items=JSON.parse(localStorage.getItem('ne.v1')||'[]')
 document.body.inert=false
-const fresh=!user&&!items.length&&!localStorage.getItem('ne.v1')&&!localStorage.getItem('ne.visited')&&!getChannel()&&!localStorage.getItem('ne.deviceOnly')&&!localStorage.getItem('ne.nickname.guest')
-localStorage.setItem('ne.visited','1')
-if(location.hash==='#demo'||(fresh&&!location.search&&!location.hash))enterDemo()
-else if(location.hash==='#dashboard'||(!user&&items.length))dashboard()
+if(location.hash==='#demo')enterDemo()
+else if(location.hash==='#dashboard'||user||items.length||localStorage.getItem(prefKey()))dashboard()
+if(user&&!demo&&!items.length&&!localStorage.getItem(prefKey()))personalise()
 }
 document.body.inert=true
 init().catch(e=>{$('error').textContent=e.message+' Reload to retry.'})
