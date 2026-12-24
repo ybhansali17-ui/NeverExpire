@@ -72,6 +72,7 @@ body{max-width:1510px;padding:0 5%;background:#f7f8fc}
 #pick{padding:8px;font-size:13px}.checks{display:flex;gap:10px;flex-wrap:wrap}.checks input{width:auto}.checks label{margin:0}
 dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#483fe6}
 @media(max-width:900px){.launch{grid-template-columns:1fr;padding:7%;gap:2px}.visual{width:min(100%,400px);margin:auto}.launch h1{font-size:clamp(38px,11vw,76px)}.benefits{grid-template-columns:1fr;margin:23px 0 36px}.kicker{font-size:9px;letter-spacing:1px}.launch .actions button{width:100%}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metrics>div{padding:12px}.metrics>div:last-child{grid-column:span 2}.bars{gap:2px}.bars button{font-size:9px}.launch>div>small{font-size:11px}.launch{border-radius:25px}}
+@media(max-width:600px){#account{flex-wrap:wrap}#account button[hidden]{display:none}}
 </style>
 <nav><strong><i>∞</i> NeverExpire</strong><div id=account></div></nav>
 <main id=home>
@@ -87,7 +88,7 @@ dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#4
 </div></section>
 <div class=benefits><div><b>01 &nbsp; Scan in batches</b><small>Review up to 15 files in one sitting.</small></div><div><b>02 &nbsp; See upcoming costs</b><small>Budget for renewals over the next year.</small></div><div><b>03 &nbsp; Track what you save</b><small>Log waived fees and cancelled charges.</small></div></div>
 <span class=tag>Reminder templates</span><h2>What’s coming up?</h2><p>Pick a category for a suggested reminder date. Add a separate entry for each card, policy or subscription.</p><div class=tiles id=choices></div>
-<h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Pick a lead time. Save the suggested events to Google Calendar or import a calendar file and check notifications. Alerts can then reach you even with this tab closed.</p></details>
+<h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Pick a lead time. In Alert centre, enable browser notifications or subscribe to your private calendar feed. One-time calendar downloads also work. Alerts can then reach you even with this tab closed.</p></details>
 <details><summary>What happens when a date changes?</summary><p>Edit the reminder here, remove the previous calendar event and import the new one. One-time exports are snapshots. Subscriptions update on your calendar’s refresh schedule. No payments or bookings happen automatically.</p></details>
 <details><summary>Where do my details go?</summary><p>The website loads its own scan tools. Document files stay in memory during processing. Clear the review by closing the dialog. Guest entries stay in this browser unless you opt into alerts. Private feeds share titles and dates with the calendar service. Clearing browser data removes them. Signed-in entries use a separate Supabase account space. Calendar files include titles and dates. Use nicknames and leave out sensitive details.</p></details></main>
 <section id=board hidden><br><button onclick="landing()">← Home</button><div class=row><h2>Your deadlines</h2><div><button onclick="scanner()">⛶ Smart Scan</button></div></div><div class="row note"><span id=alertState></span><button onclick="alerts()">Alert centre ↗</button></div><div id=summary></div><div id=stats></div><div class=row><input type=search id=query placeholder="Search reminders" aria-label=Search oninput="render()"><select id=filter aria-label="Filter reminders" onchange="render()"><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option></select><button class=primary onclick="openForm()">＋ Add reminder</button></div><div id=list></div></section>
@@ -296,7 +297,7 @@ modal.addEventListener?.('close',()=>{if(modal.open)return;scanToken++;batch=[];
 
 function render(){paintAlerts();
 let now=today(),days=x=>(Date.parse(x.due)-Date.parse(now))/86400000,active=items.filter(x=>!x.done),month=x=>days(x)>=0&&days(x)<=30,late=x=>days(x)<0,mode=$('filter').selectedIndex
-summary(active,now);$('stats').innerHTML='<div class=note><b>'+active.length+' active · '+active.filter(late).length+' overdue</b><br>'+(user?'Synced account · '+esc(user.email):'Guest mode · saved only in this browser')+'<small>Choose Alert centre for push or calendar subscriptions. All times IST.</small></div>'
+summary(active,now);$('stats').innerHTML='<div class=note><b>'+active.length+' active · '+active.filter(late).length+' overdue</b><br>'+(user?'Synced account · '+esc(user.email):'Guest mode · reminders stored on this device')+'<small>Choose Alert centre for push or calendar subscriptions. All times IST.</small></div>'
 let shown=items.filter(x=>(mode===3?x.done:!x.done&&(!mode||(mode===1?month(x):late(x))))&&(x.title+' '+(x.person||'')+' '+types[x.kind][0]).toLowerCase().includes($('query').value.trim().toLowerCase())).sort((a,b)=>(a.due+a.clock).localeCompare(b.due+b.clock))
 $('list').replaceChildren()
 if(!shown.length)$('list').textContent=items.length?'No matching reminders.':'Start with the next payment you’d rather review first.'
@@ -338,11 +339,11 @@ async function updateAlerts(action='sync'){
  if(!('Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window))throw Error('Push unavailable. On iPhone add this site to your Home Screen first, or use the calendar feed.')
  if(await Notification.requestPermission()!=='granted')throw Error('Allow notifications in your browser settings or use the feed.')
  await navigator.serviceWorker.register('./worker.js')
- await navigator.serviceWorker.ready
+ await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Push setup timed out. Retry or use the calendar feed.')),12000))])
  c.push=true
  }
  if(action==='feed')c.feed=secret64()
- if(action==='revoke')delete c.feed
+ if(action==='revoke'){delete c.feed;if(c.push&&(!('Notification' in window)||Notification.permission!=='granted'))c.push=false}
  if(action==='disable')c.push=false
  let subscription=null
  if(c.push){
@@ -375,7 +376,7 @@ async function syncChanges(){
 }
 function alerts(){
  let c=getChannel()||{}
- popup('<h3>Alert centre</h3><small>Applies to active reminders in this browser. Each repeat is scheduled after you mark the previous one resolved.</small><div class=note><b>Browser notifications</b><p>Get a discreet alert at each selected time. Only timing, reminder IDs and your push subscription go to the alert service.</p><button id=pushBtn class=primary>'+(c.push?'Turn off notifications':'Enable notifications')+'</button><small id=delivery>'+(c.push?c.count+' upcoming alert times · delivery depends on your device.':'Permission required. On iPhone, add the app to your Home Screen first.')+'</small></div><h3>Subscribe to your calendar</h3><small>Includes titles, dates and alert times on Supabase. Anyone with the private link can read them. Updates follow changes made here. Calendar refresh can take hours and some apps ignore alerts.</small>'+(c.feed?'<input aria-label="Private subscription link" readonly type=password id=feedUrl><button id=copyUrl>Copy private link</button> <button id=revoke>Revoke</button><small>Google Calendar on desktop → Other calendars → + → From URL. In Apple Calendar, choose New Calendar Subscription. Check your calendar’s notification settings.</small>':'<button id=startFeed>Create private link</button>')+'<hr><small>Turn these off before clearing browser storage. Existing calendar copies may remain. Up to 200 active entries.</small><button id=retrySync>Sync now</button><p id=feedback role=status></p>')
+ popup('<h3>Alert centre</h3><small>Applies to active reminders in this browser. Each repeat is scheduled after you mark the previous one resolved.</small><div class=note><b>Browser notifications</b><p>Get a discreet alert at each selected time. Only timing, reminder IDs and your push subscription go to the alert service.</p><button id=pushBtn class=primary>'+(c.push?'Turn off notifications':'Enable notifications')+'</button>'+(c.push?' <button id=testLocal>Test this device</button>':'')+'<small id=delivery>'+(c.push?c.count+' upcoming alert times · delivery depends on your device.':'Permission required. On iPhone, add the app to your Home Screen first.')+'</small></div><h3>Subscribe to your calendar</h3><small>Includes titles, dates and alert times on Supabase. Anyone with the private link can read them. Updates follow changes made here. Calendar refresh can take hours and some apps ignore alerts.</small>'+(c.feed?'<input aria-label="Private subscription link" readonly type=password id=feedUrl><button id=copyUrl>Copy private link</button> <button id=revoke>Revoke</button><small>Google Calendar on desktop → Other calendars → + → From URL. In Apple Calendar, choose New Calendar Subscription. Check your calendar’s notification settings.</small>':'<button id=startFeed>Create private link</button>')+'<hr><small>Turn these off before clearing browser storage. Existing calendar copies may remain. Up to 200 active entries.</small><button id=retrySync>Sync now</button><p id=feedback role=status></p>')
  const bind=(id,action)=>{if($(id))$(id).onclick=async()=>{
  if(alertLock||busy)return
  let feedback=$('feedback')
@@ -383,6 +384,14 @@ function alerts(){
  try{await updateAlerts(action);if(feedback.isConnected){alerts();$('feedback').textContent='Updated successfully.'}}catch(e){feedback.textContent=e.message}
  }}
  bind('pushBtn',c.push?'disable':'enable');bind('startFeed','feed');bind('revoke','revoke');bind('retrySync','sync')
+ if($('testLocal'))$('testLocal').onclick=async()=>{
+ const fb=$('feedback')
+ try{
+ const reg=await navigator.serviceWorker.getRegistration('./')
+ await reg.showNotification('NeverExpire · Test',{body:'Device notifications are enabled. This is a local preview.'})
+ fb.textContent='Local test requested. Scheduled delivery depends on your browser and network.'
+ }catch{fb.textContent='Could not show the notification. Check permissions on this device.'}
+ }
  if(!c.push&&!c.feed)$('retrySync').hidden=true
  if(c.feed){
  $('feedUrl').value=alertsBase+c.feed+'.ics'
@@ -399,19 +408,20 @@ if(user){let q=db.from('reminders');let {error}=await(remove?q.delete().eq('id',
 else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;await syncChanges();return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
-async function login(){
-popup('<h3>Sign in</h3><small>Guest reminders stay in this browser. Your signed-in dashboard is separate.</small><button type=button id=google hidden>Continue with Google</button><small>Email sign-in is currently limited to the pilot team.</small><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
-const g=$('google'),status=$('result')
-fetch(url+'/auth/v1/settings',{headers:{apikey:key}}).then(res=>res.ok?res.json():null).then(settings=>{if(settings?.external?.google===true)g.hidden=false}).catch(()=>{})
-g.onclick=async()=>{
+async function googleLogin(){
+ const g=$('google')
  g.disabled=true
  try{
  const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})
  if(error)throw error
- }catch{g.disabled=false;status.textContent='Google sign-in could not start. Try again or continue as a guest.'}
+ }catch{g.disabled=false;fail('Google sign-in could not start. You can still use guest mode.')}
 }
-$('auth').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true
-try{let {error}=await db.auth.signInWithOtp({email:$('mail').value,options:{emailRedirectTo:location.origin+location.pathname}});$('result').textContent=error?error.message:'Open the link in this same browser.'}catch{$('result').textContent='Connection failed. Please retry.'}finally{b.disabled=false}}}
+async function checkProvider(){
+ try{
+ const response=await fetch(url+'/auth/v1/settings',{headers:{apikey:key},signal:AbortSignal.timeout(9000)})
+ if(response.ok&&(await response.json()).external?.google===true&&$('google'))$('google').hidden=false
+ }catch{}
+}
 async function init(){
 if(url && location.protocol==='https:'){
 await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='./vendor/supabase.js';s.onload=resolve;s.onerror=()=>reject(Error('Sign-in unavailable. Reload to retry.'));document.head.append(s)})
@@ -419,7 +429,8 @@ db=supabase.createClient(url,key,{auth:{flowType:'pkce'}})
 let {data,error}=await db.auth.getSession();if(error)throw error;user=data.session?.user
 db.auth.onAuthStateChange((event,s)=>{if(s?.user?.id!==user?.id)location.reload()})
 }
-$('account').innerHTML=user?'<button id=out>Sign out</button>':db?'<button onclick="login()">Sign in</button>':'<span class=badge>Local preview</span>'
+$('account').innerHTML=user?'<button id=out>Sign out</button>':'<button onclick="alerts()">Alerts</button><button id=google hidden onclick="googleLogin()">Continue with Google</button>'
+if(db&&!user)checkProvider()
 if(user){$('out').onclick=async()=>{let {error}=await db.auth.signOut({scope:'local'});if(error)fail(error)}
 let {data,error}=await db.from('reminders').select('id,data').eq('owner',user.id);if(error)throw error;items=data.map(r=>({...r.data,id:r.id}));dashboard()}
 else items=JSON.parse(localStorage.getItem('ne.v1')||'[]')
