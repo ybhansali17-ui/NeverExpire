@@ -73,7 +73,49 @@ body{max-width:1510px;padding:0 5%;background:#f7f8fc}
 dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#483fe6}
 @media(max-width:900px){.launch{grid-template-columns:1fr;padding:7%;gap:2px}.visual{width:min(100%,400px);margin:auto}.launch h1{font-size:clamp(38px,11vw,76px)}.benefits{grid-template-columns:1fr;margin:23px 0 36px}.kicker{font-size:9px;letter-spacing:1px}.launch .actions button{width:100%}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metrics>div{padding:12px}.metrics>div:last-child{grid-column:span 2}.bars{gap:2px}.bars button{font-size:9px}.launch>div>small{font-size:11px}.launch{border-radius:25px}}
 @media(max-width:600px){#account{flex-wrap:wrap}#account button[hidden]{display:none}}
-</style>
+#board{--line:#e5e8f1;--soft:#677089;color:#182140}
+.dtop,.secure,.tools,#tabs,.dayhead,.statsTop,.entry,.lineTitle,.secure button,.smallAct{display:flex;align-items:center;gap:10px}
+.dtop,.secure,.dayhead,.statsTop,.lineTitle{justify-content:space-between}
+.dtop{margin:30px 0 16px;flex-wrap:wrap}
+.dtop h2{margin:6px 0;font-size:42px}.secure{margin-bottom:20px;flex-wrap:wrap}
+.storage{display:inline-flex;align-items:center;gap:7px;background:#e2f7ed;color:#135646;font-size:13px;border:none;padding:9px 14px}
+#alertState{background:#eeedff;color:#3836ae}
+.glyph{width:19px;height:19px;flex:none;vertical-align:middle}
+#widgets{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:15px;margin-bottom:21px}
+#widgets button{border-radius:23px;padding:22px;text-align:left;color:#202645;background:white;position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px}
+#widgets button:first-child{color:white;border:0;background:repeating-radial-gradient(circle at 105% -10%,transparent 0 15px,#ffffff12 16px 17px),linear-gradient(115deg,#141936,#41389d)}
+#widgets button:last-child{background:#dff8ee;color:#114c43;border-color:#cbecde}
+#widgets b{font-size:clamp(24px,2.25vw,36px);line-height:1.12;letter-spacing:-.046em;overflow-wrap:anywhere}
+.statsTop{font-size:14px;font-weight:600}.statsTop span{display:flex;align-items:center;gap:9px}
+#widgets small{color:inherit;opacity:.88;margin:0;font-weight:500}
+#widgets .nextName{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#desk{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(280px,1fr);align-items:start;gap:18px}
+.tray{background:white;border-radius:22px;border:1px solid var(--line);padding:22px;min-width:0;margin-bottom:18px}
+.tray h3{font-size:20px;letter-spacing:-.04em;margin:0}.tray .dtop{margin:0 0 14px}
+.tray input,.tray select{background:#f7f8fc;border:1px solid #ebedf4;border-radius:12px;padding:10px;font-size:14px;margin:0}
+#sorter{width:auto;background:white;padding:6px}.tools input{flex:1}.tools select{width:41%}
+#tabs{gap:5px;flex-wrap:wrap;margin-bottom:14px}
+#tabs button,.week button{border:0;background:transparent;padding:9px 11px;font-size:13px;color:#515b76}
+#tabs [aria-pressed=true],.week button.picked{background:#252b54;color:white}
+.entry{border:0;border-top:1px solid var(--line);border-radius:0;padding:17px 0;margin:0;flex-wrap:nowrap;justify-content:flex-start}
+#list{margin:14px 0 0}
+.entry .core{min-width:0;flex:1;overflow-wrap:anywhere}.entry small{font-size:13px;margin:3px 0}
+.entry .lineTitle{font-size:16px;line-height:1.28;letter-spacing:-.025em;font-weight:700;flex-wrap:wrap;gap:5px}
+.smallAct{gap:5px}.smallAct button,#hideCosts,.dayhead button{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:12px;flex:none}
+.smallAct button:first-child{color:#146555;background:#e1f8f0;border-color:transparent}
+.smallAct button:hover,.dayhead button:hover{background:#e3e6ff}
+.urgent{color:#ae3f18}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin:15px 0 6px}
+.week button{padding:7px 0;border-radius:10px;position:relative}.week button.today{outline:1px solid #6462dc}.week button.dot:after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:#e9884e;bottom:2px;left:calc(50% - 2px)}
+#fast{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#fast button{padding:9px;text-align:left;display:flex;gap:7px;align-items:center;border-radius:14px;font-size:13px}
+#fast i{width:29px;height:29px;border-radius:9px}
+#summary details{border:0;padding:0}.zero{text-align:center;padding:28px 0}.zero p{margin:10px auto 18px;font-size:15px}
+#dayFilter button{margin-top:10px}.shieldbox{border-radius:16px;background:#e7f8ef;color:#154e40;padding:14px;font-weight:600;margin:16px 0}
+#body .facts{font-size:15px;margin-bottom:14px}#body .facts small{font-size:14px}
+#body .facts button{margin-top:6px}#body .warn{color:#a93829}
+@media(max-width:970px){#desk{grid-template-columns:1fr}#desk aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}#widgets{grid-template-columns:1fr 1fr}#widgets button:first-child{grid-column:span 2}#desk{gap:0}}
+@media(max-width:620px){#desk aside{display:block}.tray{padding:14px}.dtop h2{font-size:34px}.dtop .actions{width:100%;gap:6px;align-items:center}.dtop .actions button{padding:12px 13px;font-size:13px}.dtop .actions .primary{flex:1}#widgets{gap:9px}#widgets button{padding:16px;border-radius:17px;gap:10px}.statsTop,.storage{font-size:12px}.statsTop span{gap:5px}#widgets .statsTop>.glyph{display:none}.entry{flex-wrap:wrap;gap:8px}.entry .core{flex:1 1 70%}.smallAct{width:100%;justify-content:flex-end}.smallAct button{width:40px}.smallAct button:first-child{width:auto;padding:0 12px;display:flex;gap:5px;margin-right:auto}.smallAct button:first-child:after{content:attr(title)}#tabs button{padding:7px 8px;font-size:12px}#sorter{font-size:12px}.tools input,.tools select{font-size:16px}.secure{gap:6px}.tray h3{font-size:18px}#widgets b{font-size:22px}.entry .ico{width:36px;height:36px}.storage{white-space:normal;text-align:left}}
+body:has(#board:not([hidden])) #account button[onclick="alerts()"]{display:none} #body{overflow-wrap:anywhere} .entry .ico{cursor:default} </style>
 <nav><strong><i>∞</i> NeverExpire</strong><div id=account></div></nav>
 <main id=home>
 <section class="grid launch">
@@ -81,7 +123,7 @@ dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#4
 <h1>Upload once.<br><em>Stay ahead.</em></h1>
 <p>Catch the ₹5,000 card fee before it hits. Scan a bill or policy, check the dates and set calendar alerts in time to act.</p>
 <div class=actions><button class=primary onclick="scanner()">⛶ &nbsp; Scan documents</button><button onclick="openForm()">＋ Add manually</button></div>
-<small>PDF, JPG or PNG &nbsp; · &nbsp; Files processed on this device</small></div>
+<small>PDF, JPG or PNG &nbsp; · &nbsp; <button class=storage onclick="privacy()">Documents stay on this device ↗</button></small></div>
 <div class=visual>
 <div class=paper><div class=topline>◈ &nbsp; MOTOR INSURANCE</div><hr><div class=stub></div><div class=stub style="width:52%"></div><br>Annual premium<b>₹18,450</b><br>Policy expiry<b id=demoDate></b><div class=beam></div><br><div class=stub></div></div>
 <button class=result onclick="sample()"><span class=tick>✓</span><span>Renewal date found<small>Review sample policy →</small></span></button>
@@ -90,15 +132,25 @@ dialog{width:min(515px,95%)}.actions{gap:9px}progress{width:100%;accent-color:#4
 <span class=tag>Reminder templates</span><h2>What’s coming up?</h2><p>Pick a category for a suggested reminder date. Add a separate entry for each card, policy or subscription.</p><div class=tiles id=choices></div>
 <h2>How it works</h2><details open><summary>Add a date, then save the alert</summary><p>Pick a lead time. In Alert centre, enable browser notifications or subscribe to your private calendar feed. One-time calendar downloads also work. Alerts can then reach you even with this tab closed.</p></details>
 <details><summary>What happens when a date changes?</summary><p>Edit the reminder here, remove the previous calendar event and import the new one. One-time exports are snapshots. Subscriptions update on your calendar’s refresh schedule. No payments or bookings happen automatically.</p></details>
-<details><summary>Where do my details go?</summary><p>The website loads its own scan tools. Document files stay in memory during processing. Clear the review by closing the dialog. Guest entries stay in this browser unless you opt into alerts. Private feeds share titles and dates with the calendar service. Clearing browser data removes them. Signed-in entries use a separate Supabase account space. Calendar files include titles and dates. Use nicknames and leave out sensitive details.</p></details></main>
-<section id=board hidden><br><button onclick="landing()">← Home</button><div class=row><h2>Your deadlines</h2><div><button onclick="scanner()">⛶ Smart Scan</button></div></div><div class="row note"><span id=alertState></span><button onclick="alerts()">Alert centre ↗</button></div><div id=summary></div><div id=stats></div><div class=row><input type=search id=query placeholder="Search reminders" aria-label=Search oninput="render()"><select id=filter aria-label="Filter reminders" onchange="render()"><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option></select><button class=primary onclick="openForm()">＋ Add reminder</button></div><div id=list></div></section>
+<details><summary>Where do my details go?</summary><p>The website loads its own scan tools. Document files stay in memory during processing. Clear the review by closing the dialog. Guest entries stay in this browser unless you opt into alerts. Private feeds share titles and dates with the calendar service. Revoke your link before clearing browser data. Clearing data deletes local reminders. Signed-in entries use a separate Supabase account space. Calendar files include titles and dates. Use nicknames and leave out sensitive details.</p></details></main>
+<section id=board hidden>
+<div class=dtop><div><span class=tag id=todayTag></span><h2>My dashboard</h2></div>
+<div class=actions><button id=hideCosts aria-label="Hide amounts"></button><button onclick="scanner()">⛶ &nbsp;Scan</button><button class=primary onclick="openForm()">＋ Add reminder</button></div></div>
+<div class=secure><button class=storage onclick="privacy()" id=privacyButton></button><button class=storage onclick="alerts()" id=alertState></button></div>
+<div id=widgets></div>
+<div id=desk><section class=tray><div class=dtop><h3>Reminders <span class=badge id=num></span></h3><select id=sorter aria-label="Sort reminders" onchange="render()"><option>Earliest first</option><option>Highest cost</option><option>A to Z</option></select></div>
+<div id=tabs></div><select id=filter hidden><option>Active</option><option>Next 30 days</option><option>Overdue</option><option>Completed</option><option>7 days</option></select>
+<div class=tools><input type=search id=query placeholder="Search" aria-label="Search reminders" oninput="render()"><select id=group aria-label="Filter by category" onchange="render()"></select></div>
+<div id=dayFilter></div><div id=list></div></section>
+<aside><div class=tray id=cal></div><div class=tray><h3>Quick add</h3><div id=fast></div></div></aside></div>
+<div id=summary class=tray></div></section>
 <footer>© Yash Bhansali · NeverExpire <a href="mailto:ybhansali17@gmail.com">ybhansali17@gmail.com</a></footer>
 <dialog id=modal><button style="float:right" onclick="modal.close()">Close</button><div id=body></div></dialog><div role=alert id=error></div>
 <script>
 const url='https://gyaqmxpspdakborgdizh.supabase.co',key='sb_publishable_LxZlcsI2Ysc9nS7tZ4Ds_g_Hr02Q0ZN';
 const $=id=>document.getElementById(id),modal=$('modal'),box=$('body'),types=[
 ['Insurance',30,12,'Compare quotes before renewal.'],['Credit card fee',30,12,'Review spending and fee waivers.'],['Train booking',1,0,'Work back from the train’s origin date.'],['Subscription',3,1,'Decide before the next charge.'],['Passport',180,0,'Allow time for travel requirements.'],['Driving licence',60,0,'Plan your renewal appointment.'],['Warranty',30,0,'Check for repairs before cover ends.'],['Free trial',2,0,'Cancel before billing starts.'],['Other',7,0,'Rent, exams, deposits or a date of your own.'],['Card payment',5,0,'Check your statement and pay by the due date.'],['Utility bill',3,0,'Check your balance before payment.'],['Fixed deposit',15,0,'Review maturity instructions.'],['Lease',60,0,'Review your notice period.'],['Flight',2,0,'Check travel documents. Use India time.'],['SIP',3,1,'Check funds before the debit.']]
-const iso=d=>d.toISOString().slice(0,10),today=()=>iso(new Date(Date.now()+19800000)),shift=(d,n)=>iso(new Date(Date.parse(d)+n*86400000)),fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),money=n=>'₹'+Number(n).toLocaleString('en-IN'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const iso=d=>d.toISOString().slice(0,10),today=()=>iso(new Date(Date.now()+19800000)),shift=(d,n)=>iso(new Date(Date.parse(d)+n*86400000)),fmt=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),money=n=>masked?'••••':'₹'+Number(n).toLocaleString('en-IN'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 let items=[],db,user,busy=false
 function icon(i){
 const paths=['M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z M8 12L11 15L16 9','M2 5H22V19H2Z M2 10H22 M6 15H10','M5 3H19Q21 3 21 6V16Q21 18 18 18H6Q3 18 3 16V6Q3 3 5 3 M3 11H21 M12 3V11 M7 14V15 M17 14V15 M8 18L5 22 M16 18L19 22','M20 8A9 9 0 0 0 4 8 M20 3V8H15 M4 16A9 9 0 0 0 20 16 M4 21V16H9','M4 2H20V22H4Z M7 10A5 5 0 1 0 17 10A5 5 0 1 0 7 10M7 10H17M12 5Q8 10 12 15Q16 10 12 5M9 18H15','M2 4H22V20H2Z M5 16Q8 11 11 16 M6 10A2 2 0 1 0 10 10A2 2 0 1 0 6 10 M14 9H19 M14 13H19','M3 7L12 2L21 7V17L12 22L3 17Z M3 7L12 12L21 7 M12 12V22','M4 3H20 M4 21H20 M6 3Q6 9 12 12Q18 15 18 21 M18 3Q18 9 12 12Q6 15 6 21','M12 4V20M4 12H20']
@@ -107,8 +159,8 @@ return '<i class=ico style="--t:'+['#dce3ff','#ffe2c8','#ccf1e4','#e7dcff'][i%4]
 $('choices').innerHTML=types.map(([name,,,hint],i)=>'<button onclick="openForm('+i+')">'+icon(i)+name+' ↗<small>'+hint+'</small></button>').join('')
 
 function fail(e){$('error').textContent=e.message||e;setTimeout(()=>$('error').textContent='',7000)}
-function landing(){$('home').hidden=false;$('board').hidden=true;scrollTo(0,0)}
-function dashboard(){$('home').hidden=true;$('board').hidden=false;render();scrollTo(0,0)}
+function landing(){$('navDash').textContent='My dashboard';$('navDash').onclick=dashboard;$('home').hidden=false;$('board').hidden=true;scrollTo(0,0)}
+function dashboard(){$('navDash').textContent='Home';$('navDash').onclick=landing;$('home').hidden=true;$('board').hidden=false;render();scrollTo(0,0)}
 function popup(html){box.innerHTML=html;modal.showModal();modal.scrollTop=0}
 function advance(x){
 let d=new Date(x.due);d.setUTCMonth(d.getUTCMonth()+x.repeat,1);d.setUTCDate(Math.min(x.anchor,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))
@@ -136,7 +188,8 @@ if(!x.repeat)break
 let next=advance({...x,due:d});if(next<=d)break;d=next
 }}
 let total=buckets.reduce((s,b)=>s+b.total,0),peak=Math.max(1,...buckets.map(b=>b.total)),saved=items.reduce((s,x)=>s+(x.saved||0),0)
-$('summary').innerHTML='<div class=metrics>'+[['Next 30 days',soon],['Through '+buckets[11].label+' '+buckets[11].month.slice(0,4),total],['Savings you logged',saved]].map(([n,v])=>'<div><small>'+n+'</small><b>'+money(v)+'</b></div>').join('')+'</div><details open><summary>Monthly forecast · '+money(Math.round(total/12))+' average</summary><small>Remaining charges this month plus the next 11 months. Assumes repeats continue at the same price. Excludes overdue amounts.</small><div class=bars></div><small id=monthInfo aria-live=polite>Choose a month for the breakdown.</small></details>'
+widgets(active,soon,saved)
+$('summary').innerHTML='<details open><summary>Monthly forecast · '+money(Math.round(total/12))+' average</summary><small>Remaining charges this month plus the next 11 months. Assumes repeats continue at the same price. Excludes overdue amounts.</small><div class=bars></div><small id=monthInfo aria-live=polite>Choose a month for the breakdown.</small></details>'
 for(let b of buckets){let btn=document.createElement('button');btn.innerHTML='<i style="height:'+(4+72*b.total/peak)+'px"></i>'+b.label;btn.title=money(b.total);btn.onclick=()=>{$('monthInfo').textContent=b.month+' · '+money(b.total)+' — '+(b.rows.join(' / ')||'No planned costs')};$('summary').querySelector('.bars').append(btn)}
 }
 function resolveItem(x){
@@ -151,16 +204,16 @@ if(await persist(y)){render();if(y.done)modal.close();else offer(y)}
 }}
 
 function openForm(i=0,x={}){
-popup('<h3>'+ (x.id?'Edit':'New')+' reminder</h3><form id=f><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Short name<input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><small>Leave out account and document numbers.</small><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><div class=row><label>Action date<input required type=date max=2199-12-31 min=2000-01-01 id=due></label><label>Time in India<input type=time required id=clock></label></div><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 days before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label><div class=note id=preview></div><button class=primary>Save & prepare alert →</button></form>')
+popup('<h3>'+ (x.id?'Edit':'New')+' reminder</h3><small>'+esc(storageLabel())+'</small><form id=f><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Short name<input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><small>Leave out account and document numbers.</small><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><div class=row><label>Action date<input required type=date max=2199-12-31 min=2000-01-01 id=due></label><label>Time in India<input type=time required id=clock></label></div><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 days before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label><div class=note id=preview></div><button class=primary>Save & prepare alert →</button></form>')
 const c=$('category'),d=$('due'),l=$('lead'),r=$('repeat'),a=$('clock')
 function preview(){$('preview').textContent=d.value&&l.validity.valid?'First planned alert · '+fmt(shift(d.value,-Math.max(+l.value,...[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value))))+' at '+a.value+' IST. Choose your alert method after saving.':'Choose a date to preview your alert.'}
 function preset(){$('waiver').hidden=c.value!=1;let [n,b,m,h]=types[c.value];$('titleText').placeholder=c.value==1?'e.g. HSBC TravelOne':'e.g. '+n;$('hint').textContent=h;l.value=b;r.value=m;a.value=c.value==2?'08:00':'09:00';$('rail').hidden=c.value!=2;preview()}
 c.value=i;c.onchange=preset;preset();$('origin').oninput=e=>{if(e.target.value){d.value=shift(e.target.value,-60);preview()}}
-if(x.id){$('person').value=x.person||'';$('goal').value=x.goal||'';$('spent').value=x.spent||'';for(let z of document.querySelectorAll('.checks input'))z.checked=x.extra?.includes(+z.value);$('titleText').value=x.title;d.value=x.due;l.value=x.lead;r.value=x.repeat;a.value=x.clock;$('cost').value=x.cost??''}
+if(x.id||x.copy){$('person').value=x.person||'';$('goal').value=x.goal||'';$('spent').value=x.spent||'';for(let z of document.querySelectorAll('.checks input'))z.checked=x.extra?.includes(+z.value);$('titleText').value=x.title;d.value=x.due;l.value=x.lead;r.value=x.repeat;a.value=x.clock;$('cost').value=x.cost??''}
 preview();$('f').oninput=preview
 $('f').onsubmit=async e=>{e.preventDefault();let title=$('titleText').value.trim();if(!title)return $('titleText').focus();if(/(?:\d[ -]?){12,}/.test(title))return alert('Use a nickname instead of long account or card numbers.')
 let y={...x,goal:c.value==1?+$('goal').value:0,spent:c.value==1?+$('spent').value:0,person:$('person').value.trim(),extra:[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value),id:x.id||crypto.randomUUID(),title,due:d.value,clock:a.value,lead:+l.value,repeat:+r.value,cost:+$('cost').value,kind:+c.value,done:false,anchor:d.value===x.due?x.anchor:+d.value.slice(-2)}
-if(await persist(y)){if($('f').dataset.scan)batch.shift();else batch=[];$('filter').selectedIndex=0;$('query').value='';dashboard();offer(y)}}
+if(await persist(y)){if($('f').dataset.scan)batch.shift();else batch=[];chosenDay='';$('group').value='';$('filter').selectedIndex=0;$('query').value='';dashboard();offer(y)}}
 }
 function offer(x){
 let links=''
@@ -169,6 +222,11 @@ const date=shift(x.due,-n),start=new Date(date+'T'+x.clock+':00+05:30'),stamp=d=
 if(+start<=Date.now())continue
 const params=new URLSearchParams({action:'TEMPLATE',text:(n?'Review · ':'Due · ')+x.title,dates:stamp(start)+'/'+stamp(new Date(+start+900000)),details:'Due '+fmt(x.due)+' at '+x.clock+' IST. '+types[x.kind][3],ctz:'Asia/Kolkata'})
 links+='<a class=link target=_blank rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?'+esc(params.toString())+'">'+(n?'Early reminder':'Due date')+' · '+fmt(date)+' ↗</a><br>'
+}
+if(deviceOnly()){
+popup((batch.length?'<button onclick="review()">Next document →</button>':'')+'<h3>Device only</h3><p>No online alert scheduled. You can download an event with the title and date. Importing it into a synced calendar shares those details with your provider.</p>'+(links?'<button id=export>Download .ics ↓</button>':'<small>This date has passed.</small>')+' <button onclick="modal.close()">Dashboard</button>')
+if($('export'))$('export').onclick=()=>calendar(x)
+return
 }
 popup((batch.length?'<button class=primary onclick="review()">Next document ('+batch.length+')</button>':'')+'<h3>Set up alerts</h3><button class=primary onclick="alerts()">Push & live calendar →</button><small>Or choose a one-time calendar event below.</small><p>'+esc(x.title)+' · '+fmt(x.due)+' at '+x.clock+' IST</p>'+(links?'<b>Google Calendar</b><small>Open each event you want, check its notification time and press Save in Google Calendar. The title and dates will be shared with Google when you open it.</small>'+links+'<hr><b>Or import one calendar file</b><small>Includes early and due alerts when applicable. Check that your calendar accepts both.</small><button id=export>Download .ics ↓</button>':'<p>The date has passed. Edit this reminder to set a future alert.</p>')+'<small>Past alerts are skipped. One-time exports don’t sync with edits. For recurring items, mark done and add the next event.</small>'+(x.kind===1?'<button onclick="openForm(1)">＋ Add another card</button> ':'')+'<button onclick="modal.close()">Dashboard</button>')
 if($('export'))$('export').onclick=()=>calendar(x)
@@ -184,7 +242,7 @@ const sampleDate=()=>shift(today(),47)
 $('demoDate').textContent=fmt(sampleDate())
 function sample(){batch=[extract('Motor insurance\nPolicy expiry: '+sampleDate()+'\nAnnual premium: INR 18,450','Example only')];review()}
 function scanner(){
-popup('<h3>Smart Scan</h3><label class=drop id=drop>Drop files or choose documents<input type=file multiple id=pick accept=".pdf,.jpg,.jpeg,.png"></label><small>Up to 15 files · 12 MB each · First 5 pages per PDF · English text. Use clear photos. Password-protected documents may need an unlocked copy.</small><p>Files are read in this browser. We download scanning tools when needed. Only fields you approve are saved.</p><button onclick="sample()">Try a sample policy →</button> <button onclick="openForm()">Enter manually</button>')
+popup('<h3>Smart Scan</h3><label class=drop id=drop>Drop files or choose documents<input type=file multiple id=pick accept=".pdf,.jpg,.jpeg,.png"></label><small>Up to 15 files · 12 MB each · First 5 pages per PDF · English text. Use clear photos. Password-protected documents may need an unlocked copy.</small><p>Files are read in this browser. We download scanning tools when needed. Only fields you approve are saved. '+esc(storageLabel())+'.</p><button onclick="sample()">Try a sample policy →</button> <button onclick="openForm()">Enter manually</button>')
 $('pick').onchange=e=>readBatch([...e.target.files])
 $('drop').ondragover=e=>e.preventDefault()
 $('drop').ondrop=e=>{e.preventDefault();readBatch([...e.dataTransfer.files])}
@@ -295,19 +353,92 @@ $('f').dataset.scan='1';$('f').oninput();modal.scrollTop=0
 }
 modal.addEventListener?.('close',()=>{if(modal.open)return;scanToken++;batch=[];box.replaceChildren()})
 
-function render(){paintAlerts();
-let now=today(),days=x=>(Date.parse(x.due)-Date.parse(now))/86400000,active=items.filter(x=>!x.done),month=x=>days(x)>=0&&days(x)<=30,late=x=>days(x)<0,mode=$('filter').selectedIndex
-summary(active,now);$('stats').innerHTML='<div class=note><b>'+active.length+' active · '+active.filter(late).length+' overdue</b><br>'+(user?'Synced account · '+esc(user.email):'Guest mode · reminders stored on this device')+'<small>Choose Alert centre for push or calendar subscriptions. All times IST.</small></div>'
-let shown=items.filter(x=>(mode===3?x.done:!x.done&&(!mode||(mode===1?month(x):late(x))))&&(x.title+' '+(x.person||'')+' '+types[x.kind][0]).toLowerCase().includes($('query').value.trim().toLowerCase())).sort((a,b)=>(a.due+a.clock).localeCompare(b.due+b.clock))
+let masked=false,chosenDay='',monthStart=''
+function glyph(key){
+const p={shield:'M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6Z M8 12L11 15L16 9',clock:'M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M12 7V12L16 14',check:'M4 12L10 18L21 6',edit:'M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10',cal:'M3 5H21V21H3Z M3 10H21M7 3V7M17 3V7',more:'M5 12h.5M12 12h.5M19 12h.5',up:'M5 18L19 4M6 4H19V17',save:'M3 17L10 10L14 14L21 6M15 6H21V12',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12',undo:'M3 10H15Q21 10 21 16V19M9 4L3 10L9 16'}
+return '<svg aria-hidden="true" class=glyph viewBox="0 0 24 24" stroke="currentColor" stroke-width="'+(key==='more'?3.5:1.8)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+p[key]+(key==='eye'&&masked?' M3 3L21 21':'')+'"/></svg>'
+}
+const deviceOnly=()=>!user&&localStorage.getItem('ne.deviceOnly')==='1'
+function storageLabel(){
+if(deviceOnly())return 'Device only · Guest reminders'
+const c=getChannel()
+return user?'Cloud sync · Supabase':c?.dirty?'On device · Check alert sync':c?.feed||c?.push?'On device + online alerts':'Saved in this browser'
+}
+function privacy(){
+popup('<h3>Your privacy</h3><div class=shieldbox>'+glyph('shield')+' '+storageLabel()+'</div><div class=facts><b>Scans stay on your device</b><small>NeverExpire reads files here. The original document is never uploaded. Review the extracted fields before saving.</small><b>Where reminders live</b><small>Guest reminders stay in this browser by default. Clearing site data can erase them. Anyone using this browser profile can read them. Use a device lock and nicknames. Leave out card numbers, IDs and passwords.</small><b>Optional online features</b><small>Signed-in reminders sync to Supabase. Push sends IDs, times and a device subscription. Live calendars also send titles and dates. Anyone with the feed link can view it. Opening Google Calendar shares event details with Google.</small><small>Turn off alerts and revoke feed links before clearing site data. Imported calendar copies can remain.</small></div>')
+if(!user&&!getChannel()&&!alertLock){
+box.querySelector('.shieldbox').insertAdjacentHTML('afterend','<button id=lockGuest class=primary>'+(deviceOnly()?'Allow online options':'Use device only')+'</button><small>Device only blocks online alerts, calendar links and sign-in here. It does not encrypt local data or erase earlier exports.</small>')
+$('lockGuest').onclick=()=>{if(getChannel()||alertLock)return privacy();localStorage.setItem('ne.deviceOnly',deviceOnly()?'0':'1');modal.close();render()}
+}else box.insertAdjacentHTML('beforeend','<button onclick="alerts()">Manage alerts ↗</button>')
+}
+const byDate=(a,b)=>(a.due+a.clock).localeCompare(b.due+b.clock)
+const distance=x=>(Date.parse(x.due)-Date.parse(today()))/86400000
+function when(x){
+let n=distance(x)
+return x.done?'Completed':n<0?-n+' day'+(n===-1?'':'s')+' overdue':n===0?'Today':n===1?'Tomorrow':'In '+n+' days'
+}
+function resetView(mode=0,day=''){
+chosenDay=day;$('query').value='';$('group').value='';$('filter').selectedIndex=mode;render()
+}
+function widgets(active,soon,saved){
+let top=active.slice().sort(byDate)[0]
+function tile(key,label,main,sub){
+return '<button><span class=statsTop><span>'+glyph(key)+label+'</span>'+glyph('up')+'</span><b class="'+(key==='clock'?'nextName':'')+'">'+esc(main)+'</b><small>'+esc(sub)+'</small></button>'
+}
+$('widgets').innerHTML=tile('clock',top&&distance(top)<0?'Needs attention':'Up next',top?top.title:'All clear',top?when(top)+' · '+fmt(top.due)+' · '+top.clock+' IST':'Add a reminder →')+tile('cal','Next 30 days',money(soon),'View forecast')+tile('save','Saved',money(saved),'View savings log')
+let [next,cost,log]=$('widgets').children
+next.onclick=()=>top?detailsFor(top):openForm()
+cost.onclick=()=>{$('summary').querySelector('details').open=true;$('summary').scrollIntoView({block:'center'})}
+log.onclick=()=>popup('<h3>Savings log</h3><div class=shieldbox>'+money(saved)+' saved</div>'+(items.filter(x=>x.saved).sort((a,b)=>b.saved-a.saved).map(x=>'<p>'+esc(x.title)+' · '+money(x.saved)+'</p>').join('')||'<p>When you resolve a reminder, enter the amount you saved from a waived fee or cancelled charge.</p>'))
+}
+function detailsFor(x){
+popup('<h3>'+esc(x.title)+'</h3><small>'+types[x.kind][0]+' · '+fmt(x.due)+' · '+esc(x.clock)+' IST · '+(x.repeat?'Every '+Number(x.repeat)+' mo':'Once')+'</small><p>'+esc(insight(x))+'</p><small>'+esc([x.person,x.result,x.saved?money(x.saved)+' saved':''].filter(Boolean).join(' · '))+'</small><div class=actions><button class=primary id=act>'+(x.done?'Reopen':'Resolve')+'</button><button id=duplicate>Duplicate</button><button id=removeItem>Delete</button></div>')
+$('act').onclick=()=>completeItem(x)
+$('duplicate').onclick=()=>openForm(x.kind,{...x,id:null,saved:0,result:'',spent:0,copy:true})
+$('removeItem').onclick=async()=>{if(confirm('Delete this reminder and its logged savings? Remove imported calendar events separately.')&&await persist(x,true)){modal.close();render()}}
+}
+async function completeItem(x){
+if(!x.done)return resolveItem(x)
+if(await persist({...x,done:false})){modal.close();resetView()}
+}
+function drawMonth(active){
+let start=monthStart||today().slice(0,7)+'-01',end=shift(start,32).slice(0,7)+'-01'
+let html='<div class=dayhead><button aria-label="Previous month">‹</button><b>'+new Date(start).toLocaleString('en',{month:'long',year:'numeric',timeZone:'UTC'})+'</b><button aria-label="Next month">›</button></div><div class=week>'+[...'MTWTFSS'].map(d=>'<small>'+d+'</small>').join('')+'<span></span>'.repeat((new Date(start).getUTCDay()+6)%7)
+for(let d=start;d<end;d=shift(d,1)){
+let n=active.filter(x=>x.due===d).length
+html+='<button data-date="'+d+'" aria-label="'+fmt(d)+', '+n+' active" class="'+(d===today()?'today ':'')+(n?'dot ':'')+(d===chosenDay?'picked':'')+'">'+Number(d.slice(-2))+'</button>'}
+$('cal').innerHTML=html+'</div><small>● Active deadlines · Select a day</small>'
+let [prev,next]=$('cal').querySelectorAll('.dayhead button')
+prev.onclick=()=>{monthStart=shift(start,-1).slice(0,7)+'-01';drawMonth(active)}
+next.onclick=()=>{monthStart=end;drawMonth(active)}
+for(let b of $('cal').querySelectorAll('[data-date]'))b.onclick=()=>{resetView(0,b.dataset.date===chosenDay?'':b.dataset.date);$('tabs').scrollIntoView({block:'nearest'})}
+}
+function render(){
+paintAlerts()
+$('todayTag').textContent=fmt(today())+' · IST'
+$('hideCosts').innerHTML=glyph('eye')
+$('hideCosts').title=masked?'Show amounts':'Hide amounts'
+$('hideCosts').setAttribute('aria-label',$('hideCosts').title)
+$('hideCosts').onclick=()=>{masked=!masked;render()}
+if(!$('group').children.length){
+$('group').innerHTML='<option value="">Category</option>'+types.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
+$('fast').innerHTML=[0,1,2,3,4,6].map(i=>'<button onclick="openForm('+i+')">'+icon(i)+['Insurance','Card fee','Train','Subscription','Passport','','Warranty'][i]+'</button>').join('')}
+let active=items.filter(x=>!x.done),mode=$('filter').selectedIndex
+summary(active,today());drawMonth(active)
+const matches=(x,m)=>m===3?x.done:!x.done&&(m===0|| (m===2?distance(x)<0:distance(x)>=0&&distance(x)<=(m===4?7:30)))
+$('tabs').innerHTML=[0,4,1,2,3].map(i=>'<button aria-pressed="'+(mode===i)+'" onclick="chosenDay=\'\';$(\'filter\').selectedIndex='+i+';render()">'+['Active','30 days','Overdue','Done','7 days'][i]+' '+items.filter(x=>matches(x,i)).length+'</button>').join('')
+$('dayFilter').innerHTML=chosenDay?'<button onclick="chosenDay=\'\';render()">'+fmt(chosenDay)+' ×</button>':''
+let shown=items.filter(x=>matches(x,mode)&&(!chosenDay||x.due===chosenDay)&&(!$('group').value||x.kind==$('group').value)&&(x.title+' '+(x.person||'')+' '+types[x.kind][0]).toLowerCase().includes($('query').value.trim().toLowerCase())).sort([byDate,(a,b)=>b.cost-a.cost,(a,b)=>a.title.localeCompare(b.title)][$('sorter').selectedIndex])
+$('num').textContent=shown.length
 $('list').replaceChildren()
-if(!shown.length)$('list').textContent=items.length?'No matching reminders.':'Start with the next payment you’d rather review first.'
+if(!shown.length)$('list').innerHTML='<div class=zero>'+(items.length?'<p>No matching reminders</p><button onclick="resetView()">Show active</button>':'<b>Start with one date</b><p>Try your next renewal or annual card fee.</p><button onclick="openForm()">＋ Add reminder</button>')+'</div>'
 for(let x of shown){
-let el=document.createElement('article'),n=days(x)
-el.innerHTML='<div>'+icon(x.kind)+' <span class="badge '+(!x.done&&n<=x.lead?'hot':'')+'">'+(x.done?'Completed':n<0?-n+' days overdue':n===0?'Today':n===1?'Tomorrow':'In '+n+' days')+'</span> '+types[x.kind][0]+'<h3>'+esc(x.title)+(x.cost?' · '+money(x.cost):'')+'</h3><small>'+fmt(x.due)+' · '+x.clock+' IST · '+(x.repeat?'Every '+x.repeat+' mo':'Once')+'</small><small>'+esc(insight(x))+'</small><small>'+esc([x.person,x.result,x.saved?money(x.saved)+' saved':''].filter(Boolean).join(' · '))+'</small></div><div class=actions></div>'
-function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;el.lastChild.append(b)}
-if(!x.done){btn('Calendar',()=>offer(x));btn('Edit',()=>openForm(x.kind,x))}
-btn(x.done?'Reopen':'Resolve',async()=>{if(!x.done)return resolveItem(x);if(await persist({...x,done:false}))render()})
-btn('Delete',async()=>{if(confirm('Delete this reminder? Imported calendar events must be removed separately.')&&await persist(x,true))render()})
+let el=document.createElement('article');el.className='entry'
+el.innerHTML=icon(x.kind)+'<div class=core><div class=lineTitle>'+esc(x.title)+(x.cost?' <span>'+money(x.cost)+'</span>':'')+'</div><small><b class="'+(!x.done&&distance(x)<=x.lead?'urgent':'')+'">'+when(x)+'</b> · '+fmt(x.due)+' · '+esc(x.clock)+(x.person?' · '+esc(x.person):'')+(x.repeat?' ↻':'')+'</small></div><div class=smallAct></div>'
+function btn(key,label,fn){let b=document.createElement('button');b.innerHTML=glyph(key);b.title=label;b.setAttribute('aria-label',label+' '+x.title);b.onclick=fn;el.lastChild.append(b)}
+btn(x.done?'undo':'check',x.done?'Reopen':'Resolve',()=>completeItem(x))
+if(!x.done){btn('cal','Calendar',()=>offer(x));btn('edit','Edit',()=>openForm(x.kind,x))}
+btn('more','Details and more',()=>detailsFor(x))
 $('list').append(el)}
 }
 const alertsBase=url+'/functions/v1/ne-alerts/'
@@ -325,9 +456,12 @@ function makeEvents(feed){
 }
 function paintAlerts(){
  let c=getChannel()
- $('alertState').textContent=c?.dirty?'Update pending · retry in Alert centre':c?.push||c?.feed?[c.push?'Browser alerts scheduled':'',c.feed?'Calendar feed active':''].filter(Boolean).join(' · '):'Get reminders even when this tab is closed.'
+ $('privacyButton').innerHTML=glyph('shield')+storageLabel()+' ↗'
+ if(deviceOnly()){$('alertState').textContent='Online alerts off';return}
+ $('alertState').textContent='Alert centre · '+(c?.dirty?'Update pending · retry in Alert centre':c?.push||c?.feed?[c.push?'Browser alerts scheduled':'',c.feed?'Calendar feed active':''].filter(Boolean).join(' · '):'Set up alerts ↗')
 }
 async function updateAlerts(action='sync'){
+ if(deviceOnly())throw Error('Device only is enabled.')
  if(alertLock)throw Error('Another update is in progress. Try again.')
  let c=getChannel()
  if(!c&&action==='sync')return
@@ -357,6 +491,7 @@ async function updateAlerts(action='sync'){
  }}
  let events=makeEvents(c.feed)
  let active=c.push||c.feed
+ if(deviceOnly())throw Error('Device only is enabled.')
  if(!getChannel())localStorage.setItem(storeKey,JSON.stringify({device:c.device,password:c.password,dirty:true}))
  const reply=await api(active?'sync':'remove',{device:c.device,password:c.password,feed:c.feed,events:active?events:[],subscription})
  if(active)localStorage.setItem(storeKey,JSON.stringify({...c,dirty:false,count:reply.count}))
@@ -370,11 +505,12 @@ async function updateAlerts(action='sync'){
 }
 async function syncChanges(){
  const c=getChannel()
- if(!c)return
+ if(!c||deviceOnly())return
  localStorage.setItem(channelKey(),JSON.stringify({...c,dirty:true}))
  try{await updateAlerts()}catch{paintAlerts();fail('Saved here. Alert sync failed. Retry in Alert centre.')}
 }
 function alerts(){
+ if(deviceOnly())return privacy()
  let c=getChannel()||{}
  popup('<h3>Alert centre</h3><small>Applies to active reminders in this browser. Each repeat is scheduled after you mark the previous one resolved.</small><div class=note><b>Browser notifications</b><p>Get a discreet alert at each selected time. Only timing, reminder IDs and your push subscription go to the alert service.</p><button id=pushBtn class=primary>'+(c.push?'Turn off notifications':'Enable notifications')+'</button>'+(c.push?' <button id=testLocal>Test this device</button>':'')+'<small id=delivery>'+(c.push?c.count+' upcoming alert times · delivery depends on your device.':'Permission required. On iPhone, add the app to your Home Screen first.')+'</small></div><h3>Subscribe to your calendar</h3><small>Includes titles, dates and alert times on Supabase. Anyone with the private link can read them. Updates follow changes made here. Calendar refresh can take hours and some apps ignore alerts.</small>'+(c.feed?'<input aria-label="Private subscription link" readonly type=password id=feedUrl><button id=copyUrl>Copy private link</button> <button id=revoke>Revoke</button><small>Google Calendar on desktop → Other calendars → + → From URL. In Apple Calendar, choose New Calendar Subscription. Check your calendar’s notification settings.</small>':'<button id=startFeed>Create private link</button>')+'<hr><small>Turn these off before clearing browser storage. Existing calendar copies may remain. Up to 200 active entries.</small><button id=retrySync>Sync now</button><p id=feedback role=status></p>')
  const bind=(id,action)=>{if($(id))$(id).onclick=async()=>{
@@ -409,6 +545,7 @@ else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;await syncChanges();return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
 async function googleLogin(){
+ if(deviceOnly())return privacy()
  const g=$('google')
  g.disabled=true
  try{
@@ -431,13 +568,14 @@ db.auth.onAuthStateChange((event,s)=>{if(s?.user?.id!==user?.id)location.reload(
 }
 $('account').innerHTML=user?'<button id=out>Sign out</button>':'<button onclick="alerts()">Alerts</button><button id=google hidden onclick="googleLogin()">Continue with Google</button>'
 if(db&&!user)checkProvider()
+$('account').insertAdjacentHTML('afterbegin','<button id=navDash onclick="dashboard()">My dashboard</button>')
 if(user){$('out').onclick=async()=>{let {error}=await db.auth.signOut({scope:'local'});if(error)fail(error)}
 let {data,error}=await db.from('reminders').select('id,data').eq('owner',user.id);if(error)throw error;items=data.map(r=>({...r.data,id:r.id}));dashboard()}
 else items=JSON.parse(localStorage.getItem('ne.v1')||'[]')
-$('account').insertAdjacentHTML('afterbegin','<button onclick="dashboard()">My dashboard</button>')
 document.body.inert=false;if(location.hash==='#dashboard')dashboard()
 }
 document.body.inert=true
 init().catch(e=>{$('error').textContent=e.message+' Reload to retry.'})
 window.addEventListener('focus',()=>{if(!$('board').hidden)render()})
 </script></html>
+
