@@ -24,6 +24,15 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund --omit=optional pdfjs-dist@4.10.38 tesseract.js@6.0.1 tesseract.js-core@6.1.2 @tesseract.js-data/eng@1.0.0 @supabase/supabase-js@2.121.0
           mkdir -p site/vendor
           cp index.html site/
+          cat > site/worker.js <<'WORKER'
+          self.addEventListener('push',e=>{
+           e.waitUntil(self.registration.showNotification('NeverExpire',{body:'A reminder needs your attention. Open your dashboard for details.',tag:'neverexpire-'+Date.now(),data:self.registration.scope}))
+          })
+          self.addEventListener('notificationclick',e=>{
+           e.notification.close()
+           e.waitUntil(clients.openWindow(self.registration.scope+'#dashboard'))
+          })
+          WORKER
           cp node_modules/pdfjs-dist/build/pdf{,.worker}.min.mjs site/vendor/
           cp node_modules/tesseract.js/dist/{tesseract,worker}.min.js site/vendor/
           cp node_modules/tesseract.js-core/*lstm.wasm.js site/vendor/
