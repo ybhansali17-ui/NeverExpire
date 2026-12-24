@@ -400,7 +400,16 @@ else localStorage.setItem('ne.v1',JSON.stringify(next))
 items=next;await syncChanges();return true
 }catch(e){alert('Could not save. '+e.message);return false}finally{busy=false}}
 async function login(){
-popup('<h3>Sign in</h3><p>Pilot access only. Email links are for project team members. Others can use guest mode. Guest entries stay on this device.</p><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
+popup('<h3>Sign in</h3><small>Guest reminders stay in this browser. Your signed-in dashboard is separate.</small><button type=button id=google hidden>Continue with Google</button><small>Email sign-in is currently limited to the pilot team.</small><form id=auth><label>Email address<input type=email autocomplete=email required id=mail></label><button class=primary>Email my link</button></form><small role=status id=result></small>')
+const g=$('google'),status=$('result')
+fetch(url+'/auth/v1/settings',{headers:{apikey:key}}).then(res=>res.ok?res.json():null).then(settings=>{if(settings?.external?.google===true)g.hidden=false}).catch(()=>{})
+g.onclick=async()=>{
+ g.disabled=true
+ try{
+ const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})
+ if(error)throw error
+ }catch{g.disabled=false;status.textContent='Google sign-in could not start. Try again or continue as a guest.'}
+}
 $('auth').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true
 try{let {error}=await db.auth.signInWithOtp({email:$('mail').value,options:{emailRedirectTo:location.origin+location.pathname}});$('result').textContent=error?error.message:'Open the link in this same browser.'}catch{$('result').textContent='Connection failed. Please retry.'}finally{b.disabled=false}}}
 async function init(){
