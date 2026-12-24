@@ -440,6 +440,14 @@ html.dark{color-scheme:dark;--paper:#101323;--surface:#1a1e33;--ink:#f0f1ff;--mu
 #board #widgets button:first-child:before{background-size:auto 85%}
 #board #instant input::placeholder{font-size:14px}
 }
+.cue{display:block;color:var(--accent);font-size:14px;line-height:1.4;font-weight:650;margin:4px 0 2px;letter-spacing:-.01em}
+.cue.dueSoon{color:#a6431d}
+.dark .cue.dueSoon{color:#ffb98b}
+#board .entry .core small{font-variant-numeric:tabular-nums}
+#board #widgets button:first-child small{white-space:normal;font-size:13px;line-height:1.45;max-width:83%;color:white;opacity:1}
+#board #widgets button:first-child:before{mask-image:linear-gradient(90deg,transparent 40%,black 92%)}
+#board #widgets button:first-child{background-color:#353b85}
+@media(max-width:710px){#board #widgets button:first-child small{font-size:12px}#board #widgets button:first-child{min-height:126px}.cue{font-size:13px}}
 </style>
 <nav><strong><i>∞</i> NeverExpire</strong><button id=again onclick="enterDemo()">Explore demo</button><div id=account></div></nav>
 <main id=home>
@@ -508,7 +516,7 @@ function addButton(el,html,action,cls=''){
  let b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.onclick=action;el.append(b);return b
 }
 function line(el,x,detail,action){
- return addButton(el,mark(x.title,x.kind)+'<span>'+esc(x.title)+'<small>'+esc(detail)+'</small></span>'+glyph('up'),action||(()=>detailsFor(x)),'detailLine')
+ return addButton(el,mark(x.title,x.kind)+'<span>'+esc(x.title)+cue(x)+'<small>'+esc(detail)+'</small></span>'+glyph('up'),action||(()=>detailsFor(x)),'detailLine')
 }
 function block(el,title,hint=''){
  const section=document.createElement('section')
@@ -553,7 +561,7 @@ function briefing(){
  const {score}=readiness()
  $('score').innerHTML='<span style="--pct:'+(score||0)+'%"><b>'+(score??'–')+'</b></span>Life health'
  $('brief').textContent=late.length?late.length+' overdue · '+now.length+' in your review window':now.length?now.length+' ready to review today':'Nothing urgent today'
- $('brief').onclick=()=>{if(!now.length)return report(0);popup('<h3>Today’s briefing</h3><small>Review these before the deadline. Times are in India.</small><div id=todayList></div>');for(const x of now)line($('todayList'),x,when(x)+' · '+insight(x))}
+ $('brief').onclick=()=>{if(!now.length)return report(0);popup('<h3>Today’s briefing</h3><small>Review these before the deadline. Times are in India.</small><div id=todayList></div>');for(const x of now)line($('todayList'),x,actionStamp(x))}
  $('risk').textContent=money(totalOf(potential(),x=>x.cost))
 }
 function historyOf(x){return Object.entries(x.wins||{}).filter(([year])=>/^20\d\d$/.test(year)).map(([year,amount])=>({day:year,amount:+amount}))}
@@ -621,7 +629,7 @@ function familyView(el){
  if(!names.length)return
  const name=selectedPerson,xs=live().filter(x=>owner(x)===name)
  const group=block(el,name,xs.length+' active · '+xs.filter(x=>reviewBy(x)<=today()).length+' to review')
- for(let x of xs)line(group,x,fmt(x.due)+' · '+when(x),()=>openForm(x.kind,x))
+ for(let x of xs)line(group,x,actionStamp(x),()=>openForm(x.kind,x))
  addButton(group,'＋ Add for '+esc(name),()=>familyForm(name),'mini')
 }
 function familyForm(name){
@@ -654,14 +662,14 @@ function travelView(el){
  $('tripEnd').oninput=$('buffer').oninput=assess;assess()
  addButton(pane,'＋ Passport',()=>openForm(4),'mini');addButton(pane,'＋ Visa',()=>openForm(15),'mini')
  const plans=block(el,'Bookings & departures','Track a booking window or flight. Times are in India.')
- for(let x of trips)line(plans,x,fmt(x.due)+' · '+x.clock+' IST')
+ for(let x of trips)line(plans,x,actionStamp(x))
  addButton(plans,'＋ Train booking',()=>openForm(2),'mini');addButton(plans,'＋ Flight',()=>openForm(13),'mini')
 }
 function shoppingView(el){
  for(const k of [16,6]){
  let pane=block(el,k===16?'Return windows':'Warranty assistant',k===16?'Check the seller’s final return date before saving.':'Test the product, locate the invoice and request service before cover ends.')
  addButton(pane,k===16?'＋ Return deadline':'＋ Warranty',()=>openForm(k),'primary')
- for(let x of live().filter(x=>x.kind===k))line(pane,x,(x.tasks?.length||0)+'/3 done · '+fmt(x.due)+' · '+(distance(x)<0?'Date passed':reviewBy(x)<=today()?(k===16?'Decide whether to keep':'Check for defects'):when(x)),()=>purchaseCheck(x))
+ for(let x of live().filter(x=>x.kind===k))line(pane,x,actionStamp(x)+' · '+(x.tasks?.length||0)+'/3 done',()=>purchaseCheck(x))
  }
 }
 function spaces(){
@@ -673,7 +681,7 @@ function spaces(){
 }
 function interpret(raw,now=today()){
  let s=raw.trim(),due='',price=0,repeat=0,lead=null,clock='',anchor=0
- const kind=([[/passport/i,4],[/\bvisa (?:expiry|expires|renewal|validity)|(?:tourist|travel|schengen) visa/i,15],[/warranty/i,6],[/return\b/i,16],[/insurance|policy/i,0],[/free trial|trial ends/i,7],[/card payment|card bill/i,9],[/annual fee|card fee/i,1],[/electricity|utility bill/i,10],[/flight/i,13],[/licen[cs]e/i,5],[/subscription|netflix|spotify|prime|hotstar|youtube|apple music/i,3],[/\bsip\b/i,14]].find(([re])=>re.test(s))||[0,8])[1]
+ const kind=([[/\b(?:train|irctc|railway)\b/i,2],[/passport/i,4],[/\bvisa (?:expiry|expires|renewal|validity)|(?:tourist|travel|schengen) visa/i,15],[/warranty/i,6],[/return\b/i,16],[/insurance|policy/i,0],[/free trial|trial ends/i,7],[/card payment|card bill/i,9],[/annual fee|card fee/i,1],[/electricity|utility bill/i,10],[/flight/i,13],[/licen[cs]e/i,5],[/subscription|netflix|spotify|prime|hotstar|youtube|apple music/i,3],[/\bsip\b/i,14]].find(([re])=>re.test(s))||[0,8])[1]
  s=s.replace(/(?:₹|\bINR\s*|\brs\.?\s*)\s*(\d[\d,]*(?:\.\d{1,2})?)/i,(_,n)=>{price=Number(n.replaceAll(',',''));return ' '})
  s=s.replace(/(?:remind me\s+)?(\d{1,3})\s+days?\s+(?:before|early|in advance)/i,(_,n)=>{lead=Math.min(730,+n);return ' '})
  s=s.replace(/\bat\s+(\d{1,2})(?::(\d\d))?\s*(am|pm)?\b/i,(m,h,t,ap)=>{
@@ -727,7 +735,7 @@ function updateJourney(day){
  if(!day)return
  const list=live().filter(x=>x.due===day)
  popup('<h3>'+fmt(day)+'</h3><div id=onDay></div><button id=addDay class=primary>＋ Add on this day</button>')
- for(const x of list)line($('onDay'),x,x.clock+' IST · '+types[x.kind][0])
+ for(const x of list)line($('onDay'),x,actionStamp(x))
  $('addDay').onclick=()=>{openForm(8);$('due').value=day;updatePreview()}
 }
 function updateTheme(value){
@@ -739,7 +747,7 @@ function updateTheme(value){
 }
 function purchaseCheck(x){
  const tasks=x.kind===6?['Test the product and accessories','Locate proof of purchase','Check service options with the seller']:['Confirm the return deadline','Check condition and packaging','Save the return receipt']
- popup('<h3>'+esc(x.title)+'</h3><small>'+types[x.kind][0]+' · '+fmt(x.due)+'</small><div id=todo></div><button class=primary id=saveTasks>Save checklist</button> <button id=finishTask>Resolve</button> <button id=editTask>Edit</button>')
+ popup('<h3>'+esc(x.title)+'</h3>'+cue(x)+'<small>'+esc(actionStamp(x))+'</small><div id=todo></div><button class=primary id=saveTasks>Save checklist</button> <button id=finishTask>Resolve</button> <button id=editTask>Edit</button>')
  tasks.forEach((t,i)=>$('todo').insertAdjacentHTML('beforeend','<label><input type=checkbox '+(x.tasks?.includes(i)?'checked':'')+'>'+t+'</label>'))
  const record=()=>({...x,tasks:[...$('todo').querySelectorAll('input')].flatMap((z,i)=>z.checked?[i]:[])})
  $('saveTasks').onclick=async()=>{if(await persist(record())){modal.close();render()}}
@@ -749,7 +757,7 @@ function purchaseCheck(x){
 
 function examples(){
  const rows=[
- [7,'Design app trial',1,999,0],[3,'Netflix',3,649,1],[2,'Mumbai → Jaipur',5,0,0],
+ [7,'Design app trial',1,999,0],[3,'Netflix',3,649,1],[2,'Mumbai → Jaipur',3,0,0],
  [9,'Everyday card payment',6,8500,1],[1,'Travel card fee',18,5000,12,{goal:400000,spent:382000}],
  [0,'Car insurance',27,16200,12,{previousCost:14900}],[3,'Prime Video',34,1499,12],[4,'Mum · Passport',155,0,0],
  [3,'Spotify',12,119,1],[1,'Rewards card fee',60,2500,12,{goal:250000,spent:250000}],
@@ -821,9 +829,9 @@ function report(n,fromTour=false){
  if(!list.length)$('reviewList').textContent=['You’re clear this week.','Add a plan with a price and billing cycle.','Add your card’s annual fee date and optional waiver goal.'][n]
  list.forEach((x,i)=>{
  const row=document.createElement('div');row.className='reviewRow'
- const whenStart=shift(x.due,-Math.max(...targets(x)))
- const value=n===0?(distance(x)<=6?when(x):'Review from '+fmt(whenStart))+' · Due '+fmt(x.due):n===1?(annual(x)?money(Math.round(annual(x)))+' / year':'Add price and billing cycle'):x.goal?(x.spent>=x.goal?'Goal reached':money(x.goal-x.spent)+' to goal'):'Set a waiver goal'
- row.innerHTML=(n===1&&annual(x)?'<input type=checkbox id=pickPlan'+i+' aria-label="Include '+esc(x.title)+'">':'')+'<button>'+mark(x.title,x.kind)+'<span>'+esc(x.title)+'<small>'+esc(value)+'</small>'+(n===2?'<small>'+fmt(x.due)+(x.cost?' · Fee '+money(x.cost):'')+'</small>'+(x.goal?'<progress aria-label="Waiver progress" max="100" value="'+Math.min(100,100*x.spent/x.goal)+'"></progress>':''):'')+'</span>›</button>'
+ 
+ const value=n===0?actionStamp(x):n===1?(annual(x)?money(Math.round(annual(x)))+' / year':'Add price and billing cycle'):x.goal?(x.spent>=x.goal?'Goal reached':money(x.goal-x.spent)+' to goal'):'Set a waiver goal'
+ row.innerHTML=(n===1&&annual(x)?'<input type=checkbox id=pickPlan'+i+' aria-label="Include '+esc(x.title)+'">':'')+'<button>'+mark(x.title,x.kind)+'<span>'+esc(x.title)+(n===0?cue(x):'')+'<small>'+esc(value)+'</small>'+(n===2?'<small>'+fmt(x.due)+(x.cost?' · Fee '+money(x.cost):'')+'</small>'+(x.goal?'<progress aria-label="Waiver progress" max="100" value="'+Math.min(100,100*x.spent/x.goal)+'"></progress>':''):'')+'</span>›</button>'
  row.querySelector('button').onclick=()=>{if(n===0)return detailsFor(x);openForm(x.kind,x);$('optional').open=true;$(n===1?'cost':x.goal?'spent':'goal').focus()}
  if(row.querySelector('input'))row.querySelector('input').onchange=recalc
  $('reviewList').append(row)
@@ -838,6 +846,7 @@ let d=new Date(x.due);d.setUTCMonth(d.getUTCMonth()+x.repeat,1);d.setUTCDate(Mat
 return iso(d)}
 function targets(x){return [...new Set([x.lead,...(x.extra||[]),0])].sort((a,b)=>b-a)}
 function insight(x){
+if(x.kind===2)return 'Book tickets when reservations open. Verify the opening date and time on IRCTC.'+(x.originDate?' Train departure from the first station · '+fmt(x.originDate):'')
 if(x.kind===1&&x.goal)return x.spent>=x.goal?'Spending goal reached. Confirm waiver eligibility with your bank.':money(x.goal-x.spent)+' short of your waiver goal. Check eligible purchases before renewing.'
 return types[x.kind][3]}
 function summary(active,now){
@@ -852,7 +861,7 @@ let d=x.due
 while(d<start){
 if(d>=now){
 let b=buckets.find(b=>b.month===d.slice(0,7))
-b.total+=x.cost;b.rows.push(fmt(d)+' · '+x.title+' '+money(x.cost))
+b.total+=x.cost;b.rows.push(fmt(d)+' · '+calendarName(x)+' '+money(x.cost))
 if(d<=shift(now,30))soon+=x.cost
 }
 if(!x.repeat)break
@@ -924,9 +933,13 @@ function setupForm(c,x){
  const k=+c.value
  const labels=['Which policy?','Which card?','Route or train','Which subscription?','Whose passport?','Whose licence?','What’s covered?','Which free trial?','What should we remind you about?','Which card?','Which bill?','Which deposit?','Which property?','Route or flight','Which SIP?']
  const placeholders=['Car insurance','TravelOne','Mumbai to Udaipur','Netflix','Me, Mum or a nickname','Me or a nickname','Living room TV','Music trial','Name this reminder','TravelOne','Electricity','Bank nickname','Home','Mumbai to Delhi','Fund nickname']
- const dates=['Cover ends','Annual fee date','Booking opens','Next billing date','Expiry date','Expiry date','Warranty ends','Trial ends','Due date','Payment due','Payment due','Maturity date','Lease ends','Departure date','Next debit']
+ const dates=['Cover ends','Annual fee date','Booking opening date','Next billing date','Expiry date','Expiry date','Warranty ends','Trial ends','Due date','Payment due','Payment due','Maturity date','Lease ends','Departure date','Next debit']
  labels.push('Which visa?','What did you buy?');placeholders.push('Visitor visa','Headphones');dates.push('Visa expiry','Last return date')
  purchaseDates(k)
+ const timeField=$('clock').parentElement
+ if(k===2)$('optional').before(timeField)
+ else $('category').parentElement.after(timeField)
+ timeField.firstChild.nodeValue=k===2?'Booking opens at (IST)':'Time in India'
  $('titleLabel').textContent=labels[k]
  $('titleText').placeholder=placeholders[k]
  $('dateLabel').textContent=dates[k]
@@ -946,11 +959,17 @@ function updatePreview(){
 }
 
 function openForm(i=0,x={}){
-popup('<h3 id=formHead></h3><small>'+esc(storageLabel())+'</small><form id=f><div id=subPicks></div><label><span id=titleLabel></span><span id=formBrand></span><input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><div id=rail hidden><label>Train departure from first station<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><details id=purchaseHelper hidden><summary>Calculate from purchase date</summary><label>Purchase or delivery date<input id=purchaseDate type=date min=2000-01-01 max=2199-12-31></label><label><span id=durationLabel></span><input id=durationCount type=number min=1 max=730></label><button type=button id=calculateDate>Calculate</button><small id=calcHint></small></details><label><span id=dateLabel></span><input required type=date max=2199-12-31 min=2000-01-01 id=due></label><details id=optional><summary>More options</summary><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Time in India<input type=time required id=clock></label><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label id=moneyField>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label id=whose>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 day before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label></details><div class=note id=preview></div><button class=primary>Save reminder →</button></form>')
+popup('<h3 id=formHead></h3><small>'+esc(storageLabel())+'</small><form id=f><div id=subPicks></div><label><span id=titleLabel></span><span id=formBrand></span><input required maxlength=65 id=titleText placeholder="e.g. Family health cover"></label><div id=rail hidden><label>Train departure from first station (optional)<input type=date id=origin></label><small>Estimates 60 days before departure. Verify the opening date and time with IRCTC and adjust below.</small></div><details id=purchaseHelper hidden><summary>Calculate from purchase date</summary><label>Purchase or delivery date<input id=purchaseDate type=date min=2000-01-01 max=2199-12-31></label><label><span id=durationLabel></span><input id=durationCount type=number min=1 max=730></label><button type=button id=calculateDate>Calculate</button><small id=calcHint></small></details><label><span id=dateLabel></span><input required type=date max=2199-12-31 min=2000-01-01 id=due></label><details id=optional><summary>More options</summary><label>Category<select id=category>'+types.map(([n],j)=>'<option value="'+j+'">'+n+'</option>').join('')+'</select></label><small id=hint></small><label>Time in India<input type=time required id=clock></label><div class=row><label>Days before<input type=number min=0 max=730 required id=lead></label><label id=moneyField>Amount ₹ (optional)<input type=number min=0 step=.01 max=999999999 id=cost></label></div><div id=waiver hidden><div class=row><label>Waiver goal ₹<input type=number min=0 max=99999999 id=goal></label><label>Eligible spend ₹<input type=number min=0 max=99999999 id=spent></label></div></div><label id=whose>For whom? (optional)<input maxlength=24 id=person placeholder="Me, Mum, household…"></label><label>Extra calendar alerts</label><div class=checks><label><input type=checkbox value=1> 1 day before</label><label><input type=checkbox value=7> 7 days before</label><label><input type=checkbox value=15> 15 days before</label><label><input type=checkbox value=30> 30 days before</label></div><label>Repeat after completion<select id=repeat><option value=0>Once</option><option value=1>Monthly</option><option value=3>Quarterly</option><option value=12>Yearly</option></select></label></details><div class=note id=preview></div><button class=primary>Save reminder →</button></form>')
 const c=$('category'),d=$('due'),l=$('lead'),r=$('repeat'),a=$('clock')
 function preview(){updatePreview()}
 function preset(){$('waiver').hidden=c.value!=1;let [n,b,m,h]=types[c.value];$('titleText').placeholder=c.value==1?'e.g. HSBC TravelOne':'e.g. '+n;$('hint').textContent=h;l.value=b;r.value=m;a.value=c.value==2?'08:00':'09:00';$('rail').hidden=c.value!=2;setupForm(c,x);preview()}
-c.value=i;c.onchange=preset;preset();$('origin').oninput=e=>{if(e.target.value){d.value=shift(e.target.value,-60);preview()}}
+c.value=i;c.onchange=preset;preset()
+let estimated=!!x.estimatedOpening
+$('origin').value=x.originDate||''
+$('origin').oninput=e=>{estimated=!!e.target.value;d.value=estimated?shift(e.target.value,-60):'';preview()}
+d.addEventListener('input',()=>{estimated=false})
+c.addEventListener('change',()=>{estimated=false;$('origin').value=''})
+
 if(x.id||x.copy){$('person').value=x.person||'';$('goal').value=x.goal||'';$('spent').value=x.spent||'';for(let z of document.querySelectorAll('.checks input'))z.checked=x.extra?.includes(+z.value);$('titleText').value=[4,5].includes(+i)?x.title.replace(/ · (Passport|Driving licence)$/,''):x.title;d.value=x.due;l.value=x.lead;r.value=x.repeat;a.value=x.clock;$('cost').value=x.cost??''}
 preview();$('f').oninput=preview
 $('f').addEventListener('invalid',e=>{if($('optional').contains(e.target))$('optional').open=true},true)
@@ -958,6 +977,7 @@ $('f').onsubmit=async e=>{e.preventDefault();let title=$('titleText').value.trim
 if([4,5].includes(+c.value)&&/^[a-z]{1,2}[0-9]{6,9}$/i.test(title.replace(/[- ]/g,'')))return alert('Use a nickname instead of a document number.')
 if([4,5].includes(+c.value)&&!title.toLowerCase().includes(types[c.value][0].toLowerCase()))title+=' · '+types[c.value][0]
 let y={...x,goal:c.value==1?+$('goal').value:0,spent:c.value==1?+$('spent').value:0,person:[4,5].includes(+c.value)?'':$('person').value.trim(),extra:[...document.querySelectorAll('.checks input:checked')].map(z=>+z.value),id:x.id||crypto.randomUUID(),title,due:d.value,clock:a.value,lead:+l.value,repeat:+r.value,cost:+$('cost').value,kind:+c.value,done:false,anchor:+$('f').dataset.anchor||(d.value===x.due?x.anchor:+d.value.slice(-2))}
+if(y.kind===2){y.estimatedOpening=estimated;y.originDate=$('origin').value}else{delete y.estimatedOpening;delete y.originDate}
 if(x.id&&x.cost&&y.cost&&x.cost!==y.cost)y.previousCost=x.cost
 if(await persist(y)){if($('f').dataset.scan)batch.shift();else batch=[];chosenDay='';$('group').value='';$('filter').selectedIndex=0;$('query').value='';dashboard();savedAlert(y)}}
 }
@@ -969,7 +989,7 @@ if(demo)return demoNotice()
  const enabled=ch&&!ch.dirty&&(ch.push||ch.feed)
  const later=Date.parse(x.due+'T'+x.clock+':00+05:30')>Date.now()
  const desc=!later?'This time has passed. Edit the date to get a future alert.':enabled?'Your alert settings apply to this reminder.':deviceOnly()?'Device only is on. Import a calendar file to receive alerts.':'Choose how you want to be reminded. Saving alone won’t notify you.'
- popup('<h3>Reminder saved</h3><div class=shieldbox>'+esc(x.title)+' · '+fmt(x.due)+'</div><p>'+desc+'</p><div class=actions>'+(batch.length?'<button class=primary onclick="review()">Next document →</button>':'')+(later?'<button class=primary id=chooseAlerts>'+(deviceOnly()?'Download calendar file':enabled?'View alerts':'Choose alerts')+'</button>':'')+'<button onclick="modal.close()">Done</button></div>')
+ popup('<h3>Reminder saved</h3><div class=shieldbox>'+esc(x.title)+cue(x)+esc(actionStamp(x))+'</div><p>'+desc+'</p><div class=actions>'+(batch.length?'<button class=primary onclick="review()">Next document →</button>':'')+(later?'<button class=primary id=chooseAlerts>'+(deviceOnly()?'Download calendar file':enabled?'View alerts':'Choose alerts')+'</button>':'')+'<button onclick="modal.close()">Done</button></div>')
  if($('chooseAlerts'))$('chooseAlerts').onclick=()=>{if(deviceOnly())calendar(x);else offer(x)}
 }
 function offer(x){
@@ -979,23 +999,23 @@ let links=''
 for(let n of targets(x)){
 const date=shift(x.due,-n),start=new Date(date+'T'+x.clock+':00+05:30'),stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
 if(+start<=Date.now())continue
-const params=new URLSearchParams({action:'TEMPLATE',text:(n?'Review · ':'Due · ')+x.title,dates:stamp(start)+'/'+stamp(new Date(+start+900000)),details:'Due '+fmt(x.due)+' at '+x.clock+' IST. '+types[x.kind][3],ctz:'Asia/Kolkata'})
+const params=new URLSearchParams({action:'TEMPLATE',text:(n?'Prepare · ':'')+calendarName(x),dates:stamp(start)+'/'+stamp(new Date(+start+900000)),details:actionStamp(x)+'. '+(x.kind===2?'Verify the date and time on IRCTC.':types[x.kind][3]),ctz:'Asia/Kolkata'})
 links+='<a class=link target=_blank rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?'+esc(params.toString())+'">'+(n?'Early reminder':'Due date')+' · '+fmt(date)+' ↗</a><br>'
 }
 if(deviceOnly()){
-popup((batch.length?'<button onclick="review()">Next document →</button>':'')+'<h3>Device only</h3><p>No online alert scheduled. You can download an event with the title and date. Importing it into a synced calendar shares those details with your provider.</p>'+(links?'<button id=export>Download .ics ↓</button>':'<small>This date has passed.</small>')+' <button onclick="modal.close()">Dashboard</button>')
+popup((batch.length?'<button onclick="review()">Next document →</button>':'')+'<h3>Device only</h3><p>No online alert scheduled. You can download an event with the action, title and date. Importing it into a synced calendar shares those details with your provider.</p>'+(links?'<button id=export>Download .ics ↓</button>':'<small>This date has passed.</small>')+' <button onclick="modal.close()">Dashboard</button>')
 if($('export'))$('export').onclick=()=>calendar(x)
 return
 }
-popup((batch.length?'<button class=primary onclick="review()">Next document ('+batch.length+')</button>':'')+'<h3>Set up alerts</h3><button class=primary onclick="alerts()">Push & live calendar →</button><small>Or choose a one-time calendar event below.</small><p>'+esc(x.title)+' · '+fmt(x.due)+' at '+x.clock+' IST</p>'+(links?'<b>Google Calendar</b><small>Open each event you want, check its notification time and press Save in Google Calendar. The title and dates will be shared with Google when you open it.</small>'+links+'<hr><b>Or import one calendar file</b><small>Includes early and due alerts when applicable. Check that your calendar accepts both.</small><button id=export>Download .ics ↓</button>':'<p>The date has passed. Edit this reminder to set a future alert.</p>')+'<small>Past alerts are skipped. One-time exports don’t sync with edits. For recurring items, mark done and add the next event.</small>'+(x.kind===1?'<button onclick="openForm(1)">＋ Add another card</button> ':'')+'<button onclick="modal.close()">Dashboard</button>')
+popup((batch.length?'<button class=primary onclick="review()">Next document ('+batch.length+')</button>':'')+'<h3>Set up alerts</h3><button class=primary onclick="alerts()">Push & live calendar →</button><small>Or choose a one-time calendar event below.</small><p>'+esc(x.title)+cue(x)+esc(actionStamp(x))+'</p>'+(links?'<b>Google Calendar</b><small>Open each event you want, check its notification time and press Save in Google Calendar. The action, title and dates will be shared with Google when you open it.</small>'+links+'<hr><b>Or import one calendar file</b><small>Includes early and due alerts when applicable. Check that your calendar accepts both.</small><button id=export>Download .ics ↓</button>':'<p>The date has passed. Edit this reminder to set a future alert.</p>')+'<small>Past alerts are skipped. One-time exports don’t sync with edits. For recurring items, mark done and add the next event.</small>'+(x.kind===1?'<button onclick="openForm(1)">＋ Add another card</button> ':'')+'<button onclick="modal.close()">Dashboard</button>')
 if($('export'))$('export').onclick=()=>calendar(x)
 }
 function calendar(x){
 if(demo)return demoNotice()
 
 let start=new Date(x.due+'T'+x.clock+':00+05:30'),stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
-let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NeverExpire//Planner//EN','BEGIN:VEVENT','UID:'+x.id+'-'+x.due+'@neverexpire','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(new Date(+start+900000)),'SUMMARY:'+x.title.replace(/[\\,;]/g,v=>'\\'+v).replace(/[\r\n]/g,' '),'CLASS:PRIVATE']
-for(let n of targets(x))lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:NeverExpire reminder','TRIGGER:'+(n?'-P'+n+'D':'PT0S'),'END:VALARM')
+let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NeverExpire//Planner//EN','BEGIN:VEVENT','UID:'+x.id+'-'+x.due+'@neverexpire','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(new Date(+start+900000)),'SUMMARY:'+calendarName(x).replace(/[\\,;]/g,v=>'\\'+v).replace(/[\r\n]/g,' '),'CLASS:PRIVATE']
+for(let n of targets(x))lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+verbs[x.kind],'TRIGGER:'+(n?'-P'+n+'D':'PT0S'),'END:VALARM')
 lines.push('END:VEVENT','END:VCALENDAR','')
 let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));link.download='NeverExpire-'+x.due+'.ics';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 let batch=[],scanToken=0
@@ -1222,6 +1242,53 @@ $('lockGuest').onclick=()=>{if(getChannel()||alertLock)return privacy();localSto
 }
 const byDate=(a,b)=>(a.due+a.clock).localeCompare(b.due+b.clock)
 const distance=x=>(Date.parse(x.due)-Date.parse(today()))/86400000
+// Keep the user's title separate from the action. Never store relative dates.
+const verbs=['Renew insurance','Check fee waiver','Book train tickets','Keep or cancel subscription','Renew passport','Renew driving licence','Check for repairs','Cancel trial or keep plan','Review reminder','Pay card bill','Pay utility bill','Review deposit maturity','Review lease renewal','Check flight and travel documents','Check SIP funds','Review visa expiry','Decide whether to return']
+const afterDue=['Check insurance coverage','Check if the fee was charged','Check train ticket availability','Check renewal charge','Check expired passport','Check expired licence','Check warranty coverage','Check whether billing started','Review overdue reminder','Check card payment','Check bill payment','Check maturity instructions','Check lease status','Check flight status','Check SIP debit','Check expired visa','Check if a late return is possible']
+function actionText(x){
+ const n=distance(x),k=x.kind
+ if(x.done)return x.result||'Completed'
+ const relative=when(x).toLowerCase()
+ if(k===2){
+  const minutes=Math.ceil((Date.parse(x.due+'T'+x.clock+':00+05:30')-Date.now())/60000)
+  if(minutes<=0)return 'Train booking time passed · Check ticket availability'
+  if(n===0&&minutes<=60)return (x.estimatedOpening?'Train booking expected in ':'Train booking opens in ')+minutes+' min'
+  return (x.estimatedOpening?'Train booking expected ':'Train booking opens ')+relative
+ }
+ if(n<0)return afterDue[k]+' · '+(-n)+(n===-1?' day past date':' days past date')
+ const left=n===0?'today':n===1?'tomorrow':'in '+n+' days'
+ const until=n===0?'today':n===1?'tomorrow':n+' days left'
+ return [
+ 'Renew cover · Expires '+left,
+ (x.goal&&x.spent>=x.goal?'Confirm fee waiver':'Check fee waiver')+' · Fee due '+left,
+ '',
+ 'Keep or cancel · Renews '+left,
+ 'Renew passport · Expires '+left,
+ 'Renew licence · Expires '+left,
+ 'Check for repairs · Warranty ends '+left,
+ 'Cancel or keep · Trial ends '+left,
+ 'Review · Due '+left,
+ 'Pay card bill · Due '+left,
+ 'Pay bill · Due '+left,
+ 'Review payout · Deposit matures '+left,
+ 'Review lease · Ends '+left,
+ 'Check flight · Departure '+left,
+ 'Check funds · SIP debit '+left,
+ 'Check visa · Expires '+left,
+ n<=1?'Return or keep · Decide '+left:'Return or keep · '+until
+ ][k]
+}
+function actionStamp(x){
+ const [hh,mm]=x.clock.split(':')
+ const time=(+hh%12||12)+':'+mm+(+hh<12?' AM':' PM')+' IST'
+ if(x.kind===2)return (x.estimatedOpening?'Est. ':'')+fmt(x.due)+' · '+time
+ if(x.kind===16)return (distance(x)<0?'Return date · ':'Return by ')+fmt(x.due)+' · Alert at '+time
+ return fmt(x.due)+' · '+time
+}
+function cue(x){
+ return '<span class="cue'+(!x.done&&reviewBy(x)<=today()?' dueSoon':'')+'">'+esc(actionText(x))+'</span>'
+}
+function calendarName(x){return verbs[x.kind]+' · '+x.title}
 function when(x){
 let n=distance(x)
 return x.done?'Completed':n<0?-n+' day'+(n===-1?'':'s')+' overdue':n===0?'Today':n===1?'Tomorrow':'In '+n+' days'
@@ -1232,16 +1299,16 @@ chosenDay=day;$('query').value='';$('group').value='';$('filter').selectedIndex=
 function widgets(active,soon,saved){
 let top=active.slice().sort(byDate)[0]
 function tile(key,label,main,sub){
-return '<button><span class=statsTop><span>'+glyph(key)+label+'</span>'+glyph('up')+'</span><b class="'+(key==='clock'?'nextName':'')+'">'+esc(main)+'</b><small>'+esc(sub)+'</small></button>'
+return '<button><span class=statsTop><span>'+glyph(key)+label+'</span>'+glyph('up')+'</span><b class="'+(key==='clock'?'nextName':'')+'">'+esc(main)+'</b><small>'+esc(sub).replace('\n','<br>')+'</small></button>'
 }
-$('widgets').innerHTML=tile('clock',!items.length?'Five-minute setup':top&&distance(top)<0?'Needs attention':'Up next',top?top.title:items.length?'All caught up':'Start with one date',top?when(top)+' · '+fmt(top.due)+' · '+top.clock:'Choose a template →')+tile('cal','Next 30 days',money(soon),'View forecast')+tile('save','Money saved',money(saved),'View savings log')
+$('widgets').innerHTML=tile('clock',!items.length?'Five-minute setup':top&&distance(top)<0?'Needs attention':'Up next',top?top.title:items.length?'All caught up':'Start with one date',top?actionText(top)+'\n'+actionStamp(top):'Choose a template →')+tile('cal','Next 30 days',money(soon),'View forecast')+tile('save','Money saved',money(saved),'View savings log')
 let [next,cost,log]=$('widgets').children
 next.onclick=()=>top?detailsFor(top):picker()
 cost.onclick=()=>{space=1;render();$('summary').querySelector('details').open=true;$('summary').scrollIntoView({block:'center'})}
 log.onclick=()=>wrapped()
 }
 function detailsFor(x){
-popup('<h3>'+esc(x.title)+'</h3><small>'+types[x.kind][0]+' · '+fmt(x.due)+' · '+esc(x.clock)+' IST · '+(x.repeat?'Every '+Number(x.repeat)+' mo':'Once')+'</small><p>'+esc(insight(x))+'</p><small>'+esc([x.person,x.result,x.saved?money(x.saved)+' saved':''].filter(Boolean).join(' · '))+'</small><div class=actions><button class=primary id=act>'+(x.done?'Reopen':'Resolve')+'</button><button id=duplicate>Duplicate</button><button id=removeItem>Delete</button></div>')
+popup('<h3>'+esc(x.title)+'</h3>'+cue(x)+'<small>'+esc(actionStamp(x))+' · '+(x.repeat?'Every '+Number(x.repeat)+' mo':'Once')+'</small><p>'+esc(insight(x))+'</p><small>'+esc([x.person,x.result,x.saved?money(x.saved)+' saved':''].filter(Boolean).join(' · '))+'</small><div class=actions><button class=primary id=act>'+(x.done?'Reopen':'Resolve')+'</button><button id=duplicate>Duplicate</button><button id=removeItem>Delete</button></div>')
 $('act').onclick=()=>completeItem(x)
 if(!x.done){addButton(box,'Edit',()=>openForm(x.kind,x),'mini');if([0,1,3,12].includes(x.kind))addButton(box,'Compare prices',()=>comparePrice(x),'mini')}
 $('duplicate').onclick=()=>openForm(x.kind,{...x,id:null,saved:0,wins:{},result:'',spent:0,copy:true})
@@ -1282,13 +1349,13 @@ summary(active,today());drawMonth(active)
 const matches=(x,m)=>m===3?x.done:!x.done&&(m===0|| (m===2?distance(x)<0:distance(x)>=0&&distance(x)<=(m===4?7:30)))
 $('tabs').innerHTML=[0,4,1,2,3].map(i=>'<button aria-pressed="'+(mode===i)+'" onclick="chosenDay=\'\';$(\'filter\').selectedIndex='+i+';render()">'+['Active','30 days','Overdue','Done','7 days'][i]+(i===2&&active.some(x=>distance(x)<0)?' ('+active.filter(x=>distance(x)<0).length+')':'')+'</button>').join('')
 $('dayFilter').innerHTML=chosenDay?'<button onclick="chosenDay=\'\';render()">'+fmt(chosenDay)+' ×</button>':''
-let shown=items.filter(x=>matches(x,mode)&&(!chosenDay||x.due===chosenDay)&&(!$('group').value||x.kind==$('group').value)&&(x.title+' '+(x.person||'')+' '+types[x.kind][0]).toLowerCase().includes($('query').value.trim().toLowerCase())).sort([byDate,(a,b)=>b.cost-a.cost,(a,b)=>a.title.localeCompare(b.title)][$('sorter').selectedIndex])
+let shown=items.filter(x=>matches(x,mode)&&(!chosenDay||x.due===chosenDay)&&(!$('group').value||x.kind==$('group').value)&&(x.title+' '+(x.person||'')+' '+types[x.kind][0]+' '+verbs[x.kind]+' '+actionText(x)).toLowerCase().includes($('query').value.trim().toLowerCase())).sort([byDate,(a,b)=>b.cost-a.cost,(a,b)=>a.title.localeCompare(b.title)][$('sorter').selectedIndex])
 $('num').textContent=shown.length
 $('list').replaceChildren()
 if(!shown.length)$('list').innerHTML='<div class=zero>'+(items.length?'<p>No matching reminders</p><button onclick="resetView()">Show active</button>':icon(3)+'<b>Set it once. Stay ahead.</b><p>Choose a template, add the date and set an alert. No document numbers needed.</p><button class=primary onclick="picker()">Add your first date →</button>')+'</div>'
 for(let x of shown){
 let el=document.createElement('article');el.className='entry'
-el.innerHTML=mark(x.title,x.kind)+'<div class=core><div class=lineTitle>'+esc(x.title)+(x.cost?' <span>'+money(x.cost)+'</span>':'')+'</div><small><b class="'+(!x.done&&distance(x)<=x.lead?'urgent':'')+'">'+when(x)+'</b> · '+fmt(x.due)+' · '+esc(x.clock)+(x.person?' · '+esc(x.person):'')+(x.repeat?' ↻':'')+'</small></div><div class=smallAct></div>'
+el.innerHTML=mark(x.title,x.kind)+'<div class=core><div class=lineTitle>'+esc(x.title)+(x.cost?' <span>'+money(x.cost)+'</span>':'')+'</div>'+cue(x)+'<small>'+esc(actionStamp(x))+(x.person?' · '+esc(x.person):'')+(x.repeat?' ↻':'')+'</small></div><div class=smallAct></div>'
 let core=el.querySelector('.core')
 core.setAttribute('role','button');core.tabIndex=0
 core.onclick=()=>[6,16].includes(x.kind)&&!x.done?purchaseCheck(x):detailsFor(x)
@@ -1454,6 +1521,12 @@ else if(location.hash==='#dashboard'||(!user&&items.length))dashboard()
 }
 document.body.inert=true
 init().catch(e=>{$('error').textContent=e.message+' Reload to retry.'})
+setInterval(()=>{
+ if(document.hidden||modal.open||$('board').hidden||space!==0||document.activeElement?.closest('#list'))return
+ const key=today()+'|'+live().filter(x=>x.kind===2&&distance(x)===0).map(actionText).join('|')
+ if(key!==lastActionKey){lastActionKey=key;render()}
+},30000)
+let lastActionKey=today()+'|'
 window.addEventListener('focus',()=>{if(!$('board').hidden)render()})
 </script></html>
 
